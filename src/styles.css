@@ -900,3 +900,6 @@ body{
   .mobile-nav button span{display:block}
   .games-heading{align-items:flex-start;flex-direction:column}
 }
+
+.store-shortcut{display:inline-flex;align-items:center;gap:8px;margin:12px 0 4px;padding:9px 12px;border:1px solid #393544;border-radius:999px;background:#191A23;color:#BFB0E5;font-size:11px}
+.store-shortcut:hover{border-color:#A78BFA;color:#E5DCFF;background:#24212F}
