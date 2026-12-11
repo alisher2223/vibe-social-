@@ -152,7 +152,12 @@ export default function App() {
     if (error) { setNotice(error.message); return }
     const ids = (data || []).map(row => row.user_low === session.user.id ? row.user_high : row.user_low)
     if (!ids.length) { setMatchedPeople([]); return }
-    const { data: profiles, error: profilesError } = await supabase.from('profiles').select('*').in('id', ids)
+    const { data: blocks, error: blocksError } = await supabase.from('user_blocks').select('blocker_id,blocked_id').or('blocker_id.eq.' + session.user.id + ',blocked_id.eq.' + session.user.id)
+    if (blocksError) { setNotice(blocksError.message); return }
+    const blockedIds = new Set((blocks || []).map(row => row.blocker_id === session.user.id ? row.blocked_id : row.blocker_id))
+    const visibleIds = ids.filter(id => !blockedIds.has(id))
+    if (!visibleIds.length) { setMatchedPeople([]); return }
+    const { data: profiles, error: profilesError } = await supabase.from('profiles').select('*').in('id', visibleIds)
     if (profilesError) { setNotice(profilesError.message); return }
     const byId = new Map(((profiles || []) as Profile[]).map(person => [person.id, person]))
     setMatchedPeople(ids.map(id => byId.get(id)).filter((person): person is Profile => Boolean(person)))
