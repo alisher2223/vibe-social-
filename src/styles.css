@@ -554,3 +554,15 @@ body{background:radial-gradient(ellipse at 50% -18%,#eeeaff 0,transparent 42%),#
 .theme-toggle:hover{transform:rotate(-10deg);background:#eae7ff}
 .top-actions{gap:10px}
 @media(max-width:420px){.theme-toggle{width:34px;height:34px}.top-actions{gap:4px}}
+
+
+/* VIBE cleanup: focus on the content */
+.layout{width:min(1080px,94vw);grid-template-columns:210px minmax(0,1fr);gap:26px}
+.feed-column{max-width:780px;width:100%;margin:0 auto}
+.left-sidebar{padding-top:4px}
+.nav-list{gap:5px}
+.nav-item{min-height:43px;padding:0 13px}
+.sidebar-note,.right-sidebar{display:none!important}
+.side-profile{padding-bottom:17px;margin-bottom:14px}
+@media(max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr);width:94vw;gap:20px}.feed-column{max-width:760px}}
+@media(max-width:760px){.layout{display:block;width:calc(100% - 22px);margin:12px auto}.feed-column{max-width:none}.left-sidebar{display:none}}
