@@ -221,3 +221,69 @@ body{background:radial-gradient(ellipse at 50% -18%,#35165f 0,transparent 42%),r
  .group-card{padding:11px}
 }
 @media(prefers-reduced-motion:reduce){.tab-panel{animation:none}}
+
+
+/* Final UI pass: feed hierarchy, controls, focus and small screens */
+:focus-visible{outline:2px solid #c084fc!important;outline-offset:3px}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+.topbar .brand{transition:filter .2s,transform .2s}
+.topbar .brand:hover{filter:drop-shadow(0 0 12px #a855f7aa);transform:translateY(-1px)}
+.search-box:focus-within{border-color:#9b4de0;box-shadow:0 0 0 3px #a855f71c}
+.icon-button{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;transition:background .2s,color .2s}
+.icon-button:hover{background:#28163b;color:#e8d5ff}
+.composer:focus-within{border-color:#7842a5;box-shadow:0 0 0 3px #a855f710,0 14px 34px #0003}
+.composer textarea{min-height:54px;line-height:1.55}
+.composer-bottom{gap:10px}
+.subtle-action{padding:8px 10px;border-radius:9px;transition:background .2s,color .2s}
+.subtle-action:hover{background:#2a183b;color:#e3c8ff}
+.post-head .avatar{border:2px solid #6e3995}
+.post-content{overflow-wrap:anywhere}
+.post-image{max-height:560px;object-fit:contain;background:#0b0912}
+.post-actions button{padding:7px 9px;border-radius:9px;transition:background .2s,color .2s}
+.post-actions button:hover{background:#2a183b;color:#e7d6ff}
+.post-actions button.liked{background:#3a1736;color:#ff9cda}
+.feed-heading .eyebrow{color:#c18aff}
+.right-card .outline-button{width:100%;justify-content:center}
+.empty-state{border-style:dashed;border-color:#52336d;background:radial-gradient(circle at 50% 0,#60278a22,transparent 65%),#130f1c}
+.person-card .safety-action{opacity:.72}
+.person-card .safety-action:hover{opacity:1}
+.group-create input:focus,.group-create textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f71c}
+.profile-page-main>.outline-button{margin-top:13px}
+.profile-page-main .profile-username{display:block}
+.profile-post-date{padding-top:3px}
+.store-item-info p{overflow-wrap:anywhere}
+.wallet-history{border-color:#3c2850;background:linear-gradient(145deg,#191222,#100d18)}
+.wallet-transaction{border-color:#352343}
+.auth-modal form label input{width:100%}
+.auth-switch button:hover,.forgot-password:hover{color:#fff;text-decoration:underline}
+.toast{animation:toast-in .22s ease-out}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:680px){
+ .feed-heading{gap:10px;align-items:flex-end}
+ .feed-heading h2{font-size:18px}
+ .composer-bottom .publish-button{padding:10px 13px;font-size:10px}
+ .post-actions{justify-content:space-between;gap:4px}
+ .post-actions button{gap:5px;padding:7px 5px;font-size:9px}
+ .post-actions button svg{width:16px;height:16px}
+ .post-image{max-height:420px}
+ .profile-page-main>.outline-button{font-size:9px;padding:8px 10px}
+ .dating-optin{align-items:flex-start;flex-direction:column}
+ .dating-optin .outline-button{align-self:flex-end}
+ .store-panel .feed-heading{align-items:flex-start}
+ .store-wallet{margin-top:4px}
+ .mobile-nav button{min-height:42px}
+ .mobile-nav button svg{width:18px;height:18px}
+ .auth-modal{max-height:calc(100dvh - 28px);overflow:auto}
+}
+@media(max-width:380px){
+ .welcome-copy h1{font-size:30px}
+ .welcome-banner{padding:22px 17px}
+ .vibe-feature-strip button{gap:6px;padding:9px 7px}
+ .vibe-feature-strip strong{font-size:10px}
+ .composer-bottom .publish-button{padding:9px 10px}
+ .store-item-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ .toast{animation:none}
+ .topbar .brand:hover{transform:none}
+}
