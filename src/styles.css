@@ -125,3 +125,19 @@ body{background:radial-gradient(ellipse at 50% -18%,#35165f 0,transparent 42%),r
  .mobile-nav{padding-top:9px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Home discovery shortcuts */
+.vibe-feature-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-3px 0 23px}
+.vibe-feature-strip button{min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:12px 10px;border:1px solid #38234d;border-radius:15px;background:linear-gradient(145deg,#1b1228,#110d19);color:#f5edff;transition:transform .2s,border-color .2s,background .2s}
+.vibe-feature-strip button:hover{transform:translateY(-2px);border-color:#9b4de0;background:linear-gradient(145deg,#28153e,#171020)}
+.vibe-feature-strip button>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.vibe-feature-strip strong{font-size:11px;white-space:nowrap}
+.vibe-feature-strip small{font-size:9px;color:#9d91ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vibe-feature-strip button>b{margin-left:auto;color:#b77bf0;font-size:13px}
+.feature-icon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:11px;background:#55238a;color:#e5c7ff}
+.feature-icon.pink{background:#572044;color:#ff9bdb}
+.feature-icon.blue{background:#1c3c61;color:#9bd8ff}
+.feature-icon.gold{background:#59401f;color:#ffd58a}
+@media(max-width:900px){.vibe-feature-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.vibe-feature-strip{gap:8px;margin:0 0 18px}.vibe-feature-strip button{padding:10px 9px;gap:8px}.vibe-feature-strip small{font-size:8px}.feature-icon{width:29px;height:29px}}
