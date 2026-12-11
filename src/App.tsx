@@ -139,7 +139,18 @@ export default function App() {
 
   const loadConversations = async () => {
     if (!supabase || !session) return
-    const { data, error } = await supabase.from('conversation_members').select('conversation_id,user_id,profiles(id,display_name,username,city,bio,avatar_url)').eq('user_id', session.user.id)
+    const { data: ownMemberships, error: ownError } = await supabase
+      .from('conversation_members')
+      .select('conversation_id')
+      .eq('user_id', session.user.id)
+    if (ownError) { setNotice(ownError.message); return }
+    const conversationIds = (ownMemberships || []).map(row => row.conversation_id)
+    if (!conversationIds.length) { setConversations([]); return }
+    const { data, error } = await supabase
+      .from('conversation_members')
+      .select('conversation_id,user_id,profiles(id,display_name,username,city,bio,avatar_url)')
+      .in('conversation_id', conversationIds)
+      .neq('user_id', session.user.id)
     if (error) setNotice(error.message)
     else setConversations((data || []) as unknown as ConversationRow[])
   }
@@ -193,8 +204,17 @@ export default function App() {
 
   const openGroup = async (group: GroupRow) => {
     if (!supabase || !session) { openAuth('login'); return }
-    const { error: joinError } = await supabase.from('group_members').upsert({ group_id: group.id, user_id: session.user.id, role: 'member' }, { onConflict: 'group_id,user_id', ignoreDuplicates: true })
-    if (joinError) { setNotice(joinError.message); return }
+    const { data: membership, error: membershipError } = await supabase
+      .from('group_members')
+      .select('group_id')
+      .eq('group_id', group.id)
+      .eq('user_id', session.user.id)
+      .maybeSingle()
+    if (membershipError) { setNotice(membershipError.message); return }
+    if (!membership) {
+      const { error: joinError } = await supabase.from('group_members').insert({ group_id: group.id, user_id: session.user.id, role: 'member' })
+      if (joinError) { setNotice(joinError.message); return }
+    }
     setActiveGroup(group)
     const { data, error } = await supabase.from('group_posts').select('id,group_id,user_id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').eq('group_id', group.id).order('created_at', { ascending: false }).limit(50)
     if (error) setNotice(error.message)
