@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles, Pencil, Flag, Ban, ShoppingBag, Coins, Sun, Moon, Camera, Gamepad2 } from 'lucide-react'
-import { isSupabaseConfigured, supabase } from './lib/supabase'\nimport GamesSection from './Games'
+import { isSupabaseConfigured, supabase } from './lib/supabase'
+import GamesSection from './Games'
 
 type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null; dating_enabled?: boolean; interests?: string[] }
 type Post = { id: string; user_id?: string; content: string; image_url?: string | null; created_at: string; profiles?: Profile }
@@ -12,7 +13,8 @@ type ConversationRow = { conversation_id: string; user_id: string; profiles?: Pr
 type MessageRow = { id: string; conversation_id: string; sender_id: string; content: string; created_at: string }
 type NotificationRow = { id: string; type: string; created_at: string; read_at: string | null; profiles?: Profile }
 type StoreItem = { id: string; name: string; description: string; category: 'gift' | 'pet' | 'style'; price_coins: number; icon_emoji: string; rarity: 'common' | 'rare' | 'epic' | 'legendary' }
-type CoinTransaction = { id: string; amount_delta: number; transaction_type: string; description: string; created_at: string }\ntype StoryRow = { id: string; user_id: string; media_url: string; media_type: 'image'; caption: string; created_at: string; expires_at: string; profiles?: Profile }
+type CoinTransaction = { id: string; amount_delta: number; transaction_type: string; description: string; created_at: string }
+type StoryRow = { id: string; user_id: string; media_url: string; media_type: 'image'; caption: string; created_at: string; expires_at: string; profiles?: Profile }
 
 const demoPosts: Post[] = [
   { id: 'demo-1', content: 'Добро пожаловать в VIBE ✨ Здесь можно делиться моментами, находить друзей и быть на своей волне.', created_at: new Date().toISOString(), profiles: { id: '1', display_name: 'Команда VIBE', username: 'vibe_team', city: 'Душанбе', bio: null, avatar_url: null } },
