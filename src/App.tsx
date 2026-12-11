@@ -353,6 +353,10 @@ export default function App() {
     event.preventDefault()
     if (!draft.trim()) return
     if (!session || !supabase) { setNotice('Войдите, чтобы публиковать записи.'); setAuthOpen(true); return }
+    if (postImage && (!['image/jpeg','image/png','image/webp','image/gif'].includes(postImage.type) || postImage.size > 10 * 1024 * 1024)) {
+      setNotice('Выбери JPG, PNG, WEBP или GIF размером до 10 МБ.')
+      return
+    }
     setBusy(true)
     let imageUrl: string | null = null
     if (postImage) {
@@ -423,6 +427,10 @@ export default function App() {
   const saveProfile = async (event: FormEvent) => {
     event.preventDefault()
     if (!supabase || !session) return
+    if (avatarFile && (!['image/jpeg','image/png','image/webp'].includes(avatarFile.type) || avatarFile.size > 10 * 1024 * 1024)) {
+      setNotice('Для аватара выбери JPG, PNG или WEBP размером до 10 МБ.')
+      return
+    }
     setBusy(true); setNotice('')
     let avatarUrl = profile?.avatar_url || null
     if (avatarFile) {
