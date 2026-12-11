@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles } from 'lucide-react'
+import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles, Pencil } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 
 type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null }
@@ -25,6 +25,11 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [editName, setEditName] = useState('')
+  const [editUsername, setEditUsername] = useState('')
+  const [editCity, setEditCity] = useState('')
+  const [editBio, setEditBio] = useState('')
 
   useEffect(() => {
     if (!supabase) return
@@ -37,7 +42,13 @@ export default function App() {
     if (!session?.user || !supabase) { setProfile(null); return }
     const load = async () => {
       const { data } = await supabase!.from('profiles').select('*').eq('id', session.user.id).maybeSingle()
-      if (data) setProfile(data as Profile)
+      if (data) {
+        setProfile(data as Profile)
+        setEditName(data.display_name || '')
+        setEditUsername(data.username || '')
+        setEditCity(data.city || '')
+        setEditBio(data.bio || '')
+      }
       const { data: feed } = await supabase!.from('posts').select('id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(30)
       if (feed) setPosts(feed as unknown as Post[])
     }
@@ -72,6 +83,16 @@ export default function App() {
     setBusy(false)
   }
 
+  const saveProfile = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!supabase || !session) return
+    setBusy(true); setNotice('')
+    const { data, error } = await supabase.from('profiles').update({ display_name: editName.trim(), username: editUsername.trim().toLowerCase(), city: editCity.trim() || null, bio: editBio.trim() || null, updated_at: new Date().toISOString() }).eq('id', session.user.id).select('*').single()
+    if (error) setNotice(error.message)
+    else { setProfile(data as Profile); setProfileOpen(false); setNotice('Профиль сохранён.') }
+    setBusy(false)
+  }
+
   const signOut = async () => { await supabase?.auth.signOut(); setSession(null) }
   const openAuth = (mode: 'login' | 'signup' = 'signup') => { setAuthMode(mode); setAuthOpen(true); setNotice('') }
 
@@ -82,7 +103,8 @@ export default function App() {
     </header>
     <main className="layout">
       <aside className="sidebar left-sidebar"><div className="side-profile"><div className="avatar big">{initials(profile?.display_name || 'V')}</div><div><strong>{profile?.display_name || (session ? session.user.email : 'Твоя страница')}</strong><span>{profile?.city || 'Создай свой профиль'}</span></div></div>
-        <nav className="nav-list"><a className="nav-item active"><Activity size={19}/>Лента</a><a className="nav-item" onClick={() => setNotice('Раздел друзей появится в следующем этапе разработки.')}><Users size={19}/>Друзья</a><a className="nav-item" onClick={() => setNotice('Раздел сообщений появится в следующем этапе разработки.')}><MessageCircle size={19}/>Сообщения</a><a className="nav-item" onClick={() => setNotice('Раздел групп появится в следующем этапе разработки.')}><Compass size={19}/>Сообщества</a><a className="nav-item" onClick={() => setNotice('Настройки профиля появятся в следующем этапе разработки.')}><UserRound size={19}/>Моя страница</a></nav>
+        <nav className="nav-list"><a className="nav-item active"><Activity size={19}/>Лента</a><a className="nav-item" onClick={() => setNotice('Раздел друзей появится в следующем этапе разработки.')}><Users size={19}/>Друзья</a><a className="nav-item" onClick={() => setNotice('Раздел сообщений появится в следующем этапе разработки.')}><MessageCircle size={19}/>Сообщения</a><a className="nav-item" onClick={() => setNotice('Раздел групп появится в следующем этапе разработки.')}><Compass size={19}/>Сообщества</a><a className="nav-item" onClick={() => session ? setProfileOpen(true) : openAuth('signup')}><UserRound size={19}/>Моя страница</a></nav>
+        {session && <button className="edit-profile-button" onClick={() => setProfileOpen(true)}><Pencil size={14}/> Редактировать профиль</button>}
         <div className="sidebar-note"><Sparkles size={17}/><strong>Будь на своей волне</strong><span>Твоя жизнь. Твои люди. Твой VIBE.</span></div>
       </aside>
       <section className="feed-column"><div className="welcome-banner"><div className="welcome-orb orb-one"/><div className="welcome-orb orb-two"/><div className="welcome-copy"><span className="eyebrow"><Sparkles size={13}/> ТВОЁ ПРОСТРАНСТВО</span><h1>Лови свой <em>VIBE.</em></h1><p>Общайся, делись моментами и находи своих людей.</p><button onClick={() => openAuth('signup')}>Присоединиться <span>↗</span></button></div><div className="banner-symbol">✳</div></div>
@@ -94,6 +116,7 @@ export default function App() {
       <aside className="sidebar right-sidebar"><div className="right-card"><span className="eyebrow">НАЧНИ ЗДЕСЬ</span><h3>Твой VIBE начинается с тебя</h3><p>Создай профиль, расскажи о себе и найди людей со схожими интересами.</p><button className="outline-button" onClick={() => openAuth('signup')}>Создать страницу <Plus size={16}/></button></div><div className="right-card mini-card"><div className="mini-icon"><Users size={18}/></div><div><strong>Твои люди рядом</strong><p>Скоро здесь появятся рекомендации друзей и сообществ.</p></div></div><div className="footer-links">О проекте · Правила · Конфиденциальность<br/>© 2026 VIBE</div></aside>
     </main>
     {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Закрыть"><X size={15}/></button></div>}
+    {profileOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setProfileOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setProfileOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ТВОЯ СТРАНИЦА</span><h2>Редактировать профиль</h2><p>Расскажи немного о себе.</p><form onSubmit={saveProfile}><label>Имя<input required maxLength={60} value={editName} onChange={e => setEditName(e.target.value)} /></label><label>Имя пользователя<input required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" value={editUsername} onChange={e => setEditUsername(e.target.value)} /></label><label>Город<input maxLength={80} value={editCity} onChange={e => setEditCity(e.target.value)} placeholder="Например, Душанбе" /></label><label>О себе<input maxLength={180} value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Пара слов о себе" /></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Сохраняю…' : 'Сохранить профиль'}</button></form></section></div>}
     {authOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setAuthOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ДОБРО ПОЖАЛОВАТЬ В VIBE</span><h2>{authMode === 'signup' ? 'Создай свою страницу' : 'С возвращением'}</h2><p>Твоё место для общения и новых историй.</p><form onSubmit={handleAuth}>{authMode === 'signup' && <label>Как тебя зовут<input required value={name} onChange={e => setName(e.target.value)} placeholder="Твоё имя"/></label>}<label>Электронная почта<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com"/></label><label>Пароль<input required minLength={6} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Подождите…' : authMode === 'signup' ? 'Зарегистрироваться' : 'Войти'}</button></form>{notice && <div className="auth-notice">{notice}</div>}<div className="auth-switch">{authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); setNotice('') }}>{authMode === 'signup' ? 'Войти' : 'Создать аккаунт'}</button></div></section></div>}
   </div>
 }
