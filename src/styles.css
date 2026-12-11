@@ -922,3 +922,38 @@ body{
 .profile-photo-grid:empty{display:none}
 .profile-photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #302F3B}
 @media(max-width:520px){.profile-extra-grid{grid-template-columns:1fr}.profile-track{grid-template-columns:22px minmax(0,1fr)}.profile-track>small{grid-column:2}}
+
+
+/* VIBE virtual companion */
+.pet-panel{display:grid;gap:16px}
+.pet-badge{align-self:flex-start;padding:9px 13px;border:1px solid #49435D;border-radius:999px;color:#D9CCFF;background:#242330;font-size:11px;font-weight:750}
+.pet-adopt{padding:24px;text-align:center}
+.pet-adopt-art{font-size:54px;margin:8px auto 14px;filter:drop-shadow(0 8px 18px #A78BFA35)}
+.pet-adopt h3,.pet-hero-info h3{margin:4px 0 8px;font-size:22px;color:#F4F1FA}
+.pet-adopt>p{max-width:520px;margin:0 auto 20px;color:#A6A5B2;font-size:13px;line-height:1.6}
+.pet-species-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.pet-species{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:14px 10px;border:1px solid #302F3B;border-radius:16px;background:#14151C;color:#F4F1FA;text-align:center;cursor:pointer}
+.pet-species.selected{border-color:#A78BFA;background:#292436;box-shadow:0 0 0 2px #A78BFA20}
+.pet-species>span{font-size:34px}.pet-species strong{font-size:13px}.pet-species small{font-size:10px;line-height:1.45;color:#A6A5B2}
+.pet-adopt>input{width:min(100%,360px);display:block;margin:0 auto 12px;padding:12px 14px;border:1px solid #302F3B;border-radius:12px;background:#101116;color:#F4F1FA}
+.pet-adopt>.publish-button{padding:12px 22px}
+.pet-hero{position:relative;display:flex;align-items:center;gap:22px;overflow:hidden;padding:25px}
+.pet-hero-glow{position:absolute;width:220px;height:220px;left:20px;top:-95px;border-radius:50%;background:#A78BFA20;filter:blur(25px)}
+.pet-hero-avatar{position:relative;display:grid;place-items:center;flex:0 0 120px;height:120px;border-radius:30px;background:radial-gradient(circle,#41345D,#242330 72%);font-size:70px}
+.pet-hero-info{position:relative;flex:1;min-width:0}.pet-hero-info p{margin:0 0 14px;color:#A6A5B2;font-size:13px}
+.pet-xp{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;color:#A6A5B2;font-size:11px}.pet-xp strong{color:#D9CCFF}
+.pet-meter-track{height:8px;overflow:hidden;border-radius:99px;background:#302F3B}.pet-meter-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8B7CF6,#C5B5FF)}
+.pet-care,.pet-skins{padding:20px}
+.pet-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.pet-section-title h3{margin:3px 0 0;color:#F4F1FA;font-size:17px}
+.pet-section-title>svg{color:#C5B5FF}
+.pet-meter{margin:13px 0}.pet-meter>div:first-child{display:flex;justify-content:space-between;margin-bottom:7px;color:#CFCAD9;font-size:12px}.pet-meter strong{color:#D9CCFF}
+.pet-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:20px}
+.pet-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:78px;padding:10px 5px;border:1px solid #393544;border-radius:13px;background:#242330;color:#E7E0F7;font-size:11px;cursor:pointer}
+.pet-actions button svg{width:19px;height:19px;color:#C5B5FF}.pet-actions button:disabled{opacity:.5}
+.pet-note{margin:14px 0 0;color:#9692A3;font-size:11px;line-height:1.5}
+.pet-skin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pet-skin{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 8px;border:1px solid #302F3B;border-radius:14px;background:#14151C;text-align:center}
+.pet-skin>span{font-size:34px}.pet-skin strong{color:#F4F1FA;font-size:12px}.pet-skin small{color:#A6A5B2;font-size:10px}
+.pet-skin button{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;font-size:10px;padding:7px 5px}
+@media(max-width:600px){.pet-species-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-hero{gap:14px;padding:17px}.pet-hero-avatar{flex-basis:88px;height:88px;border-radius:22px;font-size:54px}.pet-hero-info h3{font-size:19px}.pet-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-care,.pet-skins{padding:15px}.pet-section-title{align-items:flex-start}.pet-section-title .outline-button{font-size:10px;padding:8px}}
