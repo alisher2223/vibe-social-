@@ -359,3 +359,24 @@ button:disabled{cursor:not-allowed;filter:saturate(.65)}
  .store-item-info{padding:11px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* VIBE finishing pass: interaction feedback and content readability */
+button,.outline-button,.filter-button{ -webkit-tap-highlight-color:transparent; }
+button:disabled{cursor:not-allowed;opacity:.62;transform:none!important}
+.post-content,.comment-row p,.group-detail p{overflow-wrap:anywhere;word-break:break-word}
+.post-image{height:auto;max-width:100%;object-fit:contain}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.notification-row,.comment-row{min-width:0}
+.notification-row p,.notification-row strong,.comment-row p{overflow-wrap:anywhere}
+.comments-list,.notification-list{overscroll-behavior:contain}
+.people-mode-switch button,.store-categories button{min-height:38px}
+.person-card .safety-action{min-height:34px}
+@media(max-width:680px){
+ .welcome-banner{overflow:hidden}
+ .welcome-copy{position:relative;z-index:1}
+ .post-head{min-width:0}
+ .post-author{overflow:hidden}
+ .post-author strong,.post-author span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .notification-modal,.comments-modal{width:calc(100% - 24px)}
+}
