@@ -963,3 +963,112 @@ body{
 .store-item-art-rc{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#4a2675 0%,#241936 48%,#19121f 100%)!important}
 .store-item-art-rc .store-gift-image{display:block;width:100%;height:100%;max-height:190px;object-fit:contain;filter:drop-shadow(0 12px 18px #0009);transition:transform .25s ease}
 .store-item:hover .store-item-art-rc .store-gift-image{transform:translateY(-4px) scale(1.04)}
+
+
+/* VIBE Fresh daylight palette */
+:root{
+  color-scheme:light;
+  --vibe-bg:#F4F7FF;
+  --vibe-surface:#FFFFFF;
+  --vibe-text:#252B3A;
+  --vibe-muted:#78839A;
+  --vibe-accent:#7967E8;
+  --vibe-blue:#6FA8F5;
+  --vibe-mint:#71CDB8;
+  --vibe-line:#E5EAF5;
+}
+html,body,#root,.app-shell{min-height:100%;background:#F4F7FF!important;color:#252B3A!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(165,184,255,.34),transparent 36%),
+  radial-gradient(ellipse at 92% 16%,rgba(135,221,202,.23),transparent 32%),
+  linear-gradient(180deg,#F8FAFF 0%,#F1F5FC 100%)!important;
+}
+.topbar{background:rgba(255,255,255,.88)!important;border-bottom:1px solid #E5EAF5!important;box-shadow:0 8px 28px rgba(57,75,120,.07)!important;backdrop-filter:blur(18px)}
+.brand,.brand:hover{color:#283149!important}
+.brand-mark,.auth-logo{background:linear-gradient(135deg,#8B7CF6,#68B6E8)!important;color:white!important;box-shadow:0 6px 18px #8B7CF633!important}
+.brand-dot,.eyebrow,.feed-heading .eyebrow{color:#7967E8!important}
+.search-box{background:#F4F6FC!important;border-color:#E5EAF5!important;color:#8994AA!important}
+.search-box input{color:#30384B!important}
+.layout{color:#252B3A!important}
+.left-sidebar{background:rgba(255,255,255,.76)!important;border-color:#E5EAF5!important;box-shadow:0 12px 32px rgba(57,75,120,.045)!important}
+.side-profile{border-color:#E9EDF6!important}
+.nav-item{color:#78839A!important}
+.nav-item.active,.nav-item:hover{background:#EEEAFE!important;color:#6958D5!important;box-shadow:inset 3px 0 0 #8B7CF6!important}
+.card,.right-card,.composer,.post,.person-card,.group-card,.messenger,.profile-page,.game-card,.wallet-history{
+ background:rgba(255,255,255,.94)!important;border-color:#E5EAF5!important;color:#252B3A!important;
+ box-shadow:0 12px 32px rgba(57,75,120,.065)!important;
+}
+.composer textarea,.post-content,.post-author strong,.person-info strong,.group-detail h2{color:#30384B!important}
+.composer textarea::placeholder,.post-author span,.store-footnote,.empty-state,.empty-comments{color:#8994AA!important}
+.publish-button,.welcome-copy button{
+ background:linear-gradient(110deg,#8B7CF6,#68A9EE)!important;color:#fff!important;
+ box-shadow:0 7px 20px rgba(121,103,232,.22)!important;border-radius:13px!important;
+}
+.outline-button{background:#F3F1FF!important;border-color:#DED8FF!important;color:#6958D5!important}
+.outline-button:hover{background:#EAE6FF!important;border-color:#A99BFA!important}
+.avatar{background:linear-gradient(135deg,#A99DFB,#80BCEB)!important;color:#fff!important}
+.story-add>span{background:#F2F0FF!important;border:2px solid #8B7CF6!important;color:#6958D5!important}
+.story-bubble img{border:3px solid #8B7CF6!important}
+.story-more,.filter-button{background:#fff!important;border-color:#E5EAF5!important;color:#6958D5!important}
+.post-actions{border-color:#EDF0F7!important}
+.post-actions button{color:#8994AA!important}
+.post-actions button.liked,.post-actions button.liked svg{color:#7967E8!important;stroke:#7967E8!important}
+.people-mode-switch{background:#F1F4FB!important;border-color:#E5EAF5!important}
+.people-mode-switch button{color:#78839A!important}
+.people-mode-switch button.active,.game-selector button.active{background:#EAE6FF!important;border-color:#D5CCFF!important;color:#6958D5!important}
+.game-selector button{background:#fff!important;border-color:#E5EAF5!important;color:#56627A!important}
+.game-card-head>svg,.mini-icon,.group-icon,.notification-avatar{background:#EEF0FF!important;color:#7967E8!important}
+.message-bubble{background:#EEF2FA!important;color:#30384B!important}
+.message-bubble.mine{background:#E8E2FF!important;color:#4B4385!important}
+.conversation-item{color:#56627A!important}
+.conversation-item.selected,.conversation-item:hover{background:#F0EDFF!important;color:#6958D5!important}
+.conversation-list{background:#F8FAFF!important;border-color:#E5EAF5!important}
+.auth-modal{background:#fff!important;border-color:#E5EAF5!important;color:#252B3A!important;box-shadow:0 24px 80px rgba(44,58,100,.18)!important}
+.auth-modal input,.auth-modal textarea{background:#F7F9FD!important;border-color:#E1E7F2!important;color:#30384B!important}
+.auth-modal label{color:#56627A!important}
+.modal-close,.icon-button{color:#78839A!important}
+.mobile-nav{background:rgba(255,255,255,.96)!important;border-top:1px solid #E5EAF5!important;box-shadow:0 -10px 30px rgba(57,75,120,.08)!important}
+.mobile-nav button{color:#8994AA!important}
+.mobile-nav button.mobile-nav-active{color:#6958D5!important;background:#F0EDFF!important;border-radius:12px!important}
+.toast{background:#fff!important;border-color:#DCD6FF!important;color:#30384B!important;box-shadow:0 10px 28px rgba(57,75,120,.12)!important}
+.store-wallet{background:linear-gradient(135deg,#EEEAFE,#E7F5FF)!important;border-color:#DCD6FF!important;color:#6958D5!important}
+.store-item{background:#fff!important;border-color:#E5EAF5!important}
+.store-item-art{background:radial-gradient(circle at 50% 45%,#E7E5FF 0%,#EEF5FF 52%,#F8FAFF 100%)!important}
+.settings-theme{background:#F7F9FD!important;border-color:#E5EAF5!important}
+.settings-theme span,.settings-theme small{color:#8994AA!important}
+.settings-theme strong{color:#30384B!important}
+.danger-action{color:#C45B78!important;border-color:#F1CED8!important}
+.store-shortcut{border-color:#E1DBFF!important;background:#F4F1FF!important;color:#6958D5!important}
+.store-shortcut:hover{border-color:#A99BFA!important;color:#5949C5!important;background:#ECE8FF!important}
+.profile-form-divider{border-color:#E8ECF5!important;color:#7967E8!important}
+.profile-form-hint{color:#8994AA!important}
+.profile-detail-line{color:#7967E8!important}
+.profile-extra{border-color:#E5EAF5!important;background:#F8FAFF!important}
+.profile-extra>span{color:#7967E8!important}
+.profile-extra>strong{color:#56627A!important}
+.profile-track{border-color:#E9EDF6!important}
+.profile-track>span{color:#7967E8!important}
+.profile-track>strong{color:#30384B!important}
+.profile-track>small{color:#8994AA!important}
+.profile-photo-grid img{border-color:#E5EAF5!important}
+.pet-badge{border-color:#DCD6FF!important;color:#6958D5!important;background:#F3F0FF!important}
+.pet-adopt h3,.pet-hero-info h3,.pet-section-title h3{color:#30384B!important}
+.pet-adopt>p,.pet-hero-info p,.pet-meter>div:first-child{color:#78839A!important}
+.pet-species{border-color:#E5EAF5!important;background:#F8FAFF!important;color:#30384B!important}
+.pet-species.selected{border-color:#A99BFA!important;background:#F0EDFF!important;box-shadow:0 0 0 2px #8B7CF61A!important}
+.pet-species small,.pet-note{color:#8994AA!important}
+.pet-adopt>input{border-color:#E1E7F2!important;background:#F7F9FD!important;color:#30384B!important}
+.pet-hero-avatar{background:radial-gradient(circle,#E9E5FF,#EAF5FF 75%)!important}
+.pet-hero-glow{background:#A99BFA30!important}
+.pet-xp{color:#8994AA!important}.pet-xp strong,.pet-meter strong{color:#7967E8!important}
+.pet-meter-track{background:#E9EDF6!important}
+.pet-meter-track i{background:linear-gradient(90deg,#8B7CF6,#6FB7E8)!important}
+.pet-actions button{border-color:#E5EAF5!important;background:#F7F9FD!important;color:#56627A!important}
+.pet-actions button svg{color:#7967E8!important}
+.pet-skin{border-color:#E5EAF5!important;background:#F8FAFF!important}
+.pet-skin strong{color:#30384B!important}.pet-skin small{color:#8994AA!important}
+.store-item-art-rc{background:radial-gradient(ellipse at 50% 58%,#E7DFFF 0%,#EEF1FF 50%,#F8FAFF 100%)!important}
+.auth-switch button.active{background:#EEEAFE!important;color:#6958D5!important;border-radius:9px}
+.forgot-password{color:#7967E8!important}
+@media(max-width:680px){.mobile-nav{background:rgba(255,255,255,.97)!important}}
