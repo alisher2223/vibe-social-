@@ -142,7 +142,7 @@ export default function App() {
     setBusy(false)
   }
 
-  const openNotifications = async () => {
+  useEffect(() => { if (session?.user) void loadStories(); else setStories([]) }, [session])\n\n  const openNotifications = async () => {
     if (!supabase || !session) { openAuth('login'); return }
     const { data, error } = await supabase.from('notifications').select('id,type,created_at,read_at,profiles!notifications_actor_id_fkey(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(40)
     if (error) setNotice(error.message)
