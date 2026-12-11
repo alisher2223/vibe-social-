@@ -10,7 +10,8 @@ type GroupRow = { id: string; name: string; description: string | null; owner_id
 type GroupPostRow = { id: string; group_id: string; user_id: string; content: string; created_at: string; profiles?: Profile }
 type ConversationRow = { conversation_id: string; user_id: string; profiles?: Profile }
 type MessageRow = { id: string; conversation_id: string; sender_id: string; content: string; created_at: string }
-type NotificationRow = { id: string; type: string; created_at: string; read_at: string | null; profiles?: Profile }\ntype StoreItem = { id: string; name: string; description: string; category: 'gift' | 'pet' | 'style'; price_coins: number; icon_emoji: string; rarity: 'common' | 'rare' | 'epic' | 'legendary' }
+type NotificationRow = { id: string; type: string; created_at: string; read_at: string | null; profiles?: Profile }
+type StoreItem = { id: string; name: string; description: string; category: 'gift' | 'pet' | 'style'; price_coins: number; icon_emoji: string; rarity: 'common' | 'rare' | 'epic' | 'legendary' }
 
 const demoPosts: Post[] = [
   { id: 'demo-1', content: 'Добро пожаловать в VIBE ✨ Здесь можно делиться моментами, находить друзей и быть на своей волне.', created_at: new Date().toISOString(), profiles: { id: '1', display_name: 'Команда VIBE', username: 'vibe_team', city: 'Душанбе', bio: null, avatar_url: null } },
@@ -46,7 +47,9 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [people, setPeople] = useState<Profile[]>([])
   const [peopleMode, setPeopleMode] = useState<'people' | 'dating' | 'matches'>('people')
-  const [matchedPeople, setMatchedPeople] = useState<Profile[]>([])\n  const [storeItems, setStoreItems] = useState<StoreItem[]>([])\n  const [storeCategory, setStoreCategory] = useState<'all' | 'gift' | 'pet' | 'style'>('all')
+  const [matchedPeople, setMatchedPeople] = useState<Profile[]>([])
+  const [storeItems, setStoreItems] = useState<StoreItem[]>([])
+  const [storeCategory, setStoreCategory] = useState<'all' | 'gift' | 'pet' | 'style'>('all')
   const [datingEnabled, setDatingEnabled] = useState(false)
   const [followingIds, setFollowingIds] = useState<string[]>([])
   const [groups, setGroups] = useState<GroupRow[]>([])
