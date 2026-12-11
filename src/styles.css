@@ -491,3 +491,66 @@ body{background:radial-gradient(ellipse at 50% -18%,#eeeaff 0,transparent 42%),#
 .footer-links,.empty-state,.empty-comments,.store-footnote{color:#858b98}
 .edit-profile-button{background:#f7f6ff;border-color:#e5e1fa;color:#6b5ec8}
 @media(max-width:760px){.mobile-nav{backdrop-filter:blur(24px)}}
+
+
+/* VIBE dark theme */
+:root[data-theme="dark"]{color-scheme:dark;--muted:#9299a7;--line:#2b3039;--panel:#171a20;--accent:#a99af7;--pink:#e6a4c9}
+:root[data-theme="dark"] body,:root[data-theme="dark"] .app-shell{background:#0d0f12!important;color:#f4f5f7}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 48% -20%,#25203b 0,transparent 42%),#0d0f12!important}
+:root[data-theme="dark"] .topbar{background:rgba(13,15,18,.94)!important;border-bottom:1px solid #282d35!important}
+:root[data-theme="dark"] .topbar .brand{color:#f5f6f8!important}
+:root[data-theme="dark"] .search-box{background:#171a20!important;border-color:#292e36!important;color:#9299a7}
+:root[data-theme="dark"] .search-box input{color:#f5f6f8!important}
+:root[data-theme="dark"] .icon-button,:root[data-theme="dark"] .more-button,:root[data-theme="dark"] .modal-close{color:#aeb4c0}
+:root[data-theme="dark"] .login-button,:root[data-theme="dark"] .profile-chip{background:#1c2027;border-color:#363d48;color:#e9ecf2}
+:root[data-theme="dark"] .nav-item{color:#aeb3bd}
+:root[data-theme="dark"] .nav-item:hover,:root[data-theme="dark"] .nav-item.active{background:#202329!important;color:#fff!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .right-card,:root[data-theme="dark"] .composer,:root[data-theme="dark"] .person-card,:root[data-theme="dark"] .group-card,:root[data-theme="dark"] .group-create,:root[data-theme="dark"] .group-detail,:root[data-theme="dark"] .messenger,:root[data-theme="dark"] .profile-page,:root[data-theme="dark"] .post{background:#15181d!important;border-color:#282d35!important;color:#f4f5f7}
+:root[data-theme="dark"] .composer textarea,:root[data-theme="dark"] .auth-modal input,:root[data-theme="dark"] .group-create input,:root[data-theme="dark"] .group-create textarea{background:#101318!important;color:#f5f6f8!important;border-color:#303641!important}
+:root[data-theme="dark"] .composer textarea::placeholder,:root[data-theme="dark"] .search-box input::placeholder{color:#858c98}
+:root[data-theme="dark"] .composer-bottom,:root[data-theme="dark"] .post-actions,:root[data-theme="dark"] .conversation-list,:root[data-theme="dark"] .notification-row,:root[data-theme="dark"] .wallet-transaction,:root[data-theme="dark"] .blocked-user-row{border-color:#292e36!important}
+:root[data-theme="dark"] .subtle-action,:root[data-theme="dark"] .post-actions button,:root[data-theme="dark"] .post-author span,:root[data-theme="dark"] .person-info span,:root[data-theme="dark"] .profile-username,:root[data-theme="dark"] .profile-post-date{color:#9299a7}
+:root[data-theme="dark"] .post-content,:root[data-theme="dark"] .comment-row p,:root[data-theme="dark"] .profile-page-main p,:root[data-theme="dark"] .person-info p{color:#d0d3dc}
+:root[data-theme="dark"] .feed-heading h2,:root[data-theme="dark"] .right-card h3,:root[data-theme="dark"] .group-detail h2,:root[data-theme="dark"] .profile-page-main h2{color:#f4f5f7}
+:root[data-theme="dark"] .eyebrow,:root[data-theme="dark"] .feed-heading .eyebrow{color:#aaa0e9}
+:root[data-theme="dark"] .publish-button,:root[data-theme="dark"] .welcome-copy button{background:linear-gradient(100deg,#b5a5ff,#e3a4ca)!important;color:#21192c!important}
+:root[data-theme="dark"] .outline-button{background:#20242b!important;border-color:#353b45!important;color:#edf0f4!important}
+:root[data-theme="dark"] .outline-button:hover{background:#2a3039!important}
+:root[data-theme="dark"] .profile-cover{background:linear-gradient(120deg,#252a34,#343c4b 55%,#242932)!important}
+:root[data-theme="dark"] .profile-avatar{border-color:#15181d!important}
+:root[data-theme="dark"] .profile-interest-chip{background:#222832;border-color:#3a414d;color:#d7dce5}
+:root[data-theme="dark"] .mobile-nav{background:rgba(17,19,23,.96)!important;border-top:1px solid #292e36!important;box-shadow:0 -8px 28px #0005!important}
+:root[data-theme="dark"] .mobile-nav button{color:#858c98}
+:root[data-theme="dark"] .mobile-nav button.mobile-nav-active{color:#fff!important;background:#292e36!important}
+:root[data-theme="dark"] .toast{background:#222831!important;border-color:#414956!important;color:#fff!important}
+:root[data-theme="dark"] .auth-modal{background:#171a20!important;border-color:#343b46!important;color:#f4f5f7}
+:root[data-theme="dark"] .auth-modal>p,:root[data-theme="dark"] .auth-switch{color:#989eac}
+:root[data-theme="dark"] .auth-modal label{color:#c7cbd4}
+:root[data-theme="dark"] .auth-modal input{background:#101318!important;border-color:#303641!important;color:#fff!important}
+:root[data-theme="dark"] .auth-switch button,:root[data-theme="dark"] .forgot-password{color:#d0c5ff}
+:root[data-theme="dark"] .auth-notice{background:#30243b;color:#e5d5ff}
+:root[data-theme="dark"] .setup-notice{background:#211c17;border-color:#4a3c2d;color:#d5b98c}
+:root[data-theme="dark"] .store-wallet{background:#202630!important;border-color:#414956!important;color:#d9c7fa!important}
+:root[data-theme="dark"] .store-wallet strong{color:#fff}
+:root[data-theme="dark"] .store-item{background:#171a20!important;border-color:#303641!important}
+:root[data-theme="dark"] .store-item-art{background:radial-gradient(circle at 50% 45%,#58406d 0%,#292238 48%,#191a27 100%)!important;border-color:#343044!important}
+:root[data-theme="dark"] .store-item-art small{color:#c7b3e8}
+:root[data-theme="dark"] .store-item-bottom>span{color:#e3c6ff}
+:root[data-theme="dark"] .mini-icon,:root[data-theme="dark"] .group-icon,:root[data-theme="dark"] .notification-avatar{background:#282239!important;color:#c7aaff!important}
+:root[data-theme="dark"] .message-bubble{background:#282b39!important;color:#eee!important}
+:root[data-theme="dark"] .message-bubble.mine{background:#49385e!important;color:#eee!important}
+:root[data-theme="dark"] .message-bubble time{color:#b6a9c8}
+:root[data-theme="dark"] .conversation-item{color:#ddd}
+:root[data-theme="dark"] .conversation-item.selected,:root[data-theme="dark"] .conversation-item:hover{background:#282239!important;color:#fff}
+:root[data-theme="dark"] .footer-links,:root[data-theme="dark"] .empty-state,:root[data-theme="dark"] .empty-comments,:root[data-theme="dark"] .store-footnote{color:#9299a7}
+:root[data-theme="dark"] .edit-profile-button{background:#191724;border-color:#353044;color:#c7b5eb}
+:root[data-theme="dark"] .people-mode-switch{background:#11131d!important;border-color:#292c39!important}
+:root[data-theme="dark"] .people-mode-switch button{color:#9298a8}
+:root[data-theme="dark"] .people-mode-switch button.active{background:#302641!important;color:#eadcff!important}
+:root[data-theme="dark"] .feed-filter-menu{background:#171a20;color:#eee;border-color:#303641}
+:root[data-theme="dark"] .theme-toggle{color:#f2d58b;background:#222831;border-color:#3b424d}
+
+.theme-toggle{width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid #e2e4eb;border-radius:50%;background:#f3f1ff;color:#6659ce;padding:0;transition:background .18s,transform .18s}
+.theme-toggle:hover{transform:rotate(-10deg);background:#eae7ff}
+.top-actions{gap:10px}
+@media(max-width:420px){.theme-toggle{width:34px;height:34px}.top-actions{gap:4px}}
