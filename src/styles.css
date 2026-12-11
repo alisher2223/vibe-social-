@@ -429,3 +429,65 @@ body{background:#0d0f12;color:#f4f5f7}
  .mobile-nav button svg{width:22px;height:22px}
  .app-shell{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 }
+
+
+/* VIBE light premium palette */
+:root{color-scheme:light;--muted:#747b89;--line:#e7e9ef;--panel:#ffffff;--accent:#7c6ee6;--pink:#d98bb8}
+html,body,.app-shell{background:#f5f6fa!important;color:#20232b}
+body{background:radial-gradient(ellipse at 50% -18%,#eeeaff 0,transparent 42%),#f5f6fa!important;color:#20232b}
+.topbar{background:rgba(255,255,255,.9)!important;border-bottom:1px solid #e8eaf0!important;box-shadow:0 3px 18px #202b4208}
+.topbar .brand{color:#20232b!important}
+.brand-mark,.auth-logo{background:linear-gradient(135deg,#9c91f5,#e6a6cb);color:#fff}
+.search-box{background:#f5f6fa!important;border:1px solid #e4e6ed!important;color:#7a8090}
+.search-box input{color:#242733!important}
+.icon-button,.more-button,.modal-close{color:#747b89}
+.login-button,.profile-chip{background:#fff;border-color:#e2e4eb;color:#343846}
+.nav-item{color:#707786}
+.nav-item:hover,.nav-item.active{background:#eeecff!important;color:#6557cf!important}
+.card,.right-card,.composer,.person-card,.group-card,.group-create,.group-detail,.messenger,.profile-page,.post{background:#fff!important;border:1px solid #e8eaf0!important;box-shadow:0 5px 22px #28334a0a!important;color:#242733}
+.composer textarea,.auth-modal input,.group-create input,.group-create textarea{background:#fff;color:#242733}
+.composer textarea::placeholder,.search-box input::placeholder{color:#9298a5}
+.composer-bottom,.post-actions,.conversation-list,.notification-row,.wallet-transaction,.blocked-user-row{border-color:#eceef3!important}
+.subtle-action,.post-actions button,.post-author span,.person-info span,.profile-username,.profile-post-date{color:#7c8290}
+.post-content,.comment-row p,.profile-page-main p,.person-info p{color:#4c5260}
+.feed-heading h2,.right-card h3,.group-detail h2,.profile-page-main h2{color:#252936}
+.eyebrow,.feed-heading .eyebrow{color:#8174df}
+.publish-button,.welcome-copy button{background:linear-gradient(100deg,#887cf0,#c18bd3)!important;color:#fff!important}
+.outline-button{background:#f5f5ff!important;border:1px solid #e4e1fb!important;color:#6558c8!important}
+.outline-button:hover{background:#eeecff!important}
+.filter-button,.people-mode-switch{background:#f6f7fa!important;border-color:#e6e8ef!important;color:#596071}
+.people-mode-switch button{color:#747b89}
+.people-mode-switch button.active{background:#eae7ff!important;color:#6254ca!important}
+.avatar{background:linear-gradient(135deg,#a59af5,#e7a9ce);color:#fff}
+.avatar img{border:1px solid #e9eaf0}
+.profile-cover{background:linear-gradient(120deg,#dcd8ff,#e9d8ed 55%,#dce5f5)!important}
+.profile-avatar{border-color:#fff!important;box-shadow:0 0 0 1px #e4e5ed,0 8px 22px #252b3b12}
+.profile-interest-chip{background:#f3f1ff;border:1px solid #e5e1ff;color:#675bc2}
+.mobile-nav{background:rgba(255,255,255,.94)!important;border-top:1px solid #e7e9ef!important;box-shadow:0 -6px 24px #25304a0b!important}
+.mobile-nav button{color:#858b98}
+.mobile-nav button.mobile-nav-active{color:#6659ce!important;background:#f0eeff!important}
+.toast{background:#fff!important;border:1px solid #e3e5ed!important;color:#343846!important;box-shadow:0 12px 35px #26314a18}
+.auth-modal{background:#fff!important;border:1px solid #e7e8ef!important;box-shadow:0 24px 80px #252b3b20!important;color:#252936}
+.auth-modal>p,.auth-switch{color:#777e8d}
+.auth-modal label{color:#555c6b}
+.auth-modal input{background:#f8f9fc!important;border:1px solid #e2e5ed!important;color:#252936!important}
+.auth-modal input:focus{border-color:#9388ed!important}
+.auth-switch button,.forgot-password{color:#6f62d4}
+.auth-notice{background:#f0eeff;color:#5d52b5}
+.setup-notice{background:#fff9eb;border-color:#f1dfb8;color:#96713a}
+.status-dot{background:#d4a34f}
+.store-wallet{background:#f1efff!important;border-color:#e3defd!important;color:#685cc8!important}
+.store-wallet strong{color:#282b38}
+.store-item{background:#fff!important;border-color:#e8eaf0!important}
+.store-item-art{background:radial-gradient(circle at 50% 45%,#e6ddff 0%,#f0edfa 52%,#f8f8fc 100%)!important;border-color:#e9e5f4!important}
+.store-item-art small{color:#786db9}
+.store-item-bottom>span{color:#6f61d0}
+.mini-icon,.group-icon,.notification-avatar{background:#f0eeff!important;color:#7164d0!important}
+.message-bubble{background:#f0f1f6!important;color:#333846!important}
+.message-bubble.mine{background:#e9e5ff!important;color:#41378e!important}
+.message-bubble time{color:#85809d}
+.conversation-item{color:#555c6b}
+.conversation-item.selected,.conversation-item:hover{background:#f0eeff!important;color:#5f54bb}
+.footer-links,.empty-state,.empty-comments,.store-footnote{color:#858b98}
+.edit-profile-button{background:#f7f6ff;border-color:#e5e1fa;color:#6b5ec8}
+@media(max-width:760px){.mobile-nav{backdrop-filter:blur(24px)}}
