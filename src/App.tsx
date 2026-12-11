@@ -469,8 +469,8 @@ export default function App() {
     try {
       if (!supabase) throw new Error('Подключение к Supabase ещё не настроено.')
       if (authMethod === 'phone') {
-        const cleanPhone = phone.trim().replace(/[\\s()-]/g, '')
-        if (!/^\\+[1-9]\\d{7,14}$/.test(cleanPhone)) throw new Error('Введи номер в международном формате, например +992XXXXXXXXX.')
+        const cleanPhone = phone.trim().replace(/[\s()-]/g, '')
+        if (!/^\+[1-9]\d{7,14}$/.test(cleanPhone)) throw new Error('Введи номер в международном формате, например +992XXXXXXXXX.')
         if (!phoneOtpSent) {
           if (authMode === 'signup' && name.trim().length < 2) throw new Error('Укажи имя не короче 2 символов.')
           const { error } = await supabase.auth.signInWithOtp({ phone: cleanPhone, options: { shouldCreateUser: authMode === 'signup', data: { display_name: name.trim() } } })
@@ -478,7 +478,7 @@ export default function App() {
           setPhoneOtpSent(true)
           setNotice('SMS-код отправлен. Введи шестизначный код из сообщения.')
         } else {
-          if (!/^\\d{6}$/.test(phoneOtp.trim())) throw new Error('Введи шестизначный код из SMS.')
+          if (!/^\d{6}$/.test(phoneOtp.trim())) throw new Error('Введи шестизначный код из SMS.')
           const { error } = await supabase.auth.verifyOtp({ phone: cleanPhone, token: phoneOtp.trim(), type: 'sms' })
           if (error) throw error
           setAuthOpen(false); setPhoneOtp(''); setPhoneOtpSent(false)
