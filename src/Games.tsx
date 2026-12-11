@@ -25,7 +25,7 @@ export default function GamesSection({ onNotice }: { onNotice: (message: string)
   }
   const startMafia = () => {
     if (names.length < 4) { onNotice('Для мафии нужно минимум 4 игрока.'); return }
-    const deck = names.map((_,i) => i===0 ? 'Мафия' : i===1 ? 'Детектив' : 'Мирный житель')
+    const deck: string[] = names.map((_,i) => i===0 ? 'Мафия' : i===1 ? 'Детектив' : 'Мирный житель')
     for (let i=deck.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]] }
     setRoles(deck); setMafiaStarted(true)
   }
