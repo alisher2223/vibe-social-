@@ -30,3 +30,6 @@
 
 
 .safety-action{display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;color:#9b8cae;font-size:9px;padding:5px}.safety-action:hover{color:#f0a3c8}
+
+
+.people-mode-switch{display:flex;gap:7px;margin:0 0 12px;padding:5px;border:1px solid #292c39;border-radius:12px;background:#11131d}.people-mode-switch button{flex:1;border:0;border-radius:8px;padding:10px;background:transparent;color:#9298a8;font-size:11px;font-weight:700}.people-mode-switch button.active{background:#302641;color:#eadcff}.dating-optin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin-bottom:12px}.dating-optin strong,.dating-optin span{display:block}.dating-optin strong{font-size:11px}.dating-optin span{font-size:10px;color:#969bad;margin-top:4px}.dating-like{display:flex;align-items:center;justify-content:center;gap:5px;border-color:#77507c;color:#edb4df}
