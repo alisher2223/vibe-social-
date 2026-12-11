@@ -9,6 +9,7 @@ type CommentRow = { id: string; content: string; created_at: string; profiles?: 
 type GroupRow = { id: string; name: string; description: string | null; owner_id: string; created_at: string }
 type ConversationRow = { conversation_id: string; user_id: string; profiles?: Profile }
 type MessageRow = { id: string; conversation_id: string; sender_id: string; content: string; created_at: string }
+type NotificationRow = { id: string; type: string; created_at: string; read_at: string | null; profiles?: Profile }
 
 const demoPosts: Post[] = [
   { id: 'demo-1', content: 'Добро пожаловать в VIBE ✨ Здесь можно делиться моментами, находить друзей и быть на своей волне.', created_at: new Date().toISOString(), profiles: { id: '1', display_name: 'Команда VIBE', username: 'vibe_team', city: 'Душанбе', bio: null, avatar_url: null } },
@@ -50,6 +51,9 @@ export default function App() {
   const [activeConversation, setActiveConversation] = useState<string | null>(null)
   const [messages, setMessages] = useState<MessageRow[]>([])
   const [messageDraft, setMessageDraft] = useState('')
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [notifications, setNotifications] = useState<NotificationRow[]>([])
+  const [unreadCount, setUnreadCount] = useState(0)
 
   useEffect(() => {
     if (!supabase) return
@@ -78,6 +82,23 @@ export default function App() {
     }
     void load()
   }, [session])
+
+  const openNotifications = async () => {
+    if (!supabase || !session) { openAuth('login'); return }
+    const { data, error } = await supabase.from('notifications').select('id,type,created_at,read_at,profiles:actor_id(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(40)
+    if (error) setNotice(error.message)
+    else {
+      setNotifications((data || []) as unknown as NotificationRow[])
+      setUnreadCount((data || []).filter(row => !row.read_at).length)
+      const ids = (data || []).filter(row => !row.read_at).map(row => row.id)
+      if (ids.length) {
+        await supabase.from('notifications').update({ read_at: new Date().toISOString() }).in('id', ids)
+        setNotifications(current => current.map(row => ({ ...row, read_at: row.read_at || new Date().toISOString() })))
+        setUnreadCount(0)
+      }
+      setNotificationsOpen(true)
+    }
+  }
 
   const loadPeople = async () => {
     if (!supabase || !session) { openAuth('login'); return }
@@ -263,7 +284,7 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar"><a className="brand" href="#"><span className="brand-mark">v</span><span>vibe<span className="brand-dot">.</span></span></a>
       <div className="search-box"><Search size={17}/><input value={searchQuery} onChange={e => { setSearchQuery(e.target.value); if (activeTab !== 'people') setActiveTab('people') }} onFocus={() => { if (activeTab !== 'people') { setActiveTab('people'); void loadPeople() } }} placeholder="Поиск людей"/></div>
-      <div className="top-actions"><button className="icon-button" aria-label="Уведомления"><Bell size={19}/></button>{session ? <button className="profile-chip" onClick={signOut}><span className="avatar tiny">{initials(profile?.display_name || session.user.email)}</span><span>Выйти</span></button> : <button className="login-button" onClick={() => openAuth('login')}>Войти</button>}</div>
+      <div className="top-actions"><button className="icon-button notification-button" aria-label="Уведомления" onClick={() => void openNotifications()}><Bell size={19}/>{unreadCount > 0 && <span className="notification-count">{unreadCount > 9 ? '9+' : unreadCount}</span>}</button>{session ? <button className="profile-chip" onClick={signOut}><span className="avatar tiny">{initials(profile?.display_name || session.user.email)}</span><span>Выйти</span></button> : <button className="login-button" onClick={() => openAuth('login')}>Войти</button>}</div>
     </header>
     <main className="layout">
       <aside className="sidebar left-sidebar"><div className="side-profile"><div className="avatar big">{initials(profile?.display_name || 'V')}</div><div><strong>{profile?.display_name || (session ? session.user.email : 'Твоя страница')}</strong><span>{profile?.city || 'Создай свой профиль'}</span></div></div>
@@ -285,6 +306,7 @@ export default function App() {
       <aside className="sidebar right-sidebar"><div className="right-card"><span className="eyebrow">НАЧНИ ЗДЕСЬ</span><h3>Твой VIBE начинается с тебя</h3><p>Создай профиль, расскажи о себе и найди людей со схожими интересами.</p><button className="outline-button" onClick={() => openAuth('signup')}>Создать страницу <Plus size={16}/></button></div><div className="right-card mini-card"><div className="mini-icon"><Users size={18}/></div><div><strong>Твои люди рядом</strong><p>Скоро здесь появятся рекомендации друзей и сообществ.</p></div></div><div className="footer-links">О проекте · Правила · Конфиденциальность<br/>© 2026 VIBE</div></aside>
     </main>
     {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Закрыть"><X size={15}/></button></div>}
+    {notificationsOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setNotificationsOpen(false) }}><section className="auth-modal notifications-modal"><button className="modal-close" onClick={() => setNotificationsOpen(false)} aria-label="Закрыть"><X/></button><span className="eyebrow">VIBE АКТИВНОСТЬ</span><h2>Уведомления</h2><div className="notification-list">{notifications.length ? notifications.map(item => <div className="notification-row" key={item.id}><span className="notification-avatar">{item.type === 'follow' ? <Users size={15}/> : item.type === 'like' ? <Heart size={15}/> : item.type === 'message' ? <MessageCircle size={15}/> : <MessageCircle size={15}/>}</span><div><strong>{item.profiles?.display_name || 'Пользователь'}</strong><p>{item.type === 'follow' ? 'подписался на тебя' : item.type === 'like' ? 'оценил твою публикацию' : item.type === 'comment' ? 'оставил комментарий' : 'отправил тебе сообщение'}</p><time>{timeAgo(item.created_at)}</time></div></div>) : <p className="empty-comments">Пока нет уведомлений.</p>}</div></section></div>}
     {profileOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setProfileOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setProfileOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ТВОЯ СТРАНИЦА</span><h2>Редактировать профиль</h2><p>Расскажи немного о себе.</p><form onSubmit={saveProfile}><label>Имя<input required maxLength={60} value={editName} onChange={e => setEditName(e.target.value)} /></label><label>Имя пользователя<input required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" value={editUsername} onChange={e => setEditUsername(e.target.value)} /></label><label>Город<input maxLength={80} value={editCity} onChange={e => setEditCity(e.target.value)} placeholder="Например, Душанбе" /></label><label>О себе<input maxLength={180} value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Пара слов о себе" /></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Сохраняю…' : 'Сохранить профиль'}</button></form></section></div>}
     {commentPost && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setCommentPost(null) }}><section className="auth-modal comments-modal"><button className="modal-close" onClick={() => setCommentPost(null)} aria-label="Закрыть"><X/></button><span className="eyebrow">ОБСУЖДЕНИЕ</span><h2>Комментарии</h2><div className="comments-list">{comments.length ? comments.map(comment => <div className="comment-row" key={comment.id}><div className="avatar tiny">{initials(comment.profiles?.display_name || profile?.display_name)}</div><div><strong>{comment.profiles?.display_name || 'Пользователь'}</strong><p>{comment.content}</p></div></div>) : <p className="empty-comments">Пока нет комментариев. Начни обсуждение.</p>}</div><form onSubmit={sendComment} className="comment-form"><input value={commentDraft} onChange={e => setCommentDraft(e.target.value)} placeholder="Напиши комментарий…" maxLength={2000}/><button className="publish-button" disabled={!commentDraft.trim()}><Send size={15}/></button></form></section></div>}
     {authOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setAuthOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ДОБРО ПОЖАЛОВАТЬ В VIBE</span><h2>{authMode === 'signup' ? 'Создай свою страницу' : 'С возвращением'}</h2><p>Твоё место для общения и новых историй.</p><form onSubmit={handleAuth}>{authMode === 'signup' && <label>Как тебя зовут<input required value={name} onChange={e => setName(e.target.value)} placeholder="Твоё имя"/></label>}<label>Электронная почта<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com"/></label><label>Пароль<input required minLength={6} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Подождите…' : authMode === 'signup' ? 'Зарегистрироваться' : 'Войти'}</button></form>{notice && <div className="auth-notice">{notice}</div>}<div className="auth-switch">{authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); setNotice('') }}>{authMode === 'signup' ? 'Войти' : 'Создать аккаунт'}</button></div></section></div>}
