@@ -5,7 +5,9 @@ import './styles.css'
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(new URL('./sw.js', import.meta.url), { scope: './' })
+    // sw.js lives in /public, so register it from the deployed app base path.
+    const base = import.meta.env.BASE_URL
+    navigator.serviceWorker.register(`${base}sw.js`, { scope: base })
       .catch(error => console.error('VIBE service worker registration failed:', error))
   })
 }
