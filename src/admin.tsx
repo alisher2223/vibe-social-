@@ -18,9 +18,8 @@ const actions: Record<Exclude<Section, 'dashboard'>, string> = {
 const syntheticEmail = (value: string) => value.includes('@') ? value.trim() : `${value.trim().toLowerCase()}@users.vibe.invalid`
 
 function AdminApp() {
-  const [login, setLogin] = useState('')
-  const [password, setPassword] = useState('')
   const [session, setSession] = useState<any>(null)
+  const [sessionChecked, setSessionChecked] = useState(false)
   const [section, setSection] = useState<Section>('dashboard')
   const [stats, setStats] = useState<Record<string, number>>({})
   const [role, setRole] = useState('')
@@ -64,23 +63,15 @@ function AdminApp() {
 
   useEffect(() => {
     if (!supabase) return
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) { setSession(data.session); void loadDashboard().catch(e => setMessage(e.message)) }
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) setMessage(error.message)
+      setSession(data.session)
+      setSessionChecked(true)
+      if (data.session) void loadDashboard().catch(e => setMessage(e.message))
     })
     const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
     return () => data.subscription.unsubscribe()
   }, [loadDashboard])
-
-  const signIn = async (event: React.FormEvent) => {
-    event.preventDefault()
-    if (!supabase) return
-    setBusy(true); setMessage('')
-    const { data, error } = await supabase.auth.signInWithPassword({ email: syntheticEmail(login), password })
-    if (error) { setMessage(error.message); setBusy(false); return }
-    setSession(data.session)
-    try { await loadDashboard() } catch (e) { setMessage(e instanceof Error ? e.message : 'Нет доступа'); setAccessDenied(true) }
-    setBusy(false)
-  }
 
   const signOut = async () => { await supabase?.auth.signOut(); setSession(null); setRows([]); setStats({}); setAccessDenied(false) }
 
@@ -104,15 +95,15 @@ function AdminApp() {
 
   if (!isSupabaseConfigured || !supabase) return <main className="admin-login"><section className="admin-login-card"><h1>VIBE Admin</h1><p>Не настроено подключение к базе данных.</p></section></main>
 
-  if (!session) return <main className="admin-login"><form className="admin-login-card" onSubmit={signIn}>
-    <div className="admin-mark">V</div><p className="admin-eyebrow">ЗАКРЫТАЯ СИСТЕМА</p><h1>VIBE Admin</h1>
-    <p>Войди под своим аккаунтом VIBE. Доступ есть только у назначенных администраторов.</p>
-    <label>Логин или e-mail<input value={login} onChange={e => setLogin(e.target.value)} autoComplete="username" required /></label>
-    <label>Пароль<input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required /></label>
+  if (!sessionChecked) return <main className="admin-login"><section className="admin-login-card"><div className="admin-mark">V</div><p className="admin-eyebrow">VIBE ADMIN</p><h1>Проверяем доступ…</h1><p>Проверяем сохранённую сессию VIBE.</p></section></main>
+
+  if (!session) return <main className="admin-login"><section className="admin-login-card">
+    <div className="admin-mark">V</div><p className="admin-eyebrow">ВХОД БЕЗ ПОВТОРНОГО ПАРОЛЯ</p><h1>VIBE Admin</h1>
+    <p>Отдельный пароль для админки не нужен. Сначала войди в обычный VIBE в этом же браузере, затем вернись на эту страницу.</p>
     {message && <div className="admin-alert">{message}</div>}
-    <button className="admin-primary" disabled={busy}>{busy ? 'Проверяем…' : 'Войти в панель'}</button>
-    <a className="admin-back" href="./">← Вернуться в VIBE</a>
-  </form></main>
+    <a className="admin-primary admin-login-link" href="./">Открыть VIBE и войти</a>
+    <button className="admin-secondary" onClick={() => window.location.reload()}>Я уже вошёл — проверить снова</button>
+  </section></main>
 
   return <div className="admin-shell">
     <aside className="admin-sidebar">
