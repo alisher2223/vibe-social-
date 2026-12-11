@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles, Pencil, Flag, Ban, ShoppingBag, Coins } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
@@ -74,6 +74,7 @@ export default function App() {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationRow[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
+  const messagesRequest = useRef(0)
 
   useEffect(() => {
     if (!supabase) return
@@ -303,9 +304,11 @@ export default function App() {
     if (!supabase) return
     setActiveConversation(conversationId)
     setMessages([])
+    const requestId = ++messagesRequest.current
     const { data, error } = await supabase.from('messages').select('*').eq('conversation_id', conversationId).order('created_at', { ascending: true }).limit(100)
+    if (requestId !== messagesRequest.current) return
     if (error) setNotice(error.message)
-    else if (activeConversation === conversationId || activeConversation === null) setMessages((data || []) as MessageRow[])
+    else setMessages((data || []) as MessageRow[])
   }
 
   const sendMessage = async (event: FormEvent) => {
