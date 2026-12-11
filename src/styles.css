@@ -141,3 +141,83 @@ body{background:radial-gradient(ellipse at 50% -18%,#35165f 0,transparent 42%),r
 .feature-icon.gold{background:#59401f;color:#ffd58a}
 @media(max-width:900px){.vibe-feature-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.vibe-feature-strip{gap:8px;margin:0 0 18px}.vibe-feature-strip button{padding:10px 9px;gap:8px}.vibe-feature-strip small{font-size:8px}.feature-icon{width:29px;height:29px}}
+
+
+/* VIBE inner screens polish */
+.tab-panel{animation:vibe-panel-in .28s ease both}
+@keyframes vibe-panel-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.feed-heading{align-items:center;margin:22px 0 14px}
+.feed-heading h2{letter-spacing:-.7px}
+.profile-page{border:1px solid #48265f;box-shadow:0 18px 48px #0004}
+.profile-cover{position:relative;overflow:hidden}
+.profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#fff1 48%,transparent 70%);pointer-events:none}
+.profile-page-main{padding:0 22px 23px}
+.profile-avatar{width:82px;height:82px;border-radius:25px;border-width:5px;box-shadow:0 0 0 1px #a855f755,0 10px 30px #0008}
+.profile-page-main h2{font-size:24px;margin-top:14px}
+.profile-page-main p{max-width:620px;font-size:13px}
+.profile-interest-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.profile-interest-chip{display:inline-flex;align-items:center;gap:5px;transition:background .2s,border-color .2s}
+.profile-interest-chip:hover{background:#43205f;border-color:#a855f7}
+.profile-post-date{display:inline-block;margin-top:8px}
+.people-list{gap:12px}
+.person-card{position:relative;min-height:78px;border:1px solid #342143;border-radius:16px;background:linear-gradient(115deg,#191222,#100d18);transition:transform .2s,border-color .2s,box-shadow .2s}
+.person-card:hover{transform:translateY(-2px);border-color:#8141b5;box-shadow:0 12px 28px #0004}
+.person-card>.avatar{width:48px;height:48px;border-radius:16px;flex:none}
+.person-info strong{font-size:13px;color:#f5edff}
+.person-info span{font-size:10px}
+.person-info p{font-size:11px;line-height:1.45}
+.person-card .outline-button{padding:9px 13px}
+.person-buttons{min-width:98px}
+.person-buttons .outline-button{border-color:#7840a5}
+.message-user-button{border-radius:999px;background:#211331;padding:8px;color:#d9b8ff}
+.message-user-button:hover{background:#38204e}
+.dating-optin{border:1px solid #67366f;border-radius:16px;background:radial-gradient(circle at 100% 0,#d946ef20,transparent 45%),linear-gradient(120deg,#211329,#15101d);padding:16px}
+.dating-optin strong{font-size:12px;color:#f7eaff}
+.dating-optin span{max-width:520px;line-height:1.55}
+.dating-like{background:linear-gradient(100deg,#7028df,#bd35a9);color:#fff!important;border:0!important;box-shadow:0 6px 18px #a52be044}
+.people-mode-switch{box-shadow:inset 0 1px #ffffff08}
+.messenger{border:1px solid #48265f;border-radius:18px;background:linear-gradient(145deg,#171020,#0f0c17);box-shadow:0 16px 40px #0003}
+.conversation-list{background:#100c18;border-right-color:#382347;gap:7px}
+.conversation-item{min-height:48px;border:1px solid transparent;border-radius:12px;padding:8px 9px;transition:background .2s,border-color .2s}
+.conversation-item.selected,.conversation-item:hover{background:#2a183b;border-color:#63378a}
+.conversation-item .avatar{width:34px;height:34px;border-radius:12px;flex:none}
+.conversation-item>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.chat-window{background:radial-gradient(ellipse at 100% 0,#51266b18,transparent 45%)}
+.chat-messages{gap:12px;padding:12px 8px}
+.message-bubble{border:1px solid #3a3048;background:linear-gradient(140deg,#292537,#211c2d);padding:11px 14px;border-radius:15px 15px 15px 4px;box-shadow:0 5px 14px #0002}
+.message-bubble.mine{border-color:#7842a5;background:linear-gradient(130deg,#63318e,#48265f);border-radius:15px 15px 4px 15px}
+.message-bubble time{color:#c5afd9}
+.chat-window .comment-form{padding-top:10px;border-top:1px solid #33213f}
+.chat-window .comment-form input{height:42px;border:1px solid #49305e;border-radius:999px;background:#100c18;color:#fff;padding:0 15px;outline:none}
+.chat-window .comment-form input:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f71c}
+.chat-window .comment-form .publish-button{width:44px;height:42px;display:grid;place-items:center;padding:0}
+.group-create,.group-detail{border:1px solid #422653;border-radius:17px;background:linear-gradient(145deg,#191222,#100d18)}
+.group-card{border:1px solid #342143;border-radius:15px;background:linear-gradient(110deg,#191222,#100d18);transition:transform .2s,border-color .2s}
+.group-card:hover{transform:translateY(-2px);border-color:#8141b5}
+.group-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#6d2ab2,#3a1b58);color:#f0d9ff;box-shadow:0 6px 18px #682bb044}
+.group-detail .group-icon{width:58px;height:58px}
+.store-item{border:1px solid #3d2850;transition:transform .2s,border-color .2s,box-shadow .2s}
+.store-item:hover{transform:translateY(-3px);border-color:#9a50d3;box-shadow:0 15px 35px #0005}
+.store-item-art{position:relative}
+.store-item-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff0b,transparent 45%,#d946ef0b);pointer-events:none}
+.store-item-art span{transition:transform .25s}
+.store-item:hover .store-item-art span{transform:translateY(-3px) scale(1.08)}
+.store-item-info>strong{color:#f4eaff}
+.store-item-bottom button:disabled{opacity:.65;border-style:dashed}
+@media(max-width:680px){
+ .profile-page-main{padding:0 15px 18px}
+ .profile-cover{height:118px}
+ .profile-avatar{width:72px;height:72px;border-radius:22px}
+ .profile-page-main h2{font-size:21px}
+ .person-card{align-items:flex-start;flex-wrap:wrap}
+ .person-info{padding-top:3px}
+ .person-buttons{width:100%;display:flex;flex-direction:row;justify-content:flex-end}
+ .person-buttons .outline-button{flex:1}
+ .messenger{grid-template-columns:105px minmax(0,1fr);min-height:420px}
+ .conversation-list{padding:6px}
+ .conversation-item{gap:5px;padding:7px 5px}
+ .conversation-item .avatar{width:29px;height:29px}
+ .chat-messages{min-height:275px}
+ .group-card{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){.tab-panel{animation:none}}
