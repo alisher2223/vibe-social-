@@ -1,0 +1,76 @@
+import { useEffect, useState } from 'react'
+import { Coins, Heart, Droplets, Utensils, Moon, Gamepad2, Sparkles, Sprout } from 'lucide-react'
+import { supabase } from './lib/supabase'
+
+type Species = { id:string; name:string; emoji:string; description:string; growth_days:number }
+type PetRow = { id:string; species_id:string; name:string; personality:string; level:number; xp:number; hunger:number; thirst:number; energy:number; happiness:number; born_at:string; equipped_skin_id:string|null }
+type Skin = { id:string; species_id:string|null; name:string; description:string; emoji:string; price_coins:number; rarity:string }
+const speciesEmoji:Record<string,string>={cat:'🐈',panda:'🐼',koala:'🐨',capybara:'🦫',snow_leopard:'🐆',dog:'🐶'}
+const rarityLabel:Record<string,string>={common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный'}
+
+export default function PetSection({userId,onNotice,onWalletRefresh}:{userId:string|null;onNotice:(message:string)=>void;onWalletRefresh:()=>void}) {
+ const [species,setSpecies]=useState<Species[]>([])
+ const [pet,setPet]=useState<PetRow|null>(null)
+ const [skins,setSkins]=useState<Skin[]>([])
+ const [owned,setOwned]=useState<string[]>([])
+ const [name,setName]=useState('')
+ const [selected,setSelected]=useState('cat')
+ const [busy,setBusy]=useState(false)
+ const [showSkins,setShowSkins]=useState(false)
+ const load=async()=>{
+  if(!supabase)return
+  const [s,p,k,i]=await Promise.all([
+   supabase.from('vibe_pet_species').select('id,name,emoji,description,growth_days').eq('active',true).order('sort_order'),
+   userId?supabase.from('vibe_pets').select('*').eq('user_id',userId).maybeSingle():Promise.resolve({data:null,error:null}),
+   supabase.from('vibe_pet_skins').select('*').eq('active',true).order('sort_order'),
+   userId?supabase.from('vibe_pet_skin_inventory').select('skin_id').eq('user_id',userId):Promise.resolve({data:[],error:null})
+  ])
+  if(s.error)onNotice('Не удалось загрузить питомцев: '+s.error.message);else setSpecies(s.data||[])
+  if(p.error)onNotice(p.error.message);else setPet(p.data as PetRow|null)
+  if(k.error)onNotice(k.error.message);else setSkins(k.data||[])
+  if(i.error)onNotice(i.error.message);else setOwned((i.data||[]).map((x:any)=>x.skin_id))
+ }
+ useEffect(()=>{void load()},[userId])
+ const act=async(action:string)=>{
+  if(!userId){onNotice('Войди в аккаунт, чтобы завести питомца.');return}
+  if(!pet||!supabase)return
+  setBusy(true)
+  const {data,error}=await supabase.rpc('care_vibe_pet',{p_pet_id:pet.id,p_action:action})
+  if(error)onNotice(error.message);else{setPet(data as PetRow);onNotice(({feed:'Питомец вкусно поел 🥣',water:'Питомец попил свежей воды 💧',sleep:'Питомец отдыхает 😴',play:'Вы отлично поиграли! 🎾'} as Record<string,string>)[action])}
+  setBusy(false)
+ }
+ const adopt=async()=>{
+  if(!userId){onNotice('Войди в аккаунт, чтобы завести питомца.');return}
+  if(!supabase||name.trim().length<2){onNotice('Напиши имя питомца (минимум 2 символа).');return}
+  setBusy(true)
+  const {data,error}=await supabase.rpc('adopt_vibe_pet',{p_species_id:selected,p_name:name.trim()})
+  if(error)onNotice(error.message);else{setPet(data as PetRow);onNotice('Поздравляем! У тебя появился новый друг 💜')}
+  setBusy(false)
+ }
+ const buy=async(skin:Skin)=>{
+  if(!userId){onNotice('Войди в аккаунт, чтобы покупать скины.');return}
+  if(!supabase)return
+  setBusy(true)
+  const {error}=await supabase.rpc('buy_vibe_pet_skin',{p_skin_id:skin.id})
+  if(error)onNotice(error.message);else{setOwned(v=>[...v,skin.id]);onNotice('Скин добавлен в твою коллекцию!');onWalletRefresh()}
+  setBusy(false)
+ }
+ const equip=async(skin:Skin)=>{
+  if(!supabase||!pet)return
+  setBusy(true)
+  const {data,error}=await supabase.rpc('equip_vibe_pet_skin',{p_pet_id:pet.id,p_skin_id:skin.id})
+  if(error)onNotice(error.message);else{setPet(data as PetRow);onNotice('Новый образ питомца применён!')}
+  setBusy(false)
+ }
+ const currentSpecies=species.find(s=>s.id===pet?.species_id)
+ const petSkin=skins.find(s=>s.id===pet?.equipped_skin_id)
+ const growth=Math.min(100,Math.round((pet?.level||1)/10*100))
+ const meter=(label:string,value:number,icon:string)=> <div className="pet-meter"><div><span>{icon} {label}</span><strong>{value}%</strong></div><div className="pet-meter-track"><i style={{width:value+'%'}}/></div></div>
+ return <section className="tab-panel pet-panel">
+  <div className="feed-heading"><div><span className="eyebrow">VIBE PETS</span><h2>Мой питомец</h2><p className="store-intro">Выращивай друга, заботься о нём и подбирай уникальные образы.</p></div><span className="pet-badge">🐾 VIBE PETS</span></div>
+  {!userId?<div className="empty-state card">Войди в VIBE, чтобы завести своего питомца.</div>:!pet?<div className="pet-adopt card"><div className="pet-adopt-art">🐾</div><h3>Выбери своего первого друга</h3><p>У каждого животного свой характер. Корми его, пои, укладывай спать и играй — питомец будет расти вместе с тобой.</p><div className="pet-species-grid">{species.map(s=><button key={s.id} className={selected===s.id?'pet-species selected':'pet-species'} onClick={()=>setSelected(s.id)}><span>{speciesEmoji[s.id]||s.emoji}</span><strong>{s.name}</strong><small>{s.description}</small></button>)}</div><input value={name} onChange={e=>setName(e.target.value)} placeholder="Как назовём питомца?" maxLength={24}/><button className="publish-button" disabled={busy||name.trim().length<2} onClick={()=>void adopt()}>Завести питомца</button></div>
+  :<><div className="pet-hero card"><div className="pet-hero-glow"/><div className="pet-hero-avatar">{petSkin?.emoji||speciesEmoji[pet.species_id]||'🐾'}</div><div className="pet-hero-info"><span className="eyebrow">{currentSpecies?.name||'ТВОЙ ДРУГ'} · УРОВЕНЬ {pet.level}</span><h3>{pet.name}</h3><p>{pet.personality} · {pet.level<3?'Малыш':pet.level<7?'Подросток':'Взрослый питомец'}</p><div className="pet-xp"><span>Опыт роста</span><strong>{pet.xp}/{pet.level*100} XP</strong></div><div className="pet-meter-track"><i style={{width:Math.min(100,pet.xp/(pet.level*100)*100)+'%'}}/></div></div></div>
+  <div className="pet-care card"><div className="pet-section-title"><div><span className="eyebrow">ЕЖЕДНЕВНАЯ ЗАБОТА</span><h3>Как себя чувствует {pet.name}?</h3></div><Heart size={20}/></div>{meter('Сытость',pet.hunger,'🥣')}{meter('Жажда',pet.thirst,'💧')}{meter('Энергия',pet.energy,'⚡')}{meter('Настроение',pet.happiness,'💜')}<div className="pet-actions"><button disabled={busy} onClick={()=>void act('feed')}><Utensils/>Покормить</button><button disabled={busy} onClick={()=>void act('water')}><Droplets/>Напоить</button><button disabled={busy} onClick={()=>void act('sleep')}><Moon/>Уложить спать</button><button disabled={busy} onClick={()=>void act('play')}><Gamepad2/>Поиграть</button></div><p className="pet-note">Показатели постепенно меняются со временем. Не забывай навещать друга.</p></div>
+  <div className="pet-skins card"><div className="pet-section-title"><div><span className="eyebrow">СТИЛЬ И КОЛЛЕКЦИЯ</span><h3>Скины для питомца</h3></div><button className="outline-button" onClick={()=>setShowSkins(v=>!v)}>{showSkins?'Свернуть':'Открыть скины'}</button></div>{showSkins&&<div className="pet-skin-grid">{skins.filter(s=>!s.species_id||s.species_id===pet.species_id).map(s=><article className="pet-skin" key={s.id}><span>{s.emoji}</span><strong>{s.name}</strong><small>{rarityLabel[s.rarity]||s.rarity}</small>{owned.includes(s.id)?<button className="outline-button" disabled={busy||pet.equipped_skin_id===s.id} onClick={()=>void equip(s)}>{pet.equipped_skin_id===s.id?'Надет':'Надеть'}</button>:<button className="outline-button" disabled={busy} onClick={()=>void buy(s)}><Coins size={13}/>{s.price_coins}</button>}</article>)}</div>}</div></>}
+ </section>
+}
