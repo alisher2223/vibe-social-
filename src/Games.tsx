@@ -4,7 +4,7 @@ import { Dices, RotateCcw, Users, Crown, Gamepad2 } from 'lucide-react'
 type Game = 'bottle' | 'tic' | 'mafia'
 const defaultNames = 'Алишер, Мадина, Тимур, Самира'
 
-export default function GamesSection({ onNotice }: { onNotice: (message: string) => void }) {
+export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (message: string) => void; onOpenGroups: () => void }) {
   const [game, setGame] = useState<Game>('bottle')
   const [namesText, setNamesText] = useState(defaultNames)
   const [bottleResult, setBottleResult] = useState('')
@@ -30,7 +30,7 @@ export default function GamesSection({ onNotice }: { onNotice: (message: string)
     setRoles(deck); setMafiaStarted(true)
   }
   return <section className="tab-panel games-panel">
-    <div className="feed-heading"><div><span className="eyebrow">VIBE PLAY</span><h2>Игровая</h2><p>Быстрые игры для компании и друзей.</p></div></div>
+    <div className="feed-heading games-heading"><div><span className="eyebrow">VIBE PLAY</span><h2>Игры и компании</h2><p>Выбирай игру, находи игроков и создавай свои группы.</p></div><button className="outline-button" onClick={onOpenGroups}><Users size={15}/> Игровые группы</button></div>
     <div className="game-selector">
       <button className={game==='bottle'?'active':''} onClick={()=>setGame('bottle')}><Dices size={17}/>Бутылочка</button>
       <button className={game==='tic'?'active':''} onClick={()=>setGame('tic')}><Gamepad2 size={17}/>Крестики-нолики</button>
