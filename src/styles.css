@@ -53,3 +53,11 @@
 .wallet-transaction>b.positive{color:#159b69}
 .wallet-transaction>b.negative{color:#d45b68}
 @media(max-width:640px){.wallet-history{padding:15px}.wallet-history-heading{align-items:flex-start}.wallet-transaction{padding:10px 0}}
+
+
+.blocked-users{margin-top:18px;padding:16px}
+.blocked-users h3{margin:0 0 10px;font-size:14px}
+.blocked-user-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line,#eceaf2)}
+.blocked-user-row span{font-size:13px;font-weight:600}
+.blocked-user-row small{display:block;color:var(--muted,#85818e);font-weight:400;margin-top:3px}
+.blocked-user-row .outline-button{font-size:11px;padding:7px 10px;white-space:nowrap}
