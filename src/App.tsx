@@ -114,6 +114,17 @@ export default function App() {
     else setConversations((data || []) as unknown as ConversationRow[])
   }
 
+  useEffect(() => {
+    if (!supabase || !session || !activeConversation) return
+    const channel = supabase.channel('vibe-messages-' + activeConversation)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'conversation_id=eq.' + activeConversation }, payload => {
+        const incoming = payload.new as MessageRow
+        setMessages(current => current.some(item => item.id === incoming.id) ? current : [...current, incoming])
+      })
+      .subscribe()
+    return () => { void supabase!.removeChannel(channel) }
+  }, [activeConversation, session])
+
   const loadMessages = async (conversationId: string) => {
     if (!supabase) return
     setActiveConversation(conversationId)
