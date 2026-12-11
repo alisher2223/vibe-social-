@@ -1,0 +1,99 @@
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import { Activity, Bell, Compass, Heart, ImagePlus, LogIn, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles } from 'lucide-react'
+import { isSupabaseConfigured, supabase } from './lib/supabase'
+
+type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null }
+type Post = { id: string; content: string; created_at: string; profiles?: Profile }
+
+const demoPosts: Post[] = [
+  { id: 'demo-1', content: 'Добро пожаловать в VIBE ✨ Здесь можно делиться моментами, находить друзей и быть на своей волне.', created_at: new Date().toISOString(), profiles: { id: '1', display_name: 'Команда VIBE', username: 'vibe_team', city: 'Душанбе', bio: null, avatar_url: null } },
+  { id: 'demo-2', content: 'Новые знакомства начинаются с простого «привет» 👋 Расскажи, как проходит твой день?', created_at: new Date(Date.now() - 3600000).toISOString(), profiles: { id: '2', display_name: 'Мадина', username: 'madina', city: 'Худжанд', bio: null, avatar_url: null } },
+]
+const initials = (name = 'V') => name.trim().slice(0, 1).toUpperCase()
+const timeAgo = (date: string) => { const mins = Math.max(1, Math.floor((Date.now() - new Date(date).getTime()) / 60000)); return mins < 60 ? `${mins} мин. назад` : mins < 1440 ? `${Math.floor(mins / 60)} ч. назад` : `${Math.floor(mins / 1440)} дн. назад` }
+
+export default function App() {
+  const [session, setSession] = useState<any>(null)
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [posts, setPosts] = useState<Post[]>(demoPosts)
+  const [authOpen, setAuthOpen] = useState(false)
+  const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [name, setName] = useState('')
+  const [notice, setNotice] = useState('')
+  const [draft, setDraft] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    if (!supabase) return
+    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => listener.subscription.unsubscribe()
+  }, [])
+
+  useEffect(() => {
+    if (!session?.user || !supabase) { setProfile(null); return }
+    const load = async () => {
+      const { data } = await supabase!.from('profiles').select('*').eq('id', session.user.id).maybeSingle()
+      if (data) setProfile(data as Profile)
+      const { data: feed } = await supabase!.from('posts').select('id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(30)
+      if (feed) setPosts(feed as unknown as Post[])
+    }
+    void load()
+  }, [session])
+
+  const handleAuth = async (event: FormEvent) => {
+    event.preventDefault(); setBusy(true); setNotice('')
+    try {
+      if (!supabase) throw new Error('Подключение к Supabase ещё не настроено.')
+      if (authMode === 'signup') {
+        const { error } = await supabase.auth.signUp({ email, password, options: { data: { display_name: name } } })
+        if (error) throw error
+        setNotice('Регистрация отправлена. Если подтверждение почты включено, проверьте почту.')
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password })
+        if (error) throw error
+        setAuthOpen(false)
+      }
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось выполнить вход.') }
+    finally { setBusy(false) }
+  }
+
+  const publish = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!draft.trim()) return
+    if (!session || !supabase) { setNotice('Войдите, чтобы публиковать записи.'); setAuthOpen(true); return }
+    setBusy(true)
+    const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim() }).select('id,content,created_at').single()
+    if (error) setNotice(error.message)
+    else { setPosts([{ ...data, profiles: profile ?? undefined }, ...posts]); setDraft('') }
+    setBusy(false)
+  }
+
+  const signOut = async () => { await supabase?.auth.signOut(); setSession(null) }
+  const openAuth = (mode: 'login' | 'signup' = 'signup') => { setAuthMode(mode); setAuthOpen(true); setNotice('') }
+
+  return <div className="app-shell">
+    <header className="topbar"><a className="brand" href="#"><span className="brand-mark">v</span><span>vibe<span className="brand-dot">.</span></span></a>
+      <div className="search-box"><Search size={17}/><input placeholder="Поиск людей, публикаций и групп"/></div>
+      <div className="top-actions"><button className="icon-button" aria-label="Уведомления"><Bell size={19}/></button>{session ? <button className="profile-chip" onClick={signOut}><span className="avatar tiny">{initials(profile?.display_name || session.user.email)}</span><span>Выйти</span></button> : <button className="login-button" onClick={() => openAuth('login')}>Войти</button>}</div>
+    </header>
+    <main className="layout">
+      <aside className="sidebar left-sidebar"><div className="side-profile"><div className="avatar big">{initials(profile?.display_name || 'V')}</div><div><strong>{profile?.display_name || (session ? session.user.email : 'Твоя страница')}</strong><span>{profile?.city || 'Создай свой профиль'}</span></div></div>
+        <nav className="nav-list"><a className="nav-item active"><Activity size={19}/>Лента</a><a className="nav-item" onClick={() => setNotice('Раздел друзей появится в следующем этапе разработки.')}><Users size={19}/>Друзья</a><a className="nav-item" onClick={() => setNotice('Раздел сообщений появится в следующем этапе разработки.')}><MessageCircle size={19}/>Сообщения</a><a className="nav-item" onClick={() => setNotice('Раздел групп появится в следующем этапе разработки.')}><Compass size={19}/>Сообщества</a><a className="nav-item" onClick={() => setNotice('Настройки профиля появятся в следующем этапе разработки.')}><UserRound size={19}/>Моя страница</a></nav>
+        <div className="sidebar-note"><Sparkles size={17}/><strong>Будь на своей волне</strong><span>Твоя жизнь. Твои люди. Твой VIBE.</span></div>
+      </aside>
+      <section className="feed-column"><div className="welcome-banner"><div className="welcome-orb orb-one"/><div className="welcome-orb orb-two"/><div className="welcome-copy"><span className="eyebrow"><Sparkles size={13}/> ТВОЁ ПРОСТРАНСТВО</span><h1>Лови свой <em>VIBE.</em></h1><p>Общайся, делись моментами и находи своих людей.</p><button onClick={() => openAuth('signup')}>Присоединиться <span>↗</span></button></div><div className="banner-symbol">✳</div></div>
+        {!isSupabaseConfigured && <div className="setup-notice"><span className="status-dot"/>Предварительный просмотр · подключение базы данных ещё не настроено</div>}
+        <form className="composer card" onSubmit={publish}><div className="composer-top"><div className="avatar">{initials(profile?.display_name || 'V')}</div><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Что у тебя нового?" rows={2}/></div><div className="composer-bottom"><button type="button" className="subtle-action" onClick={() => setNotice('Добавление фото подключим следующим этапом.')}><ImagePlus size={17}/>Фото</button><button className="publish-button" disabled={busy || !draft.trim()}><Send size={15}/> Опубликовать</button></div></form>
+        <div className="feed-heading"><div><span className="eyebrow">СЕЙЧАС В VIBE</span><h2>Лента для тебя</h2></div><button className="filter-button">Все публикации⌄</button></div>
+        {posts.map(post => <article className="post card" key={post.id}><div className="post-head"><div className="avatar">{initials(post.profiles?.display_name)}</div><div className="post-author"><strong>{post.profiles?.display_name || 'Пользователь VIBE'}</strong><span>@{post.profiles?.username || 'user'} · {timeAgo(post.created_at)}</span></div><button className="more-button">···</button></div><p className="post-content">{post.content}</p><div className="post-actions"><button onClick={() => setNotice('Лайки появятся после подключения следующего этапа.')}><Heart size={18}/>Нравится</button><button onClick={() => setNotice('Комментарии появятся после подключения следующего этапа.')}><MessageCircle size={18}/>Комментировать</button><button onClick={() => setNotice('Поделиться публикацией можно будет в следующем обновлении.')}><Send size={17}/>Поделиться</button></div></article>)}
+      </section>
+      <aside className="sidebar right-sidebar"><div className="right-card"><span className="eyebrow">НАЧНИ ЗДЕСЬ</span><h3>Твой VIBE начинается с тебя</h3><p>Создай профиль, расскажи о себе и найди людей со схожими интересами.</p><button className="outline-button" onClick={() => openAuth('signup')}>Создать страницу <Plus size={16}/></button></div><div className="right-card mini-card"><div className="mini-icon"><Users size={18}/></div><div><strong>Твои люди рядом</strong><p>Скоро здесь появятся рекомендации друзей и сообществ.</p></div></div><div className="footer-links">О проекте · Правила · Конфиденциальность<br/>© 2026 VIBE</div></aside>
+    </main>
+    {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Закрыть"><X size={15}/></button></div>}
+    {authOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setAuthOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ДОБРО ПОЖАЛОВАТЬ В VIBE</span><h2>{authMode === 'signup' ? 'Создай свою страницу' : 'С возвращением'}</h2><p>Твоё место для общения и новых историй.</p><form onSubmit={handleAuth}>{authMode === 'signup' && <label>Как тебя зовут<input required value={name} onChange={e => setName(e.target.value)} placeholder="Твоё имя"/></label>}<label>Электронная почта<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com"/></label><label>Пароль<input required minLength={6} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Подождите…' : authMode === 'signup' ? 'Зарегистрироваться' : 'Войти'}</button></form>{notice && <div className="auth-notice">{notice}</div>}<div className="auth-switch">{authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); setNotice('') }}>{authMode === 'signup' ? 'Войти' : 'Создать аккаунт'}</button></div></section></div>}
+  </div>
+}
