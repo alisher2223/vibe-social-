@@ -5,6 +5,7 @@ import { isSupabaseConfigured, supabase } from './lib/supabase'
 
 type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null }
 type Post = { id: string; content: string; created_at: string; profiles?: Profile }
+type CommentRow = { id: string; content: string; created_at: string; profiles?: Profile }
 
 const demoPosts: Post[] = [
   { id: 'demo-1', content: 'Добро пожаловать в VIBE ✨ Здесь можно делиться моментами, находить друзей и быть на своей волне.', created_at: new Date().toISOString(), profiles: { id: '1', display_name: 'Команда VIBE', username: 'vibe_team', city: 'Душанбе', bio: null, avatar_url: null } },
@@ -18,6 +19,9 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [posts, setPosts] = useState<Post[]>(demoPosts)
   const [likedPostIds, setLikedPostIds] = useState<string[]>([])
+  const [commentPost, setCommentPost] = useState<string | null>(null)
+  const [comments, setComments] = useState<CommentRow[]>([])
+  const [commentDraft, setCommentDraft] = useState('')
   const [authOpen, setAuthOpen] = useState(false)
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup')
   const [email, setEmail] = useState('')
@@ -86,6 +90,25 @@ export default function App() {
     setBusy(false)
   }
 
+  const openComments = async (postId: string) => {
+    if (!session || !supabase) { openAuth('login'); return }
+    setCommentPost(postId)
+    const { data, error } = await supabase.from('comments').select('id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').eq('post_id', postId).order('created_at', { ascending: true })
+    if (error) setNotice(error.message)
+    else setComments((data || []) as unknown as CommentRow[])
+  }
+
+  const sendComment = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!session || !supabase || !commentPost || !commentDraft.trim()) return
+    const { data, error } = await supabase.from('comments').insert({ post_id: commentPost, user_id: session.user.id, content: commentDraft.trim() }).select('id,content,created_at').single()
+    if (error) setNotice(error.message)
+    else {
+      setComments(current => [...current, { ...data, profiles: profile ?? undefined }])
+      setCommentDraft('')
+    }
+  }
+
   const toggleLike = async (postId: string) => {
     if (!session || !supabase) { openAuth('login'); return }
     const liked = likedPostIds.includes(postId)
@@ -127,12 +150,13 @@ export default function App() {
         {!isSupabaseConfigured && <div className="setup-notice"><span className="status-dot"/>Предварительный просмотр · подключение базы данных ещё не настроено</div>}
         <form className="composer card" onSubmit={publish}><div className="composer-top"><div className="avatar">{initials(profile?.display_name || 'V')}</div><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Что у тебя нового?" rows={2}/></div><div className="composer-bottom"><button type="button" className="subtle-action" onClick={() => setNotice('Добавление фото подключим следующим этапом.')}><ImagePlus size={17}/>Фото</button><button className="publish-button" disabled={busy || !draft.trim()}><Send size={15}/> Опубликовать</button></div></form>
         <div className="feed-heading"><div><span className="eyebrow">СЕЙЧАС В VIBE</span><h2>Лента для тебя</h2></div><button className="filter-button">Все публикации⌄</button></div>
-        {posts.map(post => <article className="post card" key={post.id}><div className="post-head"><div className="avatar">{initials(post.profiles?.display_name)}</div><div className="post-author"><strong>{post.profiles?.display_name || 'Пользователь VIBE'}</strong><span>@{post.profiles?.username || 'user'} · {timeAgo(post.created_at)}</span></div><button className="more-button">···</button></div><p className="post-content">{post.content}</p><div className="post-actions"><button className={likedPostIds.includes(post.id) ? 'liked' : ''} onClick={() => void toggleLike(post.id)}><Heart size={18} fill={likedPostIds.includes(post.id) ? 'currentColor' : 'none'}/>Нравится</button><button onClick={() => setNotice('Комментарии появятся после подключения следующего этапа.')}><MessageCircle size={18}/>Комментировать</button><button onClick={() => setNotice('Поделиться публикацией можно будет в следующем обновлении.')}><Send size={17}/>Поделиться</button></div></article>)}
+        {posts.map(post => <article className="post card" key={post.id}><div className="post-head"><div className="avatar">{initials(post.profiles?.display_name)}</div><div className="post-author"><strong>{post.profiles?.display_name || 'Пользователь VIBE'}</strong><span>@{post.profiles?.username || 'user'} · {timeAgo(post.created_at)}</span></div><button className="more-button">···</button></div><p className="post-content">{post.content}</p><div className="post-actions"><button className={likedPostIds.includes(post.id) ? 'liked' : ''} onClick={() => void toggleLike(post.id)}><Heart size={18} fill={likedPostIds.includes(post.id) ? 'currentColor' : 'none'}/>Нравится</button><button onClick={() => void openComments(post.id)}><MessageCircle size={18}/>Комментировать</button><button onClick={() => setNotice('Поделиться публикацией можно будет в следующем обновлении.')}><Send size={17}/>Поделиться</button></div></article>)}
       </section>
       <aside className="sidebar right-sidebar"><div className="right-card"><span className="eyebrow">НАЧНИ ЗДЕСЬ</span><h3>Твой VIBE начинается с тебя</h3><p>Создай профиль, расскажи о себе и найди людей со схожими интересами.</p><button className="outline-button" onClick={() => openAuth('signup')}>Создать страницу <Plus size={16}/></button></div><div className="right-card mini-card"><div className="mini-icon"><Users size={18}/></div><div><strong>Твои люди рядом</strong><p>Скоро здесь появятся рекомендации друзей и сообществ.</p></div></div><div className="footer-links">О проекте · Правила · Конфиденциальность<br/>© 2026 VIBE</div></aside>
     </main>
     {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Закрыть"><X size={15}/></button></div>}
     {profileOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setProfileOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setProfileOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ТВОЯ СТРАНИЦА</span><h2>Редактировать профиль</h2><p>Расскажи немного о себе.</p><form onSubmit={saveProfile}><label>Имя<input required maxLength={60} value={editName} onChange={e => setEditName(e.target.value)} /></label><label>Имя пользователя<input required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" value={editUsername} onChange={e => setEditUsername(e.target.value)} /></label><label>Город<input maxLength={80} value={editCity} onChange={e => setEditCity(e.target.value)} placeholder="Например, Душанбе" /></label><label>О себе<input maxLength={180} value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Пара слов о себе" /></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Сохраняю…' : 'Сохранить профиль'}</button></form></section></div>}
+    {commentPost && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setCommentPost(null) }}><section className="auth-modal comments-modal"><button className="modal-close" onClick={() => setCommentPost(null)} aria-label="Закрыть"><X/></button><span className="eyebrow">ОБСУЖДЕНИЕ</span><h2>Комментарии</h2><div className="comments-list">{comments.length ? comments.map(comment => <div className="comment-row" key={comment.id}><div className="avatar tiny">{initials(comment.profiles?.display_name || profile?.display_name)}</div><div><strong>{comment.profiles?.display_name || 'Пользователь'}</strong><p>{comment.content}</p></div></div>) : <p className="empty-comments">Пока нет комментариев. Начни обсуждение.</p>}</div><form onSubmit={sendComment} className="comment-form"><input value={commentDraft} onChange={e => setCommentDraft(e.target.value)} placeholder="Напиши комментарий…" maxLength={2000}/><button className="publish-button" disabled={!commentDraft.trim()}><Send size={15}/></button></form></section></div>}
     {authOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setAuthOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ДОБРО ПОЖАЛОВАТЬ В VIBE</span><h2>{authMode === 'signup' ? 'Создай свою страницу' : 'С возвращением'}</h2><p>Твоё место для общения и новых историй.</p><form onSubmit={handleAuth}>{authMode === 'signup' && <label>Как тебя зовут<input required value={name} onChange={e => setName(e.target.value)} placeholder="Твоё имя"/></label>}<label>Электронная почта<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com"/></label><label>Пароль<input required minLength={6} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Подождите…' : authMode === 'signup' ? 'Зарегистрироваться' : 'Войти'}</button></form>{notice && <div className="auth-notice">{notice}</div>}<div className="auth-switch">{authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); setNotice('') }}>{authMode === 'signup' ? 'Войти' : 'Создать аккаунт'}</button></div></section></div>}
   </div>
 }
