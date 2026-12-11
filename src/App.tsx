@@ -200,7 +200,7 @@ export default function App() {
 
   const reportUser = async (targetUserId: string) => {
     if (!supabase || !session) { openAuth('login'); return }
-    const reasonChoice = window.prompt('Выбери причину жалобы:\\n1 — Спам\\n2 — Оскорбления или преследование\\n3 — Ненависть или угрозы\\n4 — Выдаёт себя за другого\\n5 — Неприемлемый контент\\n6 — Мошенничество\\n7 — Другое', '7')
+    const reasonChoice = window.prompt('Выбери причину жалобы:\n1 — Спам\n2 — Оскорбления или преследование\n3 — Ненависть или угрозы\n4 — Выдаёт себя за другого\n5 — Неприемлемый контент\n6 — Мошенничество\n7 — Другое', '7')
     if (reasonChoice === null) return
     const reasonMap: Record<string, string> = { '1': 'spam', '2': 'harassment', '3': 'hate', '4': 'impersonation', '5': 'inappropriate', '6': 'scam', '7': 'other' }
     const reason = reasonMap[reasonChoice.trim()]
