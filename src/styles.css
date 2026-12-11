@@ -814,3 +814,89 @@ body{
 @media(prefers-reduced-motion:reduce){
   .nav-item,.avatar,.story-add>span,.story-bubble img,.post-actions button{transition:none!important}
 }
+
+
+/* VIBE Dark Premium — approved brand system */
+:root{
+  color-scheme:dark!important;
+  --accent:#A78BFA!important;
+  --vibe-violet:#8B7CF6!important;
+  --vibe-purple:#A78BFA!important;
+  --vibe-pink:#A78BFA!important;
+  --line:#292833!important;
+  --panel:#191A23!important;
+  --muted:#A6A5B2!important;
+  --vibe-line:#292833!important;
+}
+html,body,#root,.app-shell{min-height:100%;background:#101116!important;color:#F4F1FA!important}
+body{
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(167,139,250,.10),transparent 44%),
+    radial-gradient(ellipse at 100% 45%,rgba(139,124,246,.055),transparent 34%),
+    #101116!important;
+}
+.topbar{background:rgba(16,17,22,.92)!important;border-bottom:1px solid #292833!important;box-shadow:0 8px 28px #0003!important}
+.brand,.brand:hover{color:#F4F1FA!important}
+.brand-mark,.auth-logo{background:linear-gradient(135deg,#A78BFA,#8B7CF6)!important;color:#171321!important;box-shadow:0 5px 18px #8B7CF633!important}
+.brand-dot,.eyebrow,.feed-heading .eyebrow{color:#A78BFA!important}
+.search-box{background:#191A23!important;border-color:#302F3B!important;color:#A6A5B2!important}
+.search-box input{color:#F4F1FA!important}
+.layout{color:#F4F1FA!important}
+.left-sidebar{background:rgba(25,26,35,.72)!important;border-color:#292833!important}
+.side-profile{border-color:#292833!important}
+.nav-item{color:#A6A5B2!important}
+.nav-item.active,.nav-item:hover{background:#292436!important;color:#D9CCFF!important;box-shadow:inset 3px 0 0 #A78BFA!important}
+.card,.right-card,.composer,.post,.person-card,.group-card,.messenger,.profile-page,.game-card,.wallet-history{
+  background:#191A23!important;border-color:#292833!important;color:#F4F1FA!important;
+  box-shadow:0 12px 32px #0003!important;
+}
+.composer textarea,.post-content,.post-author strong,.person-info strong,.group-detail h2{color:#F4F1FA!important}
+.composer textarea::placeholder,.post-author span,.store-footnote,.empty-state,.empty-comments{color:#A6A5B2!important}
+.publish-button,.welcome-copy button{
+  background:linear-gradient(110deg,#A78BFA,#8B7CF6)!important;color:#171321!important;
+  box-shadow:0 7px 20px #8B7CF633!important;border-radius:13px!important;
+}
+.outline-button{background:#242330!important;border-color:#49435D!important;color:#D9CCFF!important}
+.outline-button:hover{background:#302B40!important;border-color:#A78BFA!important}
+.avatar{background:linear-gradient(135deg,#A78BFA,#8B7CF6)!important;color:#171321!important}
+.story-add>span{background:#242330!important;border:2px solid #A78BFA!important;color:#D9CCFF!important}
+.story-bubble img{border:3px solid #A78BFA!important}
+.story-more,.filter-button{background:#191A23!important;border-color:#302F3B!important;color:#D9CCFF!important}
+.post-actions{border-color:#302F3B!important}
+.post-actions button{color:#A6A5B2!important}
+.post-actions button.liked,.post-actions button.liked svg{color:#C5B5FF!important;stroke:#C5B5FF!important}
+.people-mode-switch{background:#14151C!important;border-color:#292833!important}
+.people-mode-switch button{color:#A6A5B2!important}
+.people-mode-switch button.active,.game-selector button.active{background:#302B40!important;border-color:#66558C!important;color:#E5DCFF!important}
+.game-selector button{background:#191A23!important;border-color:#302F3B!important;color:#D2CDDD!important}
+.game-card-head>svg,.mini-icon,.group-icon,.notification-avatar{background:#292436!important;color:#C7B5FF!important}
+.message-bubble{background:#292833!important;color:#F4F1FA!important}
+.message-bubble.mine{background:#3A3152!important;color:#F4F1FA!important}
+.conversation-item{color:#D2CDDD!important}
+.conversation-item.selected,.conversation-item:hover{background:#292436!important;color:#E5DCFF!important}
+.conversation-list{background:#14151C!important;border-color:#292833!important}
+.auth-modal{background:#191A23!important;border-color:#393544!important;color:#F4F1FA!important}
+.auth-modal input,.auth-modal textarea{background:#101116!important;border-color:#302F3B!important;color:#F4F1FA!important}
+.auth-modal label{color:#D2CDDD!important}
+.modal-close,.icon-button{color:#B7AEC9!important}
+.mobile-nav{background:rgba(16,17,22,.96)!important;border-top:1px solid #292833!important;box-shadow:0 -10px 30px #0006!important}
+.mobile-nav button{color:#898696!important}
+.mobile-nav button.mobile-nav-active{color:#D9CCFF!important;background:#292436!important;border-radius:12px!important}
+.toast{background:#292436!important;border-color:#5C4A7B!important;color:#F4F1FA!important}
+.store-wallet{background:#292436!important;border-color:#49435D!important;color:#D9CCFF!important}
+.store-item{background:#191A23!important;border-color:#292833!important}
+.store-item-art{background:radial-gradient(circle at 50% 45%,#41345D 0%,#292436 48%,#191A23 100%)!important}
+.settings-action{width:100%;justify-content:flex-start;margin-top:10px;padding:12px 14px}
+.settings-theme{display:grid;gap:5px;margin-top:18px;padding:14px;border:1px solid #302F3B;border-radius:13px;background:#14151C}
+.settings-theme span{font-size:11px;color:#A6A5B2}
+.settings-theme strong{font-size:14px;color:#F4F1FA}
+.settings-theme small{font-size:10px;color:#A6A5B2}
+.danger-action{color:#F2A6B8!important;border-color:#68404D!important}
+.games-heading{align-items:center;gap:10px}
+.games-heading .outline-button{white-space:nowrap}
+@media(max-width:680px){
+  .mobile-nav{padding:8px 6px max(8px,env(safe-area-inset-bottom))!important}
+  .mobile-nav button{font-size:9px;gap:3px}
+  .mobile-nav button span{display:block}
+  .games-heading{align-items:flex-start;flex-direction:column}
+}
