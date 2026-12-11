@@ -179,7 +179,7 @@ export default function App() {
     if (!supabase || !session || !activeConversation || !messageDraft.trim()) return
     const { data, error } = await supabase.from('messages').insert({ conversation_id: activeConversation, sender_id: session.user.id, content: messageDraft.trim() }).select('*').single()
     if (error) setNotice(error.message)
-    else { setMessages(current => [...current, data as MessageRow]); setMessageDraft('') }
+    else { setMessages(current => current.some(item => item.id === (data as MessageRow).id) ? current : [...current, data as MessageRow]); setMessageDraft('') }
   }
 
   const loadGroups = async () => {
@@ -272,7 +272,7 @@ export default function App() {
     }
     const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim(), image_url: imageUrl }).select('id,user_id,content,image_url,created_at').single()
     if (error) setNotice(error.message)
-    else { setPosts([{ ...data, profiles: profile ?? undefined }, ...posts]); setDraft(''); setPostImage(null) }
+    else { setPosts(current => [{ ...data, profiles: profile ?? undefined }, ...current]); setDraft(''); setPostImage(null) }
     setBusy(false)
   }
 
