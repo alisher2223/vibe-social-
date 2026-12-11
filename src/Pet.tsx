@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Coins, Heart, Droplets, Utensils, Moon, Gamepad2, Sparkles, Sprout } from 'lucide-react'
+import { Coins, Heart, Droplets, Utensils, Moon, Gamepad2 } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
 type Species = { id:string; name:string; emoji:string; description:string; growth_days:number }
@@ -64,7 +64,6 @@ export default function PetSection({userId,onNotice,onWalletRefresh}:{userId:str
  }
  const currentSpecies=species.find(s=>s.id===pet?.species_id)
  const petSkin=skins.find(s=>s.id===pet?.equipped_skin_id)
- const growth=Math.min(100,Math.round((pet?.level||1)/10*100))
  const meter=(label:string,value:number,icon:string)=> <div className="pet-meter"><div><span>{icon} {label}</span><strong>{value}%</strong></div><div className="pet-meter-track"><i style={{width:value+'%'}}/></div></div>
  return <section className="tab-panel pet-panel">
   <div className="feed-heading"><div><span className="eyebrow">VIBE PETS</span><h2>Мой питомец</h2><p className="store-intro">Выращивай друга, заботься о нём и подбирай уникальные образы.</p></div><span className="pet-badge">🐾 VIBE PETS</span></div>
