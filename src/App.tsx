@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles, Pencil, Flag, Ban, ShoppingBag, Coins } from 'lucide-react'
+import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles, Pencil, Flag, Ban, ShoppingBag, Coins, Sun, Moon } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 
 type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null; dating_enabled?: boolean; interests?: string[] }
@@ -22,6 +22,8 @@ const initials = (name = 'V') => name.trim().slice(0, 1).toUpperCase()
 const timeAgo = (date: string) => { const timestamp = new Date(date).getTime(); if (!Number.isFinite(timestamp)) return 'недавно'; const mins = Math.max(0, Math.floor((Date.now() - timestamp) / 60000)); return mins < 1 ? 'только что' : mins < 60 ? `${mins} мин. назад` : mins < 1440 ? `${Math.floor(mins / 60)} ч. назад` : `${Math.floor(mins / 1440)} дн. назад` }
 
 export default function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => { try { return localStorage.getItem('vibe-theme') === 'dark' ? 'dark' : 'light' } catch { return 'light' } })
+  useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('vibe-theme', theme) } catch {} }, [theme])
   const [session, setSession] = useState<any>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [posts, setPosts] = useState<Post[]>(demoPosts)
@@ -526,7 +528,7 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar"><a className="brand" href="#"><span className="brand-mark">v</span><span>vibe<span className="brand-dot">.</span></span></a>
       <div className="search-box"><Search size={17}/><input value={searchQuery} aria-label="Поиск людей по имени, имени пользователя или городу" onChange={e => { setSearchQuery(e.target.value); if (activeTab !== 'people') { setActiveTab('people'); void loadPeople() } }} onFocus={() => { if (activeTab !== 'people') { setActiveTab('people'); void loadPeople() } }} placeholder="Поиск людей"/></div>
-      <div className="top-actions"><button className="icon-button notification-button" aria-label="Уведомления" onClick={() => void openNotifications()}><Bell size={19}/>{unreadCount > 0 && <span className="notification-count">{unreadCount > 9 ? '9+' : unreadCount}</span>}</button>{session ? <button className="profile-chip" onClick={signOut}><span className="avatar tiny">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Аватар"/> : initials(profile?.display_name || session.user.email)}</span><span>Выйти</span></button> : <button className="login-button" onClick={() => openAuth('login')}>Войти</button>}</div>
+      <div className="top-actions"><button className="theme-toggle" type="button" aria-label={theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'} title={theme === 'light' ? 'Тёмная тема' : 'Светлая тема'} onClick={() => setTheme(value => value === 'light' ? 'dark' : 'light')}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</button><button className="icon-button notification-button" aria-label="Уведомления" onClick={() => void openNotifications()}><Bell size={19}/>{unreadCount > 0 && <span className="notification-count">{unreadCount > 9 ? '9+' : unreadCount}</span>}</button>{session ? <button className="profile-chip" onClick={signOut}><span className="avatar tiny">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Аватар"/> : initials(profile?.display_name || session.user.email)}</span><span>Выйти</span></button> : <button className="login-button" onClick={() => openAuth('login')}>Войти</button>}</div>
     </header>
     <main className="layout">
       <aside className="sidebar left-sidebar"><div className="side-profile"><div className="avatar big">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Аватар"/> : initials(profile?.display_name || 'V')}</div><div><strong>{profile?.display_name || (session ? session.user.email : 'Твоя страница')}</strong><span>{profile?.city || 'Создай свой профиль'}</span></div></div>
