@@ -79,6 +79,8 @@ export default function App() {
       if (likes) setLikedPostIds(likes.map(item => item.post_id))
       const { data: follows } = await supabase!.from('follows').select('following_id').eq('follower_id', session.user.id)
       if (follows) setFollowingIds(follows.map(item => item.following_id))
+      const { count } = await supabase!.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)
+      setUnreadCount(count || 0)
     }
     void load()
   }, [session])
@@ -126,6 +128,7 @@ export default function App() {
     if (error) { setNotice(error.message); return }
     setActiveConversation(data as string)
     setActiveTab('messages')
+    await loadMessages(data as string)
     await loadConversations()
   }
 
@@ -220,7 +223,7 @@ export default function App() {
       if (upload.error) { setNotice(upload.error.message); setBusy(false); return }
       imageUrl = supabase.storage.from('vibe-media').getPublicUrl(filePath).data.publicUrl
     }
-    const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim(), image_url: imageUrl }).select('id,content,image_url,created_at').single()
+    const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim(), image_url: imageUrl }).select('id,user_id,content,image_url,created_at').single()
     if (error) setNotice(error.message)
     else { setPosts([{ ...data, profiles: profile ?? undefined }, ...posts]); setDraft(''); setPostImage(null) }
     setBusy(false)
