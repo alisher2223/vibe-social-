@@ -10,23 +10,37 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - name: Install dependencies
         run: npm install
+
       - name: Build
         run: npm run build
         env:
           VITE_SUPABASE_URL: https://cfrzfbefoaqynmmonrme.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_qzBfplNbN_VgWv3kPTm4vw_DopGFQSz
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
