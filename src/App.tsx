@@ -200,13 +200,17 @@ export default function App() {
 
   const reportUser = async (targetUserId: string) => {
     if (!supabase || !session) { openAuth('login'); return }
-    const details = window.prompt('Опиши причину жалобы (спам, оскорбления, мошенничество и т.д.):')
-    if (details === null || !details.trim()) return
+    const reasonChoice = window.prompt('Выбери причину жалобы:\\n1 — Спам\\n2 — Оскорбления или преследование\\n3 — Ненависть или угрозы\\n4 — Выдаёт себя за другого\\n5 — Неприемлемый контент\\n6 — Мошенничество\\n7 — Другое', '7')
+    if (reasonChoice === null) return
+    const reasonMap: Record<string, string> = { '1': 'spam', '2': 'harassment', '3': 'hate', '4': 'impersonation', '5': 'inappropriate', '6': 'scam', '7': 'other' }
+    const reason = reasonMap[reasonChoice.trim()]
+    if (!reason) { setNotice('Выбери номер причины от 1 до 7.'); return }
+    const details = window.prompt('Добавь подробности (необязательно):') || ''
     const { error } = await supabase.from('reports').insert({
       reporter_id: session.user.id,
       reported_user_id: targetUserId,
-      reason: 'other',
-      details: details.trim().slice(0, 1000),
+      reason,
+      details: details.trim().slice(0, 1000) || null,
     })
     setNotice(error ? error.message : 'Жалоба отправлена на проверку. Спасибо.')
   }
