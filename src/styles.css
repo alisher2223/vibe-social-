@@ -4,3 +4,5 @@
 .edit-profile-button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;margin:0 0 14px;border:1px solid #353044;border-radius:10px;background:#191724;color:#c7b5eb;font-size:11px;font-weight:700}.edit-profile-button:hover{background:#242036}
 
 .post-actions button.liked{color:#f0a3c8}.post-actions button.liked svg{stroke:#f0a3c8}
+
+.comments-modal{max-height:min(80vh,680px);display:flex;flex-direction:column}.comments-list{overflow:auto;min-height:100px;max-height:45vh;display:grid;gap:13px;margin:12px 0 18px}.comment-row{display:flex;align-items:flex-start;gap:10px}.comment-row strong{font-size:11px}.comment-row p{font-size:12px;color:#d2d4df;line-height:1.5;margin:4px 0}.empty-comments{font-size:12px;color:#858b9c}.comment-form{display:flex;gap:8px}.comment-form input{flex:1;min-width:0}.comment-form .publish-button{width:44px;flex:none}
