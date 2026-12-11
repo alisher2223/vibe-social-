@@ -1,0 +1,146 @@
+import React, { useCallback, useEffect, useState } from 'react'
+import ReactDOM from 'react-dom/client'
+import { isSupabaseConfigured, supabase } from './lib/supabase'
+import './admin.css'
+
+type Section = 'dashboard' | 'users' | 'posts' | 'stories' | 'reports' | 'groups' | 'store'
+type Row = Record<string, any>
+const sections: { id: Section; label: string }[] = [
+  { id: 'dashboard', label: 'Обзор' }, { id: 'users', label: 'Пользователи' },
+  { id: 'posts', label: 'Публикации' }, { id: 'stories', label: 'Истории' },
+  { id: 'reports', label: 'Жалобы' }, { id: 'groups', label: 'Группы' },
+  { id: 'store', label: 'Магазин' },
+]
+const actions: Record<Exclude<Section, 'dashboard'>, string> = {
+  users: 'list_profiles', posts: 'list_posts', stories: 'list_stories',
+  reports: 'list_reports', groups: 'list_groups', store: 'list_store',
+}
+const syntheticEmail = (value: string) => value.includes('@') ? value.trim() : `${value.trim().toLowerCase()}@users.vibe.invalid`
+
+function AdminApp() {
+  const [login, setLogin] = useState('')
+  const [password, setPassword] = useState('')
+  const [session, setSession] = useState<any>(null)
+  const [section, setSection] = useState<Section>('dashboard')
+  const [stats, setStats] = useState<Record<string, number>>({})
+  const [role, setRole] = useState('')
+  const [rows, setRows] = useState<Row[]>([])
+  const [search, setSearch] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [accessDenied, setAccessDenied] = useState(false)
+
+  const request = useCallback(async (action: string, extra: Record<string, unknown> = {}) => {
+    if (!supabase) throw new Error('Supabase не настроен.')
+    const { data, error } = await supabase.functions.invoke('vibe-admin-api', { body: { action, ...extra } })
+    if (error) throw new Error(data?.error || error.message || 'Ошибка запроса панели.')
+    if (data?.error) throw new Error(data.error)
+    return data
+  }, [])
+
+  const loadDashboard = useCallback(async () => {
+    const data = await request('dashboard')
+    setStats(data.stats || {})
+    setRole(data.role || '')
+    setAccessDenied(false)
+  }, [request])
+
+  const loadSection = useCallback(async (next: Section, query = search) => {
+    setBusy(true); setMessage('')
+    try {
+      setSection(next)
+      if (next === 'dashboard') { await loadDashboard(); setRows([]) }
+      else {
+        const extra = next === 'users' ? { search: query } : {}
+        const data = await request(actions[next], extra)
+        setRows(data.rows || [])
+      }
+    } catch (error) {
+      const text = error instanceof Error ? error.message : 'Не удалось загрузить данные.'
+      setMessage(text)
+      if (text.includes('нет доступа') || text.includes('Нет доступа')) setAccessDenied(true)
+    } finally { setBusy(false) }
+  }, [loadDashboard, request, search])
+
+  useEffect(() => {
+    if (!supabase) return
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) { setSession(data.session); void loadDashboard().catch(e => setMessage(e.message)) }
+    })
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => data.subscription.unsubscribe()
+  }, [loadDashboard])
+
+  const signIn = async (event: React.FormEvent) => {
+    event.preventDefault()
+    if (!supabase) return
+    setBusy(true); setMessage('')
+    const { data, error } = await supabase.auth.signInWithPassword({ email: syntheticEmail(login), password })
+    if (error) { setMessage(error.message); setBusy(false); return }
+    setSession(data.session)
+    try { await loadDashboard() } catch (e) { setMessage(e instanceof Error ? e.message : 'Нет доступа'); setAccessDenied(true) }
+    setBusy(false)
+  }
+
+  const signOut = async () => { await supabase?.auth.signOut(); setSession(null); setRows([]); setStats({}); setAccessDenied(false) }
+
+  const runAction = async (action: string, extra: Record<string, unknown>, success: string) => {
+    if (!window.confirm('Подтвердить действие?')) return
+    setBusy(true); setMessage('')
+    try { await request(action, extra); setMessage(success); await loadSection(section) }
+    catch (e) { setMessage(e instanceof Error ? e.message : 'Ошибка операции.') }
+    finally { setBusy(false) }
+  }
+
+  const createGroup = async () => {
+    const name = window.prompt('Название новой группы')
+    if (!name?.trim()) return
+    const description = window.prompt('Описание группы (необязательно)') || ''
+    setBusy(true)
+    try { await request('create_group', { name, description }); setMessage('Группа создана.'); await loadSection('groups') }
+    catch (e) { setMessage(e instanceof Error ? e.message : 'Не удалось создать группу.') }
+    finally { setBusy(false) }
+  }
+
+  if (!isSupabaseConfigured || !supabase) return <main className="admin-login"><section className="admin-login-card"><h1>VIBE Admin</h1><p>Не настроено подключение к базе данных.</p></section></main>
+
+  if (!session) return <main className="admin-login"><form className="admin-login-card" onSubmit={signIn}>
+    <div className="admin-mark">V</div><p className="admin-eyebrow">ЗАКРЫТАЯ СИСТЕМА</p><h1>VIBE Admin</h1>
+    <p>Войди под своим аккаунтом VIBE. Доступ есть только у назначенных администраторов.</p>
+    <label>Логин или e-mail<input value={login} onChange={e => setLogin(e.target.value)} autoComplete="username" required /></label>
+    <label>Пароль<input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required /></label>
+    {message && <div className="admin-alert">{message}</div>}
+    <button className="admin-primary" disabled={busy}>{busy ? 'Проверяем…' : 'Войти в панель'}</button>
+    <a className="admin-back" href="./">← Вернуться в VIBE</a>
+  </form></main>
+
+  return <div className="admin-shell">
+    <aside className="admin-sidebar">
+      <div className="admin-brand"><span>V</span><div><b>VIBE</b><small>ADMIN PANEL</small></div></div>
+      <nav>{sections.map(item => <button key={item.id} className={section === item.id ? 'active' : ''} onClick={() => void loadSection(item.id)}>{item.label}</button>)}</nav>
+      <div className="admin-side-bottom"><small>Роль: {role || 'проверяется'}</small><button onClick={signOut}>Выйти</button></div>
+    </aside>
+    <main className="admin-main">
+      <header className="admin-top"><div><span>ПАНЕЛЬ УПРАВЛЕНИЯ</span><h1>{sections.find(x => x.id === section)?.label}</h1></div><button onClick={() => void loadSection(section)}>Обновить</button></header>
+      {message && <div className="admin-alert">{message}</div>}
+      {accessDenied ? <section className="admin-empty"><h2>Доступ не назначен</h2><p>Аккаунт вошёл успешно, но его нет в списке администраторов VIBE. Назначение владельца нужно выполнить отдельно и безопасно.</p></section> :
+      section === 'dashboard' ? <><section className="admin-stats">{[
+        ['Пользователи', stats.profiles], ['Публикации', stats.posts], ['Истории', stats.stories],
+        ['Группы', stats.groups], ['Жалобы', stats.reports], ['Открытые жалобы', stats.pending_reports],
+      ].map(([label, value]) => <article key={String(label)}><span>{label}</span><strong>{Number(value || 0).toLocaleString('ru-RU')}</strong></article>)}</section><section className="admin-note"><b>Состояние системы</b><p>Данные загружаются напрямую через защищённую Edge Function. Секретный ключ базы данных не хранится в браузере.</p></section></> :
+      <section className="admin-content">
+        <div className="admin-toolbar">{section === 'users' && <form onSubmit={e => { e.preventDefault(); void loadSection('users', search) }}><input placeholder="Поиск по имени или логину" value={search} onChange={e => setSearch(e.target.value)} /><button>Найти</button></form>}{section === 'groups' && <button className="admin-primary" onClick={() => void createGroup()}>+ Создать группу</button>}</div>
+        {busy ? <div className="admin-empty">Загрузка…</div> : rows.length === 0 ? <div className="admin-empty">Пока нет данных.</div> : <div className="admin-table-wrap"><table><thead><tr>{section === 'users' ? <><th>Пользователь</th><th>Город</th><th>Регистрация</th><th>Действия</th></> : section === 'posts' ? <><th>Автор</th><th>Публикация</th><th>Дата</th><th></th></> : section === 'stories' ? <><th>Автор</th><th>История</th><th>Истекает</th><th></th></> : section === 'reports' ? <><th>Причина</th><th>Описание</th><th>Статус</th><th>Действия</th></> : section === 'groups' ? <><th>Название</th><th>Описание</th><th>Дата</th><th></th></> : <><th>Предмет</th><th>Категория</th><th>Цена</th><th>Статус</th></>}</tr></thead><tbody>{rows.map((row, i) => <tr key={row.id || row.username || i}>
+          {section === 'users' ? <><td><b>{row.display_name || 'Без имени'}</b><small>@{row.username}</small></td><td>{row.city || '—'}</td><td>{row.created_at ? new Date(row.created_at).toLocaleDateString('ru-RU') : '—'}</td><td><button className="admin-danger" onClick={() => void runAction('ban_user', { id: row.id, banned: true }, 'Пользователь заблокирован.')}>Заблокировать</button></td></> :
+          section === 'posts' ? <><td>{row.profiles?.display_name || row.profiles?.username || row.user_id}</td><td className="admin-long">{row.content || (row.image_url ? 'Публикация с изображением' : '—')}</td><td>{new Date(row.created_at).toLocaleString('ru-RU')}</td><td><button className="admin-danger" onClick={() => void runAction('delete_post', { id: row.id }, 'Публикация удалена.')}>Удалить</button></td></> :
+          section === 'stories' ? <><td>{row.profiles?.display_name || row.profiles?.username || row.user_id}</td><td>{row.caption || row.media_type || 'История'}</td><td>{new Date(row.expires_at).toLocaleString('ru-RU')}</td><td><button className="admin-danger" onClick={() => void runAction('delete_story', { id: row.id }, 'История удалена.')}>Удалить</button></td></> :
+          section === 'reports' ? <><td>{row.reason}</td><td className="admin-long">{row.details || '—'}</td><td><span className="admin-status">{row.status}</span></td><td><div className="admin-actions"><button onClick={() => void runAction('update_report', { id: row.id, status: 'reviewing' }, 'Жалоба взята в работу.')}>В работу</button><button onClick={() => void runAction('update_report', { id: row.id, status: 'resolved' }, 'Жалоба закрыта.')}>Закрыть</button></div></td></> :
+          section === 'groups' ? <><td><b>{row.name}</b></td><td className="admin-long">{row.description || '—'}</td><td>{new Date(row.created_at).toLocaleDateString('ru-RU')}</td><td><button className="admin-danger" onClick={() => void runAction('delete_group', { id: row.id }, 'Группа удалена.')}>Удалить</button></td></> :
+          <><td><b>{row.icon_emoji} {row.name}</b><small>{row.id}</small></td><td>{row.category}</td><td>{row.price_coins} V-Coins</td><td>{row.active ? 'Активен' : 'Скрыт'}</td></>}
+        </tr>)}</tbody></table></div>}
+      </section>}
+    </main>
+  </div>
+}
+
+ReactDOM.createRoot(document.getElementById('admin-root')!).render(<React.StrictMode><AdminApp /></React.StrictMode>)
