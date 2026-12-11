@@ -1072,3 +1072,68 @@ body{
 .auth-switch button.active{background:#EEEAFE!important;color:#6958D5!important;border-radius:9px}
 .forgot-password{color:#7967E8!important}
 @media(max-width:680px){.mobile-nav{background:rgba(255,255,255,.97)!important}}
+
+
+/* VIBE Fresh Pop — brighter youthful palette */
+:root{
+  color:#20243A!important;
+  background:#F7F8FF!important;
+  --muted:#858BA5;
+  --line:#E8EAF6;
+  --panel:#FFFFFF;
+  --accent:#7658F5;
+  --pink:#FF789B;
+}
+body{background:radial-gradient(ellipse at 8% 0%,#E8E4FF 0,transparent 30%),radial-gradient(ellipse at 92% 8%,#DFF5FF 0,transparent 27%),#F7F8FF!important;color:#20243A!important}
+.topbar{background:rgba(255,255,255,.88)!important;border-bottom:1px solid #E8EAF6!important;box-shadow:0 5px 24px rgba(69,74,130,.045)!important}
+.brand{color:#20243A!important}.brand-mark,.auth-logo{background:linear-gradient(135deg,#795BFF 0%,#5DA9FF 55%,#53D6B7 100%)!important;color:#fff!important;box-shadow:0 7px 18px #795BFF30}
+.brand-dot{color:#FF789B!important}
+.search-box{background:#fff!important;border-color:#E6E8F4!important;color:#8B91AA!important;box-shadow:0 3px 12px #4650800A}
+.search-box input{color:#303550!important}.search-box input::placeholder{color:#A1A6B9!important}
+.icon-button{color:#707894!important}.login-button,.profile-chip{background:linear-gradient(110deg,#795BFF,#659EFF)!important;border:0!important;color:#fff!important;box-shadow:0 7px 16px #795BFF26}
+.layout{color:#252A43!important}
+.side-profile{border-color:#E8EAF6!important}.side-profile strong,.post-author strong{color:#252A43!important}
+.nav-item{color:#777F9B!important}.nav-item.active,.nav-item:hover{background:linear-gradient(100deg,#EEE9FF,#E8F4FF)!important;color:#7055E8!important}
+.sidebar-note{border:1px solid #E6E0FF!important;background:linear-gradient(140deg,#F1EDFF,#EAF7FF)!important;color:#7055E8!important}
+.sidebar-note strong{color:#3C3C68!important}.sidebar-note span{color:#7C83A0!important}
+.welcome-banner{border:0!important;background:linear-gradient(112deg,#7055F4 0%,#7D7BFA 45%,#53BFEA 100%)!important;box-shadow:0 14px 32px #7663E52B!important}
+.welcome-copy .eyebrow{color:#E8E3FF!important}.welcome-copy h1,.welcome-copy p{color:#fff!important}.welcome-copy h1 em{background:linear-gradient(90deg,#FFF4A8,#FFD1E0)!important;background-clip:text!important;color:transparent!important}
+.welcome-copy button,.publish-button{background:linear-gradient(105deg,#FFDA83,#FF9FB8)!important;color:#47355D!important;box-shadow:0 7px 17px #4C3AA329!important}
+.banner-symbol{color:#FFFFFF24!important}.orb-one{background:#FFB6D540!important}.orb-two{background:#FFFFFF28!important}
+.card,.right-card,.store-item,.pet-skin{background:#fff!important;border-color:#E8EAF6!important;box-shadow:0 8px 25px rgba(66,75,130,.055)!important}
+.composer textarea,.post-content{color:#353A55!important}.composer textarea::placeholder{color:#A0A6BA!important}
+.composer-bottom,.post-actions{border-color:#EEF0F7!important}
+.post-author span,.right-card p{color:#858BA5!important}.post-actions button{color:#858BA5!important}.post-actions button:hover{color:#7658F5!important}
+.filter-button,.game-selector button{background:#fff!important;border-color:#E7E9F4!important;color:#626B88!important}
+.right-card h3,.feed-heading h2{color:#292E49!important}
+.outline-button{background:#F2EFFF!important;border-color:#E4DCFF!important;color:#7055E8!important}
+.mini-icon,.game-card-head>svg,.group-icon,.notification-avatar{background:#F0ECFF!important;color:#7658F5!important}
+.avatar{background:linear-gradient(135deg,#8064FF,#5BBDEB 58%,#65D7B9)!important;color:#fff!important}
+.message-bubble{background:#EEF3FF!important;color:#343A58!important}.message-bubble.mine{background:#EDE7FF!important;color:#5545A4!important}
+.conversation-item{color:#626B88!important}.conversation-item.selected,.conversation-item:hover{background:#F0ECFF!important;color:#7055E8!important}
+.conversation-list{background:#FAFBFF!important;border-color:#E8EAF6!important}
+.auth-modal{background:#fff!important;border-color:#E8EAF6!important;color:#292E49!important;box-shadow:0 24px 80px rgba(44,58,100,.18)!important}
+.auth-modal input,.auth-modal textarea{background:#F8F9FF!important;border-color:#E5E8F3!important;color:#303550!important}
+.auth-modal label{color:#626B88!important}.auth-modal input:focus{border-color:#927BFF!important}
+.auth-modal>p,.auth-switch{color:#858BA5!important}.auth-switch button,.forgot-password{color:#7658F5!important}
+.modal-backdrop{background:rgba(39,43,75,.38)!important}
+.mobile-nav{background:rgba(255,255,255,.96)!important;border-top:1px solid #E8EAF6!important;box-shadow:0 -8px 28px rgba(57,75,120,.08)!important}
+.mobile-nav button{color:#9299B0!important}.mobile-nav button.mobile-nav-active{color:#7055E8!important;background:#F0ECFF!important;border-radius:13px!important}
+.toast{background:#fff!important;border-color:#E4DCFF!important;color:#303550!important;box-shadow:0 10px 28px rgba(57,75,120,.12)!important}
+.store-wallet{background:linear-gradient(120deg,#EEE9FF,#E2F5FF,#E2FBF3)!important;border-color:#E4DCFF!important;color:#7055E8!important}
+.store-item-art{background:radial-gradient(circle at 50% 45%,#E9E3FF 0%,#E6F5FF 52%,#F8FBFF 100%)!important}
+.settings-theme{background:#F8F9FF!important;border-color:#E8EAF6!important}
+.settings-theme span,.settings-theme small,.pet-species small,.pet-note,.profile-form-hint{color:#858BA5!important}
+.settings-theme strong,.pet-adopt h3,.pet-hero-info h3,.pet-section-title h3{color:#303550!important}
+.pet-species{border-color:#E8EAF6!important;background:#FAFBFF!important;color:#303550!important}
+.pet-species.selected{border-color:#A99BFF!important;background:#F0ECFF!important;box-shadow:0 0 0 2px #8B7CF61A!important}
+.pet-hero-avatar{background:radial-gradient(circle,#E9E3FF,#E6F5FF 75%)!important}
+.pet-hero-glow{background:#A99BFA30!important}.pet-xp{color:#858BA5!important}
+.pet-xp strong,.pet-meter strong{color:#7658F5!important}.pet-meter-track{background:#EEF0F7!important}
+.pet-meter-track i{background:linear-gradient(90deg,#795BFF,#52C7E8,#5CD5B2)!important}
+.pet-actions button{border-color:#E8EAF6!important;background:#F8F9FF!important;color:#626B88!important}
+.pet-actions button svg{color:#7658F5!important}
+.profile-form-divider{border-color:#E8EAF6!important;color:#7658F5!important}
+.profile-extra{border-color:#E8EAF6!important;background:#FAFBFF!important}
+.profile-track{border-color:#E8EAF6!important}.profile-photo-grid img{border-color:#E8EAF6!important}
+@media(max-width:680px){.mobile-nav{background:rgba(255,255,255,.98)!important}}
