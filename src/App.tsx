@@ -399,7 +399,7 @@ export default function App() {
   const openComments = async (postId: string) => {
     if (!session || !supabase) { openAuth('login'); return }
     setCommentPost(postId)
-    const { data, error } = await supabase.from('comments').select('id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').eq('post_id', postId).order('created_at', { ascending: true })
+    const { data, error } = await supabase.from('comments').select('id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').eq('post_id', postId).order('created_at', { ascending: true }).limit(100)
     if (error) setNotice(error.message)
     else setComments((data || []) as unknown as CommentRow[])
   }
