@@ -335,6 +335,11 @@ export default function App() {
     if (error) setNotice(error.message)
     else {
       const row = data as GroupRow
+      const { error: ownerError } = await supabase.from('group_members').insert({ group_id: row.id, user_id: session.user.id, role: 'owner' })
+      if (ownerError) {
+        setNotice('Сообщество создано, но не удалось назначить владельца: ' + ownerError.message)
+        return
+      }
       setGroups(current => [row, ...current])
       setGroupName(''); setGroupDescription('')
       setNotice('Сообщество создано.')
@@ -351,7 +356,8 @@ export default function App() {
       .maybeSingle()
     if (membershipError) { setNotice(membershipError.message); return }
     if (!membership) {
-      const { error: joinError } = await supabase.from('group_members').insert({ group_id: group.id, user_id: session.user.id, role: 'member' })
+      const role = group.owner_id === session.user.id ? 'owner' : 'member'
+      const { error: joinError } = await supabase.from('group_members').insert({ group_id: group.id, user_id: session.user.id, role })
       if (joinError) { setNotice(joinError.message); return }
     }
     setActiveGroup(group)
