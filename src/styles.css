@@ -64,3 +64,64 @@
 
 
 .feed-filter-wrap{position:relative}.feed-filter-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:5;min-width:170px;padding:6px;border:1px solid #393449;border-radius:11px;background:#1b1b29;box-shadow:0 12px 30px #0008;display:grid;gap:3px}.feed-filter-menu button{border:0;border-radius:7px;padding:9px 11px;background:transparent;color:#b8bac8;text-align:left;font-size:11px}.feed-filter-menu button:hover,.feed-filter-menu button.selected{background:#342943;color:#eadcff}
+
+
+/* VIBE visual refresh — violet neon identity */
+:root{--accent:#8b35ff;--vibe-violet:#7628f5;--vibe-purple:#a855f7;--vibe-pink:#e34ad8;--line:#292039;--panel:#12101d}
+body{background:radial-gradient(ellipse at 50% -18%,#35165f 0,transparent 42%),radial-gradient(ellipse at 100% 35%,#24104455 0,transparent 35%),#090811}
+.topbar{background:#0b0914eF;border-bottom:1px solid #8c42ff2b;box-shadow:0 8px 32px #0003}
+.brand{font-size:27px;letter-spacing:-1.8px}.brand-mark,.auth-logo{border-radius:13px;background:linear-gradient(145deg,#a855f7,#6425f5 58%,#e34ad8);color:#fff;box-shadow:0 0 24px #8b35ff70;text-shadow:0 1px 8px #fff8}
+.brand-dot{color:#c084fc}
+.search-box{border-radius:999px;background:#171020;border-color:#39204f}
+.login-button,.profile-chip{border-radius:999px;border-color:#7136b8;background:#211332;color:#f1e5ff}
+.layout{gap:22px}
+.nav-item{border-radius:13px;padding:13px 14px;transition:background .2s,color .2s,transform .2s}
+.nav-item.active,.nav-item:hover{background:linear-gradient(100deg,#7128d9,#a52be0);color:white;box-shadow:0 7px 22px #7c2ce744;transform:translateX(2px)}
+.avatar{background:linear-gradient(140deg,#9b45ff,#e34ad8);color:white;box-shadow:0 4px 16px #802bcb33}
+.sidebar-note{border-color:#6533a0;background:radial-gradient(circle at 100% 0,#812eea40,transparent 48%),linear-gradient(145deg,#211333,#120d1c);border-radius:17px}
+.welcome-banner{height:238px;border:1px solid #8542c9;border-radius:23px;background:radial-gradient(circle at 83% 28%,#b34bff52,transparent 27%),radial-gradient(circle at 65% 120%,#ec39bd44,transparent 38%),linear-gradient(115deg,#160d2b 0%,#271044 52%,#35104b 100%);box-shadow:0 18px 55px #0005,inset 0 1px #ffffff18;padding:30px 32px}
+.welcome-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#b66aff0b 55%,transparent 75%);pointer-events:none}
+.welcome-copy h1{font-size:39px;letter-spacing:-2px}.welcome-copy h1 em{background:linear-gradient(90deg,#c4a5ff,#e879f9,#f0abda);background-clip:text}
+.welcome-copy p{font-size:13px;color:#d4c4e8}
+.welcome-copy button,.publish-button{border-radius:999px;background:linear-gradient(100deg,#7c2cf5,#a52be0 58%,#d946ef);color:white;box-shadow:0 8px 24px #8128e64d;padding:11px 18px;transition:transform .2s,filter .2s}
+.welcome-copy button:hover,.publish-button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12)}
+.banner-symbol{right:45px;top:8px;font-size:185px;color:#d9b7ff1c;text-shadow:0 0 50px #a855f755}
+.orb-one{width:230px;height:230px;right:15px;bottom:-155px;background:#d946ef38}.orb-two{width:150px;height:150px;right:160px;top:-90px;background:#8b35ff38}
+.card,.right-card{border-color:#30213f;background:linear-gradient(145deg,#171020,#100d18);border-radius:18px;box-shadow:0 10px 30px #0002}
+.composer{border-color:#51306d;padding:18px}.composer textarea{font-size:14px}
+.post{padding:18px;border-radius:18px;transition:border-color .2s,transform .2s}.post:hover{border-color:#63349a;transform:translateY(-1px)}
+.post-actions{border-color:#30213f}.post-actions button{font-size:11px}
+.post-actions button.liked{color:#f472d0}
+.filter-button,.people-mode-switch,.store-wallet{border-color:#47265f;background:#1a1025;color:#e6d5fa;border-radius:12px}
+.people-mode-switch button.active{background:linear-gradient(100deg,#7028df,#a52be0);color:#fff}
+.outline-button{border-color:#633b8a;background:#211331;color:#e7d5ff;border-radius:999px}
+.outline-button:hover{background:#38204e;border-color:#a855f7}
+.right-card{border-color:#42275a}
+.mini-icon{background:#31174a;color:#d8a7ff;border-radius:12px}
+.profile-cover{height:135px;background:radial-gradient(circle at 75% 20%,#e34ad866,transparent 26%),radial-gradient(circle at 25% 80%,#7c2cf588,transparent 35%),linear-gradient(120deg,#170d2a,#4a176e 55%,#24103a)}
+.profile-page-main h2{letter-spacing:-.5px}
+.profile-interest-chip{background:#2a1740;border:1px solid #62328d;color:#e3c7ff;border-radius:999px;padding:6px 10px;font-size:10px}
+.store-item{overflow:hidden;border-radius:17px}.store-item-art{background:radial-gradient(circle at 50% 35%,#7939a8 0%,#32194d 45%,#171020 100%)}
+.store-item-art span{filter:drop-shadow(0 0 16px #d946ef66)}
+.store-wallet{background:linear-gradient(110deg,#2c1745,#191024);border-color:#7440a0;border-radius:14px}
+.auth-modal{border-color:#60358a;background:radial-gradient(circle at 100% 0,#6724a633,transparent 35%),linear-gradient(145deg,#1d1429,#100d18)}
+.auth-modal input{border-color:#39264d;background:#100c18;border-radius:12px}.auth-modal input:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f71c}
+.mobile-nav{background:#0d0917f5;border-top:1px solid #4b286a;box-shadow:0 -10px 35px #0006}
+.mobile-nav button{font-weight:600;transition:color .2s}
+.mobile-nav button.mobile-nav-active{color:#d8a4ff}
+.mobile-nav button.mobile-nav-active svg{filter:drop-shadow(0 0 7px #a855f7)}
+.toast{background:#241331;border-color:#7841a2;border-radius:14px}
+.feed-filter-menu{background:#1c1228;border-color:#593477;border-radius:13px}
+.feed-filter-menu button:hover,.feed-filter-menu button.selected{background:#472269;color:white}
+@media(max-width:680px){
+ .topbar{height:62px;padding:0 15px}
+ .layout{width:calc(100% - 22px);margin:13px auto}
+ .welcome-banner{height:220px;padding:25px 21px;border-radius:20px}
+ .welcome-copy h1{font-size:34px;max-width:250px}
+ .welcome-copy p{max-width:245px;line-height:1.5}
+ .banner-symbol{right:7px;top:28px;font-size:125px}
+ .composer{padding:14px;margin-bottom:22px}
+ .post{padding:14px}
+ .mobile-nav{padding-top:9px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
