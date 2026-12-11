@@ -617,3 +617,10 @@ body{background:radial-gradient(ellipse at 50% -18%,#eeeaff 0,transparent 42%),#
 :root[data-theme="dark"] .tic-board button{background:#20242b;color:#f5f6f8;border-color:#3b424d}
 :root[data-theme="dark"] .game-card textarea{background:#101318;border-color:#303641}
 @media(max-width:760px){.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card{padding:15px}.story-strip{margin-left:-3px;margin-right:-3px}}
+
+
+.chess-link{display:flex;align-items:center;gap:13px;padding:14px 16px;color:inherit;text-decoration:none}
+.chess-link>span:first-child{font-size:26px}
+.chess-link>div{display:grid;gap:3px;flex:1}
+.chess-link small{color:var(--muted,#888);font-size:11px}
+.chess-link>span:last-child{color:var(--muted,#888)}
