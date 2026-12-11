@@ -4,7 +4,7 @@ import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search,
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 
 type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null }
-type Post = { id: string; content: string; created_at: string; profiles?: Profile }
+type Post = { id: string; content: string; image_url?: string | null; created_at: string; profiles?: Profile }
 type CommentRow = { id: string; content: string; created_at: string; profiles?: Profile }
 type GroupRow = { id: string; name: string; description: string | null; owner_id: string; created_at: string }
 type ConversationRow = { conversation_id: string; user_id: string; profiles?: Profile }
@@ -32,6 +32,7 @@ export default function App() {
   const [name, setName] = useState('')
   const [notice, setNotice] = useState('')
   const [draft, setDraft] = useState('')
+  const [postImage, setPostImage] = useState<File | null>(null)
   const [busy, setBusy] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [editName, setEditName] = useState('')
@@ -68,7 +69,7 @@ export default function App() {
         setEditCity(data.city || '')
         setEditBio(data.bio || '')
       }
-      const { data: feed } = await supabase!.from('posts').select('id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(30)
+      const { data: feed } = await supabase!.from('posts').select('id,content,image_url,created_at,profiles(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(30)
       if (feed) setPosts(feed as unknown as Post[])
       const { data: likes } = await supabase!.from('likes').select('post_id').eq('user_id', session.user.id)
       if (likes) setLikedPostIds(likes.map(item => item.post_id))
@@ -190,9 +191,17 @@ export default function App() {
     if (!draft.trim()) return
     if (!session || !supabase) { setNotice('Войдите, чтобы публиковать записи.'); setAuthOpen(true); return }
     setBusy(true)
-    const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim() }).select('id,content,created_at').single()
+    let imageUrl: string | null = null
+    if (postImage) {
+      const safeName = postImage.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+      const filePath = session.user.id + '/posts/' + crypto.randomUUID() + '-' + safeName
+      const upload = await supabase.storage.from('vibe-media').upload(filePath, postImage, { upsert: false, contentType: postImage.type })
+      if (upload.error) { setNotice(upload.error.message); setBusy(false); return }
+      imageUrl = supabase.storage.from('vibe-media').getPublicUrl(filePath).data.publicUrl
+    }
+    const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim(), image_url: imageUrl }).select('id,content,image_url,created_at').single()
     if (error) setNotice(error.message)
-    else { setPosts([{ ...data, profiles: profile ?? undefined }, ...posts]); setDraft('') }
+    else { setPosts([{ ...data, profiles: profile ?? undefined }, ...posts]); setDraft(''); setPostImage(null) }
     setBusy(false)
   }
 
@@ -258,9 +267,9 @@ export default function App() {
         {activeTab === 'groups' && <section className="tab-panel"><div className="feed-heading"><div><span className="eyebrow">СООБЩЕСТВА</span><h2>Найди своих</h2></div></div><form className="group-create card" onSubmit={createGroup}><h3>Создать сообщество</h3><input value={groupName} onChange={e => setGroupName(e.target.value)} placeholder="Название сообщества" maxLength={80} required/><input value={groupDescription} onChange={e => setGroupDescription(e.target.value)} placeholder="Короткое описание" maxLength={300}/><button className="publish-button" disabled={!session || !groupName.trim()}>Создать</button></form><div className="groups-list">{groups.map(group => <article className="group-card card" key={group.id}><div className="group-icon"><Users/></div><div className="person-info"><strong>{group.name}</strong><span>{group.description || 'Сообщество VIBE'}</span></div><button className="outline-button" onClick={() => void joinGroup(group.id)}>Вступить</button></article>)}</div>{groups.length === 0 && <div className="empty-state card">Пока нет сообществ. Создай первое!</div>}</section>}
         {activeTab === 'messages' && <section className="tab-panel"><div className="feed-heading"><div><span className="eyebrow">ЛИЧНОЕ ОБЩЕНИЕ</span><h2>Сообщения</h2></div></div><div className="messenger card"><div className="conversation-list">{conversations.filter((row, index, arr) => arr.findIndex(item => item.conversation_id === row.conversation_id) === index).map(row => <button className={activeConversation === row.conversation_id ? 'conversation-item selected' : 'conversation-item'} key={row.conversation_id} onClick={() => void loadMessages(row.conversation_id)}><span className="avatar tiny">{initials(row.profiles?.display_name)}</span><span>{row.profiles?.display_name || 'Диалог'}</span></button>)}{conversations.length === 0 && <p className="empty-comments">Пока нет диалогов. Найди человека и нажми «Написать».</p>}</div><div className="chat-window">{activeConversation ? <><div className="chat-messages">{messages.map(message => <div className={message.sender_id === session?.user?.id ? 'message-bubble mine' : 'message-bubble'} key={message.id}>{message.content}<time>{timeAgo(message.created_at)}</time></div>)}</div><form className="comment-form" onSubmit={sendMessage}><input value={messageDraft} onChange={e => setMessageDraft(e.target.value)} placeholder="Напиши сообщение…" maxLength={5000}/><button className="publish-button" disabled={!messageDraft.trim()}><Send size={15}/></button></form></> : <div className="empty-state">Выбери диалог или начни общение со страницы человека.</div>}</div></div></section>}
         {activeTab === 'feed' && <>
-        <form className="composer card" onSubmit={publish}><div className="composer-top"><div className="avatar">{initials(profile?.display_name || 'V')}</div><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Что у тебя нового?" rows={2}/></div><div className="composer-bottom"><button type="button" className="subtle-action" onClick={() => setNotice('Добавление фото подключим следующим этапом.')}><ImagePlus size={17}/>Фото</button><button className="publish-button" disabled={busy || !draft.trim()}><Send size={15}/> Опубликовать</button></div></form>
+        <form className="composer card" onSubmit={publish}><div className="composer-top"><div className="avatar">{initials(profile?.display_name || 'V')}</div><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Что у тебя нового?" rows={2}/></div><div className="composer-bottom"><label className="subtle-action upload-label"><ImagePlus size={17}/>{postImage ? postImage.name : 'Фото'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e => setPostImage(e.target.files?.[0] || null)} /></label><button className="publish-button" disabled={busy || !draft.trim()}><Send size={15}/> Опубликовать</button></div></form>
         <div className="feed-heading"><div><span className="eyebrow">СЕЙЧАС В VIBE</span><h2>Лента для тебя</h2></div><button className="filter-button">Все публикации⌄</button></div>
-        {posts.map(post => <article className="post card" key={post.id}><div className="post-head"><div className="avatar">{initials(post.profiles?.display_name)}</div><div className="post-author"><strong>{post.profiles?.display_name || 'Пользователь VIBE'}</strong><span>@{post.profiles?.username || 'user'} · {timeAgo(post.created_at)}</span></div><button className="more-button">···</button></div><p className="post-content">{post.content}</p><div className="post-actions"><button className={likedPostIds.includes(post.id) ? 'liked' : ''} onClick={() => void toggleLike(post.id)}><Heart size={18} fill={likedPostIds.includes(post.id) ? 'currentColor' : 'none'}/>Нравится</button><button onClick={() => void openComments(post.id)}><MessageCircle size={18}/>Комментировать</button><button onClick={() => setNotice('Поделиться публикацией можно будет в следующем обновлении.')}><Send size={17}/>Поделиться</button></div></article>)}
+        {posts.map(post => <article className="post card" key={post.id}><div className="post-head"><div className="avatar">{initials(post.profiles?.display_name)}</div><div className="post-author"><strong>{post.profiles?.display_name || 'Пользователь VIBE'}</strong><span>@{post.profiles?.username || 'user'} · {timeAgo(post.created_at)}</span></div><button className="more-button">···</button></div><p className="post-content">{post.content}</p>{post.image_url && <img className="post-image" src={post.image_url} alt="Изображение публикации" loading="lazy"/>}<div className="post-actions"><button className={likedPostIds.includes(post.id) ? 'liked' : ''} onClick={() => void toggleLike(post.id)}><Heart size={18} fill={likedPostIds.includes(post.id) ? 'currentColor' : 'none'}/>Нравится</button><button onClick={() => void openComments(post.id)}><MessageCircle size={18}/>Комментировать</button><button onClick={() => setNotice('Поделиться публикацией можно будет в следующем обновлении.')}><Send size={17}/>Поделиться</button></div></article>)}
       </>}
       </section>
       <aside className="sidebar right-sidebar"><div className="right-card"><span className="eyebrow">НАЧНИ ЗДЕСЬ</span><h3>Твой VIBE начинается с тебя</h3><p>Создай профиль, расскажи о себе и найди людей со схожими интересами.</p><button className="outline-button" onClick={() => openAuth('signup')}>Создать страницу <Plus size={16}/></button></div><div className="right-card mini-card"><div className="mini-icon"><Users size={18}/></div><div><strong>Твои люди рядом</strong><p>Скоро здесь появятся рекомендации друзей и сообществ.</p></div></div><div className="footer-links">О проекте · Правила · Конфиденциальность<br/>© 2026 VIBE</div></aside>
