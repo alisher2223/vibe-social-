@@ -33,6 +33,8 @@ export default function App() {
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [recoveryMode, setRecoveryMode] = useState(false)
+  const [newPassword, setNewPassword] = useState('')
   const [name, setName] = useState('')
   const [notice, setNotice] = useState('')
   const [draft, setDraft] = useState('')
@@ -73,7 +75,15 @@ export default function App() {
   useEffect(() => {
     if (!supabase) return
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    const { data: listener } = supabase.auth.onAuthStateChange((event, next) => {
+      setSession(next)
+      if (event === 'PASSWORD_RECOVERY') {
+        setRecoveryMode(true)
+        setAuthMode('login')
+        setAuthOpen(true)
+        setNotice('Придумай новый пароль для своего аккаунта.')
+      }
+    })
     return () => listener.subscription.unsubscribe()
   }, [])
 
@@ -365,6 +375,21 @@ export default function App() {
     finally { setBusy(false) }
   }
 
+  const saveNewPassword = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!supabase || newPassword.length < 8) { setNotice('Новый пароль должен содержать не менее 8 символов.'); return }
+    setBusy(true)
+    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    if (error) setNotice(error.message)
+    else {
+      setRecoveryMode(false)
+      setNewPassword('')
+      setAuthOpen(false)
+      setNotice('Пароль успешно изменён. Теперь можно войти с новым паролем.')
+    }
+    setBusy(false)
+  }
+
   const resetPassword = async () => {
     if (!supabase || !email.trim()) { setNotice('Сначала укажи электронную почту.'); return }
     setBusy(true)
@@ -504,6 +529,6 @@ export default function App() {
     {notificationsOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setNotificationsOpen(false) }}><section className="auth-modal notifications-modal"><button className="modal-close" onClick={() => setNotificationsOpen(false)} aria-label="Закрыть"><X/></button><span className="eyebrow">VIBE АКТИВНОСТЬ</span><h2>Уведомления</h2><div className="notification-list">{notifications.length ? notifications.map(item => <div className="notification-row" key={item.id}><span className="notification-avatar">{item.type === 'follow' ? <Users size={15}/> : item.type === 'like' ? <Heart size={15}/> : item.type === 'message' ? <MessageCircle size={15}/> : <MessageCircle size={15}/>}</span><div><strong>{item.profiles?.display_name || 'Пользователь'}</strong><p>{item.type === 'follow' ? 'подписался на тебя' : item.type === 'like' ? 'оценил твою публикацию' : item.type === 'comment' ? 'оставил комментарий' : 'отправил тебе сообщение'}</p><time>{timeAgo(item.created_at)}</time></div></div>) : <p className="empty-comments">Пока нет уведомлений.</p>}</div></section></div>}
     {profileOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setProfileOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setProfileOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ТВОЯ СТРАНИЦА</span><h2>Редактировать профиль</h2><p>Расскажи немного о себе.</p><form onSubmit={saveProfile}><label className="avatar-upload-label">Фото профиля<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setAvatarFile(e.target.files?.[0] || null)}/>{avatarFile ? avatarFile.name : 'Выбрать изображение'}</label><label>Имя<input required maxLength={60} value={editName} onChange={e => setEditName(e.target.value)} /></label><label>Имя пользователя<input required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" value={editUsername} onChange={e => setEditUsername(e.target.value)} /></label><label>Город<input maxLength={80} value={editCity} onChange={e => setEditCity(e.target.value)} placeholder="Например, Душанбе" /></label><label>О себе<input maxLength={180} value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Пара слов о себе" /></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Сохраняю…' : 'Сохранить профиль'}</button></form></section></div>}
     {commentPost && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setCommentPost(null) }}><section className="auth-modal comments-modal"><button className="modal-close" onClick={() => setCommentPost(null)} aria-label="Закрыть"><X/></button><span className="eyebrow">ОБСУЖДЕНИЕ</span><h2>Комментарии</h2><div className="comments-list">{comments.length ? comments.map(comment => <div className="comment-row" key={comment.id}><div className="avatar tiny">{initials(comment.profiles?.display_name || profile?.display_name)}</div><div><strong>{comment.profiles?.display_name || 'Пользователь'}</strong><p>{comment.content}</p></div></div>) : <p className="empty-comments">Пока нет комментариев. Начни обсуждение.</p>}</div><form onSubmit={sendComment} className="comment-form"><input value={commentDraft} onChange={e => setCommentDraft(e.target.value)} placeholder="Напиши комментарий…" maxLength={2000}/><button className="publish-button" disabled={!commentDraft.trim()}><Send size={15}/></button></form></section></div>}
-    {authOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => setAuthOpen(false)} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ДОБРО ПОЖАЛОВАТЬ В VIBE</span><h2>{authMode === 'signup' ? 'Создай свою страницу' : 'С возвращением'}</h2><p>Твоё место для общения и новых историй.</p><form onSubmit={handleAuth}>{authMode === 'signup' && <label>Как тебя зовут<input required value={name} onChange={e => setName(e.target.value)} placeholder="Твоё имя"/></label>}<label>Электронная почта<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com"/></label><label>Пароль<input required minLength={6} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Подождите…' : authMode === 'signup' ? 'Зарегистрироваться' : 'Войти'}</button></form>{notice && <div className="auth-notice">{notice}</div>}<div className="auth-switch">{authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); setNotice('') }}>{authMode === 'signup' ? 'Войти' : 'Создать аккаунт'}</button>{authMode === 'login' && <button className="forgot-password" onClick={() => void resetPassword()}>Забыли пароль?</button>}</div></section></div>}
+    {authOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false) }}><section className="auth-modal"><button className="modal-close" onClick={() => { setAuthOpen(false); setRecoveryMode(false) }} aria-label="Закрыть"><X/></button><div className="auth-logo">v.</div><span className="eyebrow">ДОБРО ПОЖАЛОВАТЬ В VIBE</span>{recoveryMode ? <><h2>Новый пароль</h2><p>Задай новый пароль для своего аккаунта.</p><form onSubmit={saveNewPassword}><label>Новый пароль<input required minLength={8} type="password" autoComplete="new-password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="Не менее 8 символов"/></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Сохраняю…' : 'Сохранить новый пароль'}</button></form></> : <><h2>{authMode === 'signup' ? 'Создай свою страницу' : 'С возвращением'}</h2><p>Твоё место для общения и новых историй.</p><form onSubmit={handleAuth}>{authMode === 'signup' && <label>Как тебя зовут<input required value={name} onChange={e => setName(e.target.value)} placeholder="Твоё имя"/></label>}<label>Электронная почта<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com"/></label><label>Пароль<input required minLength={6} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button className="publish-button auth-submit" disabled={busy}>{busy ? 'Подождите…' : authMode === 'signup' ? 'Зарегистрироваться' : 'Войти'}</button></form><div className="auth-switch">{authMode === 'signup' ? 'Уже есть аккаунт?' : 'Ещё нет аккаунта?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); setNotice('') }}>{authMode === 'signup' ? 'Войти' : 'Создать аккаунт'}</button>{authMode === 'login' && <button className="forgot-password" onClick={() => void resetPassword()}>Забыли пароль?</button>}</div></>}{notice && <div className="auth-notice">{notice}</div>}</section></div>}
   </div>
 }
