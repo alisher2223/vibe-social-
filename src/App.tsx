@@ -249,7 +249,10 @@ export default function App() {
     if (error) setNotice(error.message)
     else {
       setPeople(current => current.filter(person => person.id !== targetUserId))
+      setMatchedPeople(current => current.filter(person => person.id !== targetUserId))
       setNotice('Пользователь заблокирован.')
+      void loadPeople()
+      void loadMatches()
     }
   }
 
