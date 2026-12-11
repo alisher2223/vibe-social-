@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Sparkles, Pencil, Flag, Ban, ShoppingBag, Coins, Sun, Moon, Camera, Gamepad2 } from 'lucide-react'
+import { Activity, Bell, Compass, Heart, ImagePlus, MessageCircle, Plus, Search, Send, Users, UserRound, X, Pencil, Flag, Ban, ShoppingBag, Coins, Sun, Moon, Camera, Gamepad2 } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import GamesSection from './Games'
 
