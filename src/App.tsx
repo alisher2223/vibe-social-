@@ -109,9 +109,12 @@ export default function App() {
 
   const loadPeople = async () => {
     if (!supabase || !session) { openAuth('login'); return }
+    const { data: blocks, error: blocksError } = await supabase.from('user_blocks').select('blocked_id').eq('blocker_id', session.user.id)
+    if (blocksError) { setNotice(blocksError.message); return }
+    const blockedIds = new Set((blocks || []).map(row => row.blocked_id))
     const { data, error } = await supabase.from('profiles').select('*').neq('id', session.user.id).order('created_at', { ascending: false }).limit(100)
     if (error) setNotice(error.message)
-    else setPeople((data || []) as Profile[])
+    else setPeople(((data || []) as Profile[]).filter(person => !blockedIds.has(person.id)))
   }
 
   const toggleFollow = async (targetId: string) => {
