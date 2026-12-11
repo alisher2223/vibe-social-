@@ -1137,3 +1137,43 @@ body{background:radial-gradient(ellipse at 8% 0%,#E8E4FF 0,transparent 30%),radi
 .profile-extra{border-color:#E8EAF6!important;background:#FAFBFF!important}
 .profile-track{border-color:#E8EAF6!important}.profile-photo-grid img{border-color:#E8EAF6!important}
 @media(max-width:680px){.mobile-nav{background:rgba(255,255,255,.98)!important}}
+
+
+/* VIBE Sky — light Telegram-inspired blue */
+:root{background:#F4FAFF!important;color:#24364A!important;--accent:#55A9E8;--line:#E2EFF9;--panel:#FFFFFF}
+body{background:radial-gradient(ellipse at 8% 0%,#E5F4FF 0,transparent 32%),radial-gradient(ellipse at 92% 7%,#E5FBFA 0,transparent 27%),#F4FAFF!important;color:#24364A!important}
+.topbar{border-color:#E3EFF8!important;box-shadow:0 5px 24px rgba(55,126,177,.055)!important}
+.brand-mark,.auth-logo{background:linear-gradient(135deg,#69B9F0,#4FA6E5 58%,#62D2D0)!important;box-shadow:0 7px 18px #55A9E82B!important}
+.brand-dot{color:#59B6E8!important}
+.login-button,.profile-chip{background:linear-gradient(110deg,#55A9E8,#62BFEA)!important;box-shadow:0 7px 16px #55A9E82B!important}
+.nav-item.active,.nav-item:hover{background:linear-gradient(100deg,#E7F4FF,#E8FAFB)!important;color:#3295D2!important}
+.sidebar-note{border-color:#DDEFFA!important;background:linear-gradient(140deg,#EAF6FF,#E8FAFA)!important;color:#328EC8!important}
+.sidebar-note strong{color:#315D7C!important}.sidebar-note span{color:#6E91A9!important}
+.welcome-banner{background:linear-gradient(112deg,#65B8EE 0%,#55A8E8 52%,#58C9D0 100%)!important;box-shadow:0 14px 32px #55A9E82B!important}
+.welcome-copy .eyebrow{color:#E8F7FF!important}
+.welcome-copy h1 em{background:linear-gradient(90deg,#FFF6C9,#E2FFF8)!important;background-clip:text!important;color:transparent!important}
+.welcome-copy button,.publish-button{background:linear-gradient(105deg,#E8F7FF,#DDF9F5)!important;color:#287FAF!important;box-shadow:0 7px 17px #246D9422!important}
+.orb-one{background:#D8F7FF40!important}.orb-two{background:#FFFFFF30!important}
+.post-actions button:hover{color:#3295D2!important}
+.outline-button{background:#EAF6FF!important;border-color:#D6EBFA!important;color:#328EC8!important}
+.mini-icon,.game-card-head>svg,.group-icon,.notification-avatar{background:#E8F5FF!important;color:#379BD5!important}
+.avatar{background:linear-gradient(135deg,#62B8ED,#4FA7E6 58%,#5BCFC8)!important}
+.message-bubble.mine{background:#E4F3FF!important;color:#286F9F!important}
+.conversation-item.selected,.conversation-item:hover{background:#E8F5FF!important;color:#328EC8!important}
+.auth-modal input:focus{border-color:#73BCEB!important}
+.auth-switch button,.forgot-password{color:#3295D2!important}
+.auth-switch button.active{background:#E8F5FF!important;color:#328EC8!important}
+.mobile-nav button.mobile-nav-active{color:#328EC8!important;background:#E8F5FF!important}
+.toast{border-color:#D9ECF9!important}
+.store-wallet{background:linear-gradient(120deg,#E9F5FF,#E5F9FA,#E8FBF5)!important;border-color:#D9ECF9!important;color:#328EC8!important}
+.store-item-art{background:radial-gradient(circle at 50% 45%,#E4F3FF 0%,#E8F8FF 52%,#F8FCFF 100%)!important}
+.store-shortcut{border-color:#D9ECF9!important;background:#EAF6FF!important;color:#328EC8!important}
+.store-shortcut:hover{border-color:#9BD0F0!important;color:#247FB9!important;background:#E2F2FF!important}
+.profile-form-divider,.profile-detail-line,.profile-extra>span,.profile-track>span{color:#3295D2!important}
+.pet-badge{border-color:#D9ECF9!important;color:#328EC8!important;background:#EAF6FF!important}
+.pet-species.selected{border-color:#8FC9ED!important;background:#EAF6FF!important;box-shadow:0 0 0 2px #55A9E81A!important}
+.pet-hero-avatar{background:radial-gradient(circle,#E3F3FF,#E7F9FA 75%)!important}
+.pet-hero-glow{background:#76C4ED30!important}
+.pet-xp strong,.pet-meter strong,.pet-actions button svg{color:#3295D2!important}
+.pet-meter-track i{background:linear-gradient(90deg,#55A9E8,#57C7D5,#67D4B5)!important}
+.store-item-art-rc{background:radial-gradient(ellipse at 50% 58%,#E1F2FF 0%,#EAF7FF 50%,#F8FCFF 100%)!important}
