@@ -73,7 +73,11 @@ export default function App() {
   const [activeConversation, setActiveConversation] = useState<string | null>(null)
   const [messages, setMessages] = useState<MessageRow[]>([])
   const [messageDraft, setMessageDraft] = useState('')
-  const [stories, setStories] = useState<StoryRow[]>([])\n  const [storyFile, setStoryFile] = useState<File | null>(null)\n  const [storyCaption, setStoryCaption] = useState('')\n  const [viewingStory, setViewingStory] = useState<StoryRow | null>(null)\n  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [stories, setStories] = useState<StoryRow[]>([])
+  const [storyFile, setStoryFile] = useState<File | null>(null)
+  const [storyCaption, setStoryCaption] = useState('')
+  const [viewingStory, setViewingStory] = useState<StoryRow | null>(null)
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationRow[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
   const messagesRequest = useRef(0)
@@ -142,7 +146,9 @@ export default function App() {
     setBusy(false)
   }
 
-  useEffect(() => { if (session?.user) void loadStories(); else setStories([]) }, [session])\n\n  const openNotifications = async () => {
+  useEffect(() => { if (session?.user) void loadStories(); else setStories([]) }, [session])
+
+  const openNotifications = async () => {
     if (!supabase || !session) { openAuth('login'); return }
     const { data, error } = await supabase.from('notifications').select('id,type,created_at,read_at,profiles!notifications_actor_id_fkey(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(40)
     if (error) setNotice(error.message)
