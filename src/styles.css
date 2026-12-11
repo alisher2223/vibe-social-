@@ -61,3 +61,6 @@
 .blocked-user-row span{font-size:13px;font-weight:600}
 .blocked-user-row small{display:block;color:var(--muted,#85818e);font-weight:400;margin-top:3px}
 .blocked-user-row .outline-button{font-size:11px;padding:7px 10px;white-space:nowrap}
+
+
+.feed-filter-wrap{position:relative}.feed-filter-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:5;min-width:170px;padding:6px;border:1px solid #393449;border-radius:11px;background:#1b1b29;box-shadow:0 12px 30px #0008;display:grid;gap:3px}.feed-filter-menu button{border:0;border-radius:7px;padding:9px 11px;background:transparent;color:#b8bac8;text-align:left;font-size:11px}.feed-filter-menu button:hover,.feed-filter-menu button.selected{background:#342943;color:#eadcff}
