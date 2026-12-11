@@ -287,3 +287,75 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
  .toast{animation:none}
  .topbar .brand:hover{transform:none}
 }
+
+
+/* VIBE usability batch */
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{min-width:320px;overflow-x:hidden}
+.app-shell{min-height:100vh}
+.layout{align-items:start}
+.left-sidebar,.right-sidebar{position:sticky;top:86px;align-self:start}
+.feed-column{min-width:0}
+.search-box input{min-width:0}
+.person-info,.post-author,.store-item-info{min-width:0}
+.person-info p,.person-info span,.post-author span{overflow-wrap:anywhere}
+.person-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.person-buttons button{min-height:34px}
+.upload-label{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upload-label input{max-width:100%}
+.post-image{display:block;width:100%;border-radius:13px}
+.post-content{white-space:pre-wrap;line-height:1.65}
+.empty-state{padding:24px;text-align:center;line-height:1.6;border-radius:16px}
+.empty-comments{line-height:1.6}
+.auth-modal{width:min(100% - 28px,460px)}
+.auth-modal form{display:grid;gap:12px}
+.auth-modal label{min-width:0}
+.auth-modal input{min-width:0}
+.notification-list,.comments-list{max-height:min(55vh,520px);overflow:auto}
+.store-categories{flex-wrap:wrap}
+.store-categories button{white-space:nowrap}
+.wallet-transaction>div{min-width:0}
+.wallet-transaction strong{overflow-wrap:anywhere}
+.mobile-nav{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.mobile-nav::-webkit-scrollbar{display:none}
+.mobile-nav button{flex:1 0 54px;min-width:0}
+button:disabled{cursor:not-allowed;filter:saturate(.65)}
+@media(max-width:1100px){
+ .right-sidebar{display:none}
+ .layout{grid-template-columns:210px minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .left-sidebar{display:none}
+ .layout{display:block;width:calc(100% - 22px)}
+ .feed-column{width:100%;min-width:0}
+ .topbar{gap:9px}
+ .search-box{flex:1;max-width:none}
+ .top-actions{gap:5px}
+ .profile-chip{padding:6px 9px}
+ .mobile-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:8px max(7px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-right))}
+ .app-shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .messenger{grid-template-columns:minmax(92px,30%) minmax(0,1fr)}
+ .chat-window{min-width:0}
+ .conversation-list{min-width:0}
+ .conversation-item{min-width:0}
+ .conversation-item>span:last-child{font-size:10px}
+ .chat-messages{overflow-wrap:anywhere}
+ .message-bubble{max-width:92%;overflow-wrap:anywhere}
+ .group-create,.group-detail{min-width:0}
+}
+@media(max-width:420px){
+ .topbar .brand{font-size:22px}
+ .topbar .brand-mark{width:29px;height:29px}
+ .search-box{padding:0 8px}
+ .search-box input{font-size:11px}
+ .profile-chip>span:last-child{display:none}
+ .notification-button{width:34px;height:34px}
+ .messenger{grid-template-columns:84px minmax(0,1fr)}
+ .conversation-item{flex-direction:column;justify-content:center;text-align:center}
+ .conversation-item>span:last-child{max-width:100%}
+ .chat-messages{padding:8px 4px}
+ .message-bubble{padding:9px 10px;font-size:11px}
+ .store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .store-item-info{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
