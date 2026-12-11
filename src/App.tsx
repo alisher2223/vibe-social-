@@ -212,13 +212,6 @@ export default function App() {
     }
   }
 
-  const joinGroup = async (groupId: string) => {
-    if (!supabase || !session) { openAuth('login'); return }
-    const { error } = await supabase.from('group_members').insert({ group_id: groupId, user_id: session.user.id, role: 'member' })
-    if (error && !error.message.includes('duplicate')) setNotice(error.message)
-    else setNotice('Ты вступил в сообщество.')
-  }
-
   const handleAuth = async (event: FormEvent) => {
     event.preventDefault(); setBusy(true); setNotice('')
     try {
