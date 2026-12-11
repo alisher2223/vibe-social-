@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520">
+<defs>
+ <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#371b0d"/><stop offset=".18" stop-color="#a65b22"/><stop offset=".34" stop-color="#160b08"/><stop offset=".72" stop-color="#3b170b"/><stop offset="1" stop-color="#090708"/></linearGradient>
+ <linearGradient id="shine" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".7"/><stop offset=".22" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="label" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0644a5"/><stop offset=".5" stop-color="#0875dc"/><stop offset="1" stop-color="#032b76"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#8b5cf6" stop-opacity=".4"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="210" cy="478" rx="125" ry="20" fill="#9b5cff" opacity=".45" filter="url(#shadow)"/>
+<ellipse cx="210" cy="476" rx="112" ry="13" fill="#05030a" opacity=".65"/>
+<path d="M158 62 Q158 46 174 42 L246 42 Q262 46 262 62 L258 95 Q256 112 269 133 Q288 163 290 205 L304 425 Q307 464 279 475 Q210 493 141 475 Q113 464 116 425 L130 205 Q132 163 151 133 Q164 112 162 95Z" fill="url(#glass)" stroke="#c58a55" stroke-width="5"/>
+<path d="M169 43 L251 43 L254 81 L166 81Z" fill="#0a4da9" stroke="#7ba9e9" stroke-width="3"/>
+<path d="M169 48 L251 48" stroke="#a9d2ff" stroke-width="3" opacity=".7"/>
+<path d="M164 82 Q210 92 256 82 L260 108 Q210 121 160 108Z" fill="#b6b2aa" opacity=".45"/>
+<path d="M139 204 Q210 218 281 204 L294 285 Q210 303 126 285Z" fill="url(#label)" stroke="#8fc6ff" stroke-width="3"/>
+<path d="M146 216 Q210 228 274 216" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none"/>
+<text x="210" y="264" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="900" font-style="italic" fill="#fff" stroke="#dcecff" stroke-width="1">RC</text>
+<path d="M153 275 Q210 287 267 275" stroke="#ef3038" stroke-width="9" fill="none"/>
+<text x="210" y="299" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="3" fill="#fff">COLA</text>
+<path d="M143 128 Q158 112 166 106 Q180 98 188 116 L179 455 Q163 467 143 453Z" fill="url(#shine)" opacity=".7"/>
+<path d="M274 142 Q287 170 287 207 L300 426 Q301 450 285 462" stroke="#e3a46c" stroke-width="4" opacity=".45" fill="none"/>
+<path d="M155 310 Q210 320 265 310" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none"/>
+<g fill="#fff" opacity=".55"><circle cx="150" cy="170" r="3"/><circle cx="274" cy="184" r="4"/><circle cx="160" cy="350" r="3"/><circle cx="267" cy="386" r="3"/><circle cx="180" cy="414" r="2"/><circle cx="245" cy="160" r="2"/></g>
+</svg>
