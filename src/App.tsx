@@ -177,7 +177,7 @@ export default function App() {
     const { data: profiles, error: profilesError } = await supabase.from('profiles').select('*').in('id', visibleIds)
     if (profilesError) { setNotice(profilesError.message); return }
     const byId = new Map(((profiles || []) as Profile[]).map(person => [person.id, person]))
-    setMatchedPeople(ids.map(id => byId.get(id)).filter((person): person is Profile => Boolean(person)))
+    setMatchedPeople(visibleIds.map(id => byId.get(id)).filter((person): person is Profile => Boolean(person)))
   }
 
   const toggleDating = async () => {
