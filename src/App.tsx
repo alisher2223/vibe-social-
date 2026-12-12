@@ -411,7 +411,10 @@ export default function App() {
     const channel = supabase.channel('vibe-group-posts-' + activeGroup.id)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'group_posts', filter: 'group_id=eq.' + activeGroup.id }, payload => {
         const incoming = payload.new as GroupPostRow
-        setGroupPosts(current => current.some(post => post.id === incoming.id) ? current : [incoming, ...current])
+        if (incoming.user_id === session.user.id) return
+        void supabase!.from('profiles').select('id,display_name,username,city,bio,avatar_url').eq('id', incoming.user_id).maybeSingle().then(({ data }) => {
+          setGroupPosts(current => current.some(post => post.id === incoming.id) ? current : [{ ...incoming, profiles: data || undefined }, ...current])
+        })
       })
       .subscribe()
     return () => { void supabase!.removeChannel(channel) }
@@ -427,6 +430,7 @@ export default function App() {
 
   const deleteGroup = async () => {
     if (!supabase || !session?.user || !activeGroup || activeGroup.owner_id !== session.user.id) return
+    if (!window.confirm('Удалить группу «' + activeGroup.name + '» вместе со всеми её записями? Это действие нельзя отменить.')) return
     const { error } = await supabase.from('groups').delete().eq('id', activeGroup.id).eq('owner_id', session.user.id)
     if (error) { setNotice('Не удалось удалить группу: ' + error.message); return }
     setGroups(current => current.filter(group => group.id !== activeGroup.id))
