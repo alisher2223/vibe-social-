@@ -2022,3 +2022,41 @@ hr,.divider{border-color:var(--vibe-line)!important;opacity:1}
 .tg-groups-page>.groups-list .group-icon.community-art{background:linear-gradient(145deg,#c56c9c,#5a4c9a)}
 .tg-groups-page>.groups-list .group-icon.community-tech{background:linear-gradient(145deg,#2d8c9a,#424b8a)}
 @media(max-width:600px){.community-discovery-heading{margin:17px -12px 10px;border-radius:0;border-left:0;border-right:0;padding:15px 13px}}
+
+
+/* VIBE Radio */
+.vibe-radio{position:relative;overflow:hidden;margin:20px 0;padding:20px;border:1px solid #9b83ee35;border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#5e4db33d,transparent 44%),linear-gradient(140deg,#1d1b2c,#171923 65%,#14232d);box-shadow:0 16px 45px #0003}
+.vibe-radio-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.vibe-radio-head h3{margin:5px 0;font-size:22px;letter-spacing:-.04em;color:#f3efff}
+.vibe-radio-head p{margin:0;color:#a09bb2;font-size:11px}
+.vibe-radio-mark{display:flex;flex-direction:column;align-items:center;gap:4px;color:#c8b5ff}
+.vibe-radio-mark svg{width:28px;height:28px;filter:drop-shadow(0 0 10px #a78bfa88)}
+.vibe-radio-mark span{font-size:8px;font-weight:900;letter-spacing:.18em;color:#ed8cba}
+.vibe-radio-now{display:grid;grid-template-columns:150px 1fr;gap:17px;align-items:center;padding:14px;border:1px solid #ffffff16;border-radius:17px;background:#0f111bd9}
+.vibe-radio-art{position:relative;display:grid;place-items:center;min-height:142px;border-radius:13px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#a78bfa88,transparent 55%),linear-gradient(145deg,#29214a,#182e43)}
+.vibe-radio-art>span{font-size:49px;filter:drop-shadow(0 7px 18px #0008)}
+.vibe-radio-eq{position:absolute;bottom:12px;display:flex;align-items:center;gap:4px;height:18px}
+.vibe-radio-eq i{display:block;width:3px;height:7px;border-radius:4px;background:#d8c8ff;animation:vibe-eq .8s ease-in-out infinite alternate}
+.vibe-radio-eq i:nth-child(2n){animation-delay:.25s}.vibe-radio-eq i:nth-child(3n){animation-delay:.45s}
+@keyframes vibe-eq{from{height:4px;opacity:.45}to{height:17px;opacity:1}}
+.vibe-radio-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.vibe-radio-info>small{color:#b9a8ef;font-size:8px;font-weight:900;letter-spacing:.12em}
+.vibe-radio-info>strong{font-size:21px;color:#f6f2ff}
+.vibe-radio-info>p{margin:0 0 4px;color:#aaa6b8;font-size:10px}
+.vibe-radio-info audio{width:100%;height:38px;accent-color:#a78bfa}
+.vibe-radio-credit{font-size:8px;color:#747286}
+.vibe-radio-stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}
+.vibe-radio-station{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06;color:#e9e3f7;text-align:left;cursor:pointer;transition:.18s}
+.vibe-radio-station>span{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#ffffff0d;font-size:17px}
+.vibe-radio-station>div{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.vibe-radio-station strong{overflow:hidden;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.vibe-radio-station small{overflow:hidden;color:#89869b;font-size:7px;text-overflow:ellipsis;white-space:nowrap}
+.vibe-radio-station>b{color:#a78bfa;font-size:13px}
+.vibe-radio-station.active{border-color:#a78bfa88;background:linear-gradient(120deg,#8b72fa2c,#ffffff08);box-shadow:inset 0 0 0 1px #a78bfa18}
+.vibe-radio-foot{display:flex;align-items:center;gap:7px;margin-top:12px;color:#858297;font-size:9px}
+.radio-pink .vibe-radio-art{background:radial-gradient(circle at 50% 40%,#e78cb888,transparent 55%),linear-gradient(145deg,#4a2348,#29213d)}
+.radio-blue .vibe-radio-art{background:radial-gradient(circle at 50% 40%,#5597f488,transparent 55%),linear-gradient(145deg,#1d3561,#1b223e)}
+.radio-cyan .vibe-radio-art{background:radial-gradient(circle at 50% 40%,#51d5dc88,transparent 55%),linear-gradient(145deg,#174b59,#17263d)}
+.radio-amber .vibe-radio-art{background:radial-gradient(circle at 50% 40%,#e7a65c88,transparent 55%),linear-gradient(145deg,#513524,#282039)}
+.radio-violet .vibe-radio-art{background:radial-gradient(circle at 50% 40%,#a78bfa88,transparent 55%),linear-gradient(145deg,#38245f,#1b2441)}
+@media(max-width:600px){.vibe-radio{margin:14px -12px;padding:15px;border-radius:0;border-right:0;border-left:0}.vibe-radio-head h3{font-size:19px}.vibe-radio-now{grid-template-columns:92px 1fr;gap:11px;padding:10px}.vibe-radio-art{min-height:115px}.vibe-radio-art>span{font-size:36px}.vibe-radio-info>strong{font-size:17px}.vibe-radio-info>p{font-size:9px}.vibe-radio-stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vibe-radio-station{padding:8px;gap:7px}.vibe-radio-station>span{flex-basis:29px;width:29px;height:29px}}
