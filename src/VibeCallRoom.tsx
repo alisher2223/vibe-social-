@@ -20,6 +20,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
   const streamRef = useRef<MediaStream | null>(null)
   const peersRef = useRef<Map<string, RTCPeerConnection>>(new Map())
   const remoteStreams = useRef<Map<string, MediaStream>>(new Map())
+  const pendingIce = useRef<Map<string, RTCIceCandidateInit[]>>(new Map())
   const [remoteVersion, setRemoteVersion] = useState(0)
 
   const sendSignal = useCallback((event: string, payload: Record<string, unknown>) => {
@@ -50,6 +51,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
     peersRef.current.forEach(pc => pc.close())
     peersRef.current.clear()
     remoteStreams.current.clear()
+    pendingIce.current.clear()
     streamRef.current?.getTracks().forEach(track => track.stop())
     streamRef.current = null
     if (localVideo.current) localVideo.current.srcObject = null
@@ -81,6 +83,9 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
         if (payload.to !== userId || !payload.from || !payload.description) return
         const pc = makePeer(String(payload.from))
         await pc.setRemoteDescription(payload.description)
+        const queued = pendingIce.current.get(String(payload.from)) || []
+        for (const candidate of queued) { try { await pc.addIceCandidate(candidate) } catch { /* ignore stale ICE */ } }
+        pendingIce.current.delete(String(payload.from))
         const answer = await pc.createAnswer()
         await pc.setLocalDescription(answer)
         sendSignal('answer', { to: payload.from, description: pc.localDescription })
@@ -88,12 +93,18 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
       channel.on('broadcast', { event: 'answer' }, async ({ payload }) => {
         if (payload.to !== userId || !payload.from || !payload.description) return
         const pc = peersRef.current.get(String(payload.from))
-        if (pc) await pc.setRemoteDescription(payload.description)
+        if (pc) {
+          await pc.setRemoteDescription(payload.description)
+          const queued = pendingIce.current.get(String(payload.from)) || []
+          for (const candidate of queued) { try { await pc.addIceCandidate(candidate) } catch { /* ignore stale ICE */ } }
+          pendingIce.current.delete(String(payload.from))
+        }
       })
       channel.on('broadcast', { event: 'ice' }, async ({ payload }) => {
         if (payload.to !== userId || !payload.from || !payload.candidate) return
         const pc = peersRef.current.get(String(payload.from)) || makePeer(String(payload.from))
-        try { await pc.addIceCandidate(payload.candidate) } catch { /* candidate can arrive before remote description */ }
+        if (!pc.remoteDescription) { const queue = pendingIce.current.get(String(payload.from)) || []; queue.push(payload.candidate); pendingIce.current.set(String(payload.from), queue) }
+        else { try { await pc.addIceCandidate(payload.candidate) } catch { /* ignore stale ICE */ } }
       })
       channel.on('broadcast', { event: 'leave' }, ({ payload }) => {
         if (!payload.from) return
@@ -162,9 +173,9 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
     } catch { setError('Не удалось включить камеру. Проверь разрешение браузера.') }
   }
 
-  return <section className="vibe-call-room card">
-    <div className="vibe-call-heading"><div><span className="eyebrow">VIBE LIVE ROOM</span><h3>{title}</h3><p>Голос, видео и быстрый чат в одной комнате.</p></div><span className="vibe-call-count"><Users size={14}/>{joined ? participants.length : '—'}</span></div>
-    {!joined ? <div className="vibe-call-start"><button disabled={busy || !supabase} onClick={() => void join(false)}><Headphones size={17}/>{busy ? 'Подключаем…' : 'Войти с голосом'}</button><button disabled={busy || !supabase} onClick={() => void join(true)}><Video size={17}/>Войти с видео</button></div> : <>
+  return <section className="vibe-call-room card" id="vibe-call-panel">
+    <div className="vibe-call-heading"><div><span className="eyebrow">VIBE CALLS</span><h3>{title}</h3><p>{joined ? 'Ты на связи. Можно общаться голосом, с видео и в чате.' : 'Начни аудио- или видеозвонок прямо из переписки.'}</p></div><span className="vibe-call-count"><Users size={14}/>{joined ? participants.length : 'Готово'}</span></div>
+    {!joined ? <div className="vibe-call-start"><button disabled={busy || !supabase} onClick={() => void join(false)}><Headphones size={17}/>{busy ? 'Подключаем…' : 'Позвонить'}</button><button disabled={busy || !supabase} onClick={() => void join(true)}><Video size={17}/>Видеозвонок</button></div> : <>
       <div className="vibe-call-stage" data-version={remoteVersion}>
         <div className="vibe-call-self"><video ref={localVideo} autoPlay muted playsInline/><span>{displayName} · Вы</span></div>
         {[...remoteStreams.current.entries()].map(([id, stream]) => <RemoteTile key={id} id={id} stream={stream}/>)}
@@ -174,7 +185,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
       <div className="vibe-live-chat"><div className="vibe-live-chat-title"><Volume2 size={15}/> Чат комнаты <small>{participants.length} участн.</small></div><div className="vibe-live-chat-lines">{chat.map(line => <p key={line.id}><b>{line.name}:</b> {line.text}</p>)}</div><form onSubmit={sendChat}><input value={draft} onChange={e => setDraft(e.target.value)} maxLength={500} placeholder="Сообщение в комнату…"/><button disabled={!draft.trim()}><Send size={15}/></button></form></div>
     </>}
     {error && <p className="vibe-call-error">{error}</p>}
-    <small className="vibe-call-note">Звук и сообщения передаются напрямую между подключёнными участниками. Для сетей, где P2P блокируется, потребуется настроить TURN-сервер.</small>
+    <small className="vibe-call-note">Для звонка собеседнику нужно открыть этот же диалог и нажать «Позвонить» или «Видеозвонок». Для некоторых сетей может потребоваться TURN-сервер.</small>
   </section>
 }
 
