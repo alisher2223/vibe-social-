@@ -74,7 +74,6 @@ export default function App() {
   const [profileContentView, setProfileContentView] = useState<'grid' | 'posts'>('grid')
   const [searchQuery, setSearchQuery] = useState('')
   const [feedFilter, setFeedFilter] = useState<'all' | 'following' | 'mine'>('all')
-  const [feedFilterOpen, setFeedFilterOpen] = useState(false)
   const [people, setPeople] = useState<Profile[]>([])
   const [blockedPeople, setBlockedPeople] = useState<Profile[]>([])
   const [peopleMode, setPeopleMode] = useState<'people' | 'dating' | 'matches'>('dating')
@@ -746,7 +745,7 @@ export default function App() {
               <button aria-label="Сообщения" onClick={()=>{setActiveTab('messages');void loadConversations()}}><Send size={21}/></button>
             </div>
           </header>
-          <div className="ig-desktop-heading"><div><span className="eyebrow">ТВОЯ ЛЕНТА</span><h1>Главная</h1><p>Моменты друзей и людей на твоей волне.</p></div><button className="ig-create-top" onClick={()=>session?document.querySelector('.ig-composer textarea')?.focus():openAuth('signup')}><Plus size={17}/> Создать</button></div>
+          <div className="ig-desktop-heading"><div><span className="eyebrow">ТВОЯ ЛЕНТА</span><h1>Главная</h1><p>Моменты друзей и людей на твоей волне.</p></div><button className="ig-create-top" onClick={()=>session?document.querySelector<HTMLTextAreaElement>('.ig-composer textarea')?.focus():openAuth('signup')}><Plus size={17}/> Создать</button></div>
           <section className="ig-stories" aria-label="Истории">
             <div className="ig-stories-head"><strong>Истории</strong><button onClick={()=>{setActiveTab('stories');void loadStories()}}>Смотреть все <span>›</span></button></div>
             <div className="ig-stories-track">
