@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Camera, CameraOff, Headphones, Mic, MicOff, PhoneOff, Send, Users, Video, VideoOff, Volume2 } from 'lucide-react'
+import { Camera, CameraOff, Headphones, Mic, MicOff, PhoneOff, Send, Users, Video, Volume2 } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
 type Props = { roomId: string; userId: string; displayName: string; title: string }
