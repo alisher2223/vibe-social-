@@ -2,3 +2,31 @@
 .admin-login-link{display:block;text-align:center;text-decoration:none}.admin-secondary{width:100%;margin-top:12px;padding:11px 14px;border:1px solid #d8e4ef;border-radius:12px;background:#fff;color:#45627b;font:inherit;font-weight:700;cursor:pointer}
 
 .admin-email-label{display:flex;flex-direction:column;gap:8px;text-align:left;font-size:13px;font-weight:700;color:#45627b;margin:18px 0 12px}.admin-email-label input{width:100%;box-sizing:border-box;border:1px solid #d8e4ef;border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;color:#17324a;background:#fff;outline:none}.admin-email-label input:focus{border-color:#3295d0;box-shadow:0 0 0 3px #3295d01c}.admin-email-submit{width:100%;justify-content:center}.admin-email-hint{font-size:12px;color:#58728a;margin-top:12px}.admin-back-link{display:inline-block;margin-top:18px;color:#368fc8;text-decoration:none;font-size:13px;font-weight:700}.admin-login-card form{margin-top:8px}
+
+/* VIBE Admin night palette */
+:root{color-scheme:dark;color:#E8EEF9;background:#0A101D}
+body{background:#0A101D;color:#E8EEF9}
+.admin-login{background:radial-gradient(circle at 20% 10%,#26385A,transparent 38%),#0A101D}
+.admin-login-card,.admin-stats article,.admin-note,.admin-content,.admin-empty{background:#141F31;border-color:#2D3D57;color:#E8EEF9;box-shadow:0 22px 70px #0006}
+.admin-login h1,.admin-top h1,.admin-empty h2{color:#F0F4FC}
+.admin-login p,.admin-note p,.admin-stats span,.admin-empty{color:#A1AEC3}
+.admin-login label,.admin-email-label{color:#C5D0E2}
+.admin-login input,.admin-email-label input,.admin-toolbar input{background:#0D1726;color:#EDF2FC;border-color:#34445F}
+.admin-login input:focus,.admin-email-label input:focus,.admin-toolbar input:focus{border-color:#829DFF;box-shadow:0 0 0 3px #829DFF25}
+.admin-primary{background:linear-gradient(110deg,#7899FF,#9588E8);color:#10182A}
+.admin-sidebar{background:#101A2A;border-color:#2A3850}
+.admin-brand b{color:#F0F4FC}
+.admin-sidebar nav button,.admin-side-bottom button{color:#A7B4CA}
+.admin-sidebar nav button.active{background:#253452;color:#DCE5FF}
+.admin-side-bottom{border-color:#2A3850}
+.admin-side-bottom small{color:#93A2BA}
+.admin-top>button,.admin-actions button,.admin-toolbar form button{background:#1B2942;border-color:#3A4B70;color:#C3D0FF}
+th{background:#1A2940;color:#A6B5CE}
+td,th{border-color:#2A3850}
+td{color:#DCE5F5}
+td small,.admin-long{color:#A0AEC4}
+.admin-danger{background:#38242D;border-color:#744452;color:#F2B7C4}
+.admin-status{background:#253653;color:#C3D0FF}
+.admin-alert{background:#392B23;border-color:#72553B;color:#F2D2A6}
+.admin-back-link{color:#B6C6FF}
+@media(max-width:800px){.admin-sidebar{background:#101A2A}}
