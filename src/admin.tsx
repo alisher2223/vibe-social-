@@ -3,15 +3,15 @@ import ReactDOM from 'react-dom/client'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import './admin.css'
 
-type Section = 'dashboard' | 'users' | 'posts' | 'stories' | 'reports' | 'groups' | 'store'
+type Section = 'dashboard' | 'users' | 'posts' | 'stories' | 'reports' | 'groups' | 'store' | 'settings'
 type Row = Record<string, any>
 const sections: { id: Section; label: string }[] = [
   { id: 'dashboard', label: 'Обзор' }, { id: 'users', label: 'Пользователи' },
   { id: 'posts', label: 'Публикации' }, { id: 'stories', label: 'Истории' },
-  { id: 'reports', label: 'Жалобы' }, { id: 'groups', label: 'Группы' },
-  { id: 'store', label: 'Магазин' },
+  { id: 'reports', label: 'Жалобы' }, { id: 'groups', label: 'Сообщества' },
+  { id: 'store', label: 'Магазин' }, { id: 'settings', label: 'Настройки' },
 ]
-const actions: Record<Exclude<Section, 'dashboard'>, string> = {
+const actions: Record<Exclude<Section, 'dashboard' | 'settings'>, string> = {
   users: 'list_profiles', posts: 'list_posts', stories: 'list_stories',
   reports: 'list_reports', groups: 'list_groups', store: 'list_store',
 }
@@ -50,6 +50,7 @@ function AdminApp() {
     try {
       setSection(next)
       if (next === 'dashboard') { await loadDashboard(); setRows([]) }
+      else if (next === 'settings') { setRows([]); setRole(role || 'Администратор') }
       else {
         const extra = next === 'users' ? { search: query } : {}
         const data = await request(actions[next], extra)
@@ -143,9 +144,9 @@ function AdminApp() {
       <header className="admin-top"><div><span>ПАНЕЛЬ УПРАВЛЕНИЯ</span><h1>{sections.find(x => x.id === section)?.label}</h1></div><button onClick={() => void loadSection(section)}>Обновить</button></header>
       {message && <div className="admin-alert">{message}</div>}
       {accessDenied ? <section className="admin-empty"><h2>Доступ не назначен</h2><p>Аккаунт вошёл успешно, но его нет в списке администраторов VIBE. Назначение владельца нужно выполнить отдельно и безопасно.</p></section> :
-      section === 'dashboard' ? <><section className="admin-stats">{[
+      section === 'settings' ? <section className="admin-settings-grid"><article><span>Бренд</span><h2>VIBE · Midnight Lavender</h2><p>Основная тема: глубокий navy, графитовые панели, лавандовый акцент, бирюзовые и розовые детали.</p><div className="admin-palette"><i/><i/><i/><i/></div></article><article><span>Магазин и экономика</span><h2>VIBE COINS</h2><p>Каталог товаров и подарков доступен в разделе «Магазин». Баланс и списание монет выполняются серверными функциями.</p><button className="admin-primary" onClick={() => void loadSection('store')}>Открыть магазин</button></article><article><span>Аккаунты</span><h2>Авторизация</h2><p>Пользовательская сессия хранится через Supabase Auth. Не хранить пароли в таблицах или исходном коде.</p></article><article><span>Питомцы</span><h2>Животные и коллекции</h2><p>Виды питомцев, скины и уход управляются каталогом VIBE Pets. Не добавлять товары напрямую в клиентский код.</p></article></section> : section === 'dashboard' ? <><section className="admin-stats">{[
         ['Пользователи', stats.profiles], ['Публикации', stats.posts], ['Истории', stats.stories],
-        ['Группы', stats.groups], ['Жалобы', stats.reports], ['Открытые жалобы', stats.pending_reports],
+        ['Сообщества', stats.groups], ['Жалобы', stats.reports], ['Открытые жалобы', stats.pending_reports],
       ].map(([label, value]) => <article key={String(label)}><span>{label}</span><strong>{Number(value || 0).toLocaleString('ru-RU')}</strong></article>)}</section><section className="admin-note"><b>Состояние системы</b><p>Данные загружаются напрямую через защищённую Edge Function. Секретный ключ базы данных не хранится в браузере.</p></section></> :
       <section className="admin-content">
         <div className="admin-toolbar">{section === 'users' && <form onSubmit={e => { e.preventDefault(); void loadSection('users', search) }}><input placeholder="Поиск по имени или логину" value={search} onChange={e => setSearch(e.target.value)} /><button>Найти</button></form>}{section === 'groups' && <button className="admin-primary" onClick={() => void createGroup()}>+ Создать группу</button>}</div>
