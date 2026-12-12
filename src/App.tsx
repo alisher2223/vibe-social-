@@ -487,7 +487,7 @@ export default function App() {
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Не удалось выполнить вход.'
       const lower = message.toLowerCase()
-      setNotice(lower.includes('already registered') || lower.includes('user already registered') ? 'Этот логин уже занят. Выбери другой.' : lower.includes('invalid login credentials') ? 'Неверный логин или пароль.' : message)
+      setNotice(lower.includes('rate limit') || lower.includes('email rate') || lower.includes('over_email_send_rate_limit') ? 'Supabase ограничил отправку писем. Для регистрации VIBE без email администратору нужно отключить Confirm email в настройках Auth → Providers → Email. После этого регистрация по логину заработает без писем.' : lower.includes('already registered') || lower.includes('user already registered') ? 'Этот логин уже занят. Выбери другой.' : lower.includes('invalid login credentials') ? 'Неверный логин или пароль.' : message)
     } finally { setBusy(false) }
   }
   const saveNewPassword = async (event: FormEvent) => {
