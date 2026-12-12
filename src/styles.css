@@ -445,3 +445,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .message-bubble{max-width:88%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* VIBE identity system: profiles should feel authored, not templated */
+.profile-page .profile-cover{min-height:190px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.profile-page .profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(16,20,38,.24))}
+.profile-page-main{--profile-accent:#8B72FF}
+.profile-page-main .profile-avatar{border-color:var(--profile-accent);box-shadow:0 0 0 5px rgba(255,255,255,.035),0 10px 34px color-mix(in srgb,var(--profile-accent) 35%,transparent)}
+.vibe-profile-status{display:inline-flex;align-items:center;max-width:100%;margin:10px 0 4px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--profile-accent) 42%,transparent);border-radius:999px;background:color-mix(in srgb,var(--profile-accent) 14%,transparent);color:#f4efff;font-size:13px;font-weight:650}
+.vibe-profile-now-playing,.vibe-profile-pet{display:flex;align-items:center;gap:13px;margin:13px 0;padding:14px 16px;border:1px solid color-mix(in srgb,var(--profile-accent) 30%,var(--vibe-border,#343d60));border-radius:17px;background:linear-gradient(115deg,color-mix(in srgb,var(--profile-accent) 16%,#1a213b),#1a213b 72%)}
+.vibe-profile-now-playing>span,.vibe-profile-pet>span{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--profile-accent) 24%,#202744);font-size:23px;color:#fff}
+.vibe-profile-now-playing div,.vibe-profile-pet div{display:grid;gap:4px;min-width:0}
+.vibe-profile-now-playing small,.vibe-profile-pet small{font-size:10px;letter-spacing:1.5px;color:#b9b5d1;font-weight:750}
+.vibe-profile-now-playing strong,.vibe-profile-pet strong{font-size:14px;line-height:1.4;color:#f4f1ff;overflow-wrap:anywhere}
+.vibe-style-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.vibe-style-tags span{padding:7px 11px;border-radius:999px;background:color-mix(in srgb,var(--profile-accent) 17%,#202744);border:1px solid color-mix(in srgb,var(--profile-accent) 35%,transparent);font-size:12px;font-weight:650;color:#eeeaff}
+.profile-page-main .profile-interest-chip{border-color:color-mix(in srgb,var(--profile-accent) 35%,transparent)}
+.auth-modal select{width:100%;min-height:46px;border:1px solid var(--border-color,#343d60);border-radius:12px;background:#171d32;color:#f4f1ff;padding:0 12px;font:inherit}
+.auth-modal select:focus{outline:2px solid #8b72ff;outline-offset:2px}
+@media(max-width:600px){.profile-page .profile-cover{min-height:145px}.vibe-profile-now-playing,.vibe-profile-pet{padding:12px}.vibe-style-tags{gap:6px}}
