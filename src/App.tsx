@@ -24,7 +24,7 @@ const demoPosts: Post[] = [
   { id: 'demo-2', content: 'Новые знакомства начинаются с простого «привет» 👋 Расскажи, как проходит твой день?', created_at: new Date(Date.now() - 3600000).toISOString(), profiles: { id: '2', display_name: 'Мадина', username: 'madina', city: 'Худжанд', bio: null, avatar_url: null } },
 ]
 
-const communityChoices = [
+const communityChoices: { group: string; items: [string, string, string][] }[] = [
   { group: 'Игры', items: [
     ['cs2','Counter-Strike 2','🎯'],['dota2','Dota 2','🛡️'],['valorant','VALORANT','⚡'],['pubg','PUBG','🪖'],['minecraft','Minecraft','⛏️'],['fortnite','Fortnite','🌌'],['gta5','GTA V / GTA Online','🚘'],['roblox','Roblox','🧱'],['apex','Apex Legends','🎮'],['lol','League of Legends','⚔️'],['overwatch2','Overwatch 2','🦾'],['r6','Rainbow Six Siege','🎯'],['rust','Rust','🧰'],['warthunder','War Thunder','✈️'],['wot','World of Tanks','🚜'],['genshin','Genshin Impact','🌠'],['pubgm','PUBG Mobile','📱'],['mlbb','Mobile Legends','🗡️'],['freefire','Free Fire','🔥'],['brawlstars','Brawl Stars','⭐'],['codm','Call of Duty: Mobile','🎖️'],['standoff2','Standoff 2','🔫'],['clashroyale','Clash Royale','👑'],['amongus','Among Us','🚀'],['fc26','EA SPORTS FC 26','⚽'],['efootball','eFootball','⚽'],['warzone','Call of Duty: Warzone','💥'],['thefinals','THE FINALS','🏆'],['marvelrivals','Marvel Rivals','🦸'],['rocketleague','Rocket League','🚗'],['dbd','Dead by Daylight','👻'],['terraria','Terraria','🌳'],['stardew','Stardew Valley','🌻'],['clashofclans','Clash of Clans','🏰'],['hearthstone','Hearthstone','🃏'],['tft','Teamfight Tactics','♟️'],['mobile','Другие мобильные игры','📱'],['other','Разное','✦']
   ]},
@@ -34,7 +34,7 @@ const communityChoices = [
   { group: 'Интересы и общение', items: [
     ['music','Музыка','🎧'],['movies','Фильмы и сериалы','🎬'],['books','Книги','📚'],['art','Творчество','🎨'],['tech','Технологии','💻'],['sport','Спорт','🏆'],['talk','Общение','💬']
   ]}
-] as const
+]
 const initials = (name = 'V') => name.trim().slice(0, 1).toUpperCase()
 const timeAgo = (date: string) => { const timestamp = new Date(date).getTime(); if (!Number.isFinite(timestamp)) return 'недавно'; const mins = Math.max(0, Math.floor((Date.now() - timestamp) / 60000)); return mins < 1 ? 'только что' : mins < 60 ? `${mins} мин. назад` : mins < 1440 ? `${Math.floor(mins / 60)} ч. назад` : `${Math.floor(mins / 1440)} дн. назад` }
 
