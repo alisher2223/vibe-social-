@@ -1988,3 +1988,23 @@ hr,.divider{border-color:var(--vibe-line)!important;opacity:1}
  .tg-group-header .group-detail-actions .safety-action{font-size:9px}
  .tg-group-compose{margin:0 -12px 10px;border-right:0;border-left:0;border-radius:0}
 }
+
+/* VIBE profile cover studio */
+.profile-cover{position:relative;isolation:isolate;background-size:cover!important;background-position:center!important;overflow:hidden}
+.profile-cover:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 15%,#ffffff25,transparent 36%),linear-gradient(115deg,#8b72ff33,transparent 55%)}
+.profile-cover.cover-theme-aurora{background:radial-gradient(ellipse at 78% 25%,#35c9d866,transparent 38%),linear-gradient(125deg,#28204f,#5b4788 55%,#214d61)!important}
+.profile-cover.cover-theme-midnight{background:radial-gradient(ellipse at 70% 20%,#7356c866,transparent 40%),linear-gradient(125deg,#080c1c,#171d3c,#44356b)!important}
+.profile-cover.cover-theme-sunset{background:radial-gradient(ellipse at 75% 20%,#ffd18c88,transparent 35%),linear-gradient(125deg,#713d57,#e4777c,#f0a35e)!important}
+.profile-cover.cover-theme-forest{background:radial-gradient(ellipse at 70% 20%,#b4d78a66,transparent 40%),linear-gradient(125deg,#173e3c,#397b68,#a0b77b)!important}
+.profile-cover.cover-theme-mono{background:linear-gradient(125deg,#252735,#666b7d,#aeb2c0)!important}
+.profile-cover.cover-theme-ocean{background:radial-gradient(ellipse at 70% 20%,#8ff3e866,transparent 38%),linear-gradient(125deg,#143d59,#267c9a,#69c8c4)!important}
+.cover-editor-preview{height:130px;margin:4px 0 10px;border:1px solid #ffffff22;border-radius:14px;background:radial-gradient(ellipse at 80% 20%,#35c9d866,transparent 38%),linear-gradient(125deg,#28204f,#5b4788 55%,#214d61);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:12px;overflow:hidden}
+.cover-editor-preview span{font-size:10px;letter-spacing:.18em;font-weight:800;color:#fff;text-shadow:0 2px 12px #000}
+.cover-upload-control{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px dashed #a78bfa77;border-radius:12px;background:#8b72fa16;color:#d5c9ff;font-size:12px;font-weight:700;cursor:pointer}
+.cover-upload-control input{display:none}
+.vibe-online-game.has-game-cover .vibe-online-game-art{background-image:linear-gradient(90deg,#0c0e18dd,#0c0e1866 60%,#0c0e1840),var(--game-cover);background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #ffffff1a}
+.vibe-online-game.has-game-cover .vibe-online-game-art i{color:#fff;text-shadow:0 2px 10px #000;font-weight:900}
+.vibe-online-game.has-game-cover .vibe-online-game-art b{display:none}
+.vibe-online-game.has-game-cover{overflow:hidden}
+.vibe-online-game.has-game-cover .vibe-online-game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11131dcc,transparent 65%);pointer-events:none}
+@media(max-width:600px){.cover-editor-preview{height:105px}}
