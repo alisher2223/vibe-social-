@@ -1798,3 +1798,37 @@ hr,.divider{border-color:var(--vibe-line)!important;opacity:1}
 @keyframes loungeBars{from{height:18%}to{height:95%}}
 @media(max-width:760px){.lounge-mini-grid{grid-template-columns:1fr 1fr}.lounge-hero{min-height:205px;padding:22px}.lounge-orb{flex-basis:125px;width:125px;height:125px;margin-right:5px}.lounge-orb-core{width:60px;height:60px;font-size:32px}.lounge-chat-note>span{display:none}}
 @media(max-width:480px){.lounge-content{padding:12px}.lounge-hero{min-height:190px;padding:17px}.lounge-hero p{max-width:240px;font-size:11px}.lounge-orb{flex-basis:85px;width:85px;height:85px;margin:0 -8px 0 0}.lounge-orb-core{width:46px;height:46px;border-radius:15px;font-size:25px}.lounge-player{padding:12px}.lounge-track-art{min-height:105px}.lounge-controls{align-items:flex-start;flex-direction:column}.lounge-mini-grid{grid-template-columns:1fr}.lounge-mini-card>p{min-height:0}.lounge-game-heading h3{font-size:18px}}
+
+
+/* VIBE LIVE — real-time voice/video room */
+.vibe-call-room{margin:16px 0 20px;padding:16px;border:1px solid #9b83ff35;border-radius:20px;background:linear-gradient(145deg,#171d36,#0d1426);color:#f5f3ff;box-shadow:0 14px 35px #03071344}
+.vibe-call-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.vibe-call-heading h3{margin:5px 0 3px;font-size:18px}
+.vibe-call-heading p{margin:0;color:#9eabc8;font-size:11px}
+.vibe-call-count{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #ffffff1c;border-radius:30px;background:#ffffff0b;color:#cfc4ff;font-size:11px}
+.vibe-call-start{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vibe-call-start button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px;border:1px solid #9c83ff55;border-radius:12px;background:linear-gradient(110deg,#8061df,#493b8d);color:white;font-size:12px;font-weight:800}
+.vibe-call-start button+button{background:linear-gradient(110deg,#187b88,#31529b);border-color:#5bd7d455}
+.vibe-call-start button:disabled{opacity:.5}
+.vibe-call-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.vibe-call-self{position:relative;min-height:145px;overflow:hidden;border:1px solid #ffffff20;border-radius:14px;background:radial-gradient(circle at 50% 30%,#8b72ff44,transparent 55%),#090f1e}
+.vibe-call-self video{display:block;width:100%;height:100%;min-height:145px;object-fit:cover}
+.vibe-call-self span{position:absolute;left:8px;bottom:8px;padding:5px 8px;border:1px solid #ffffff22;border-radius:8px;background:#080d1dcc;color:#fff;font-size:10px}
+.vibe-call-wait{display:grid;place-items:center;min-height:100px;padding:15px;border:1px dashed #8e7bdb55;border-radius:14px;color:#aeb8d0;text-align:center;font-size:12px}
+.vibe-call-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.vibe-call-controls button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:37px;padding:8px 10px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0c;color:#d9dff0;font-size:10px}
+.vibe-call-controls button svg{width:15px;height:15px}
+.vibe-call-controls button.is-muted{border-color:#ff8a9b66;background:#a33d512c;color:#ffc2ca}
+.vibe-call-controls .vibe-call-hangup{margin-left:auto;border-color:#ff718566;background:linear-gradient(110deg,#b33d5a,#812c4c);color:white}
+.vibe-live-chat{margin-top:12px;padding:12px;border:1px solid #ffffff16;border-radius:14px;background:#0a1120}
+.vibe-live-chat-title{display:flex;align-items:center;gap:7px;color:#d9d0ff;font-size:11px;font-weight:800}
+.vibe-live-chat-title small{margin-left:auto;color:#8493b2;font-size:9px;font-weight:500}
+.vibe-live-chat-lines{display:flex;flex-direction:column;gap:5px;max-height:120px;overflow:auto;margin:9px 0}
+.vibe-live-chat-lines p{margin:0;color:#c4cce0;font-size:11px;overflow-wrap:anywhere}
+.vibe-live-chat-lines b{color:#bbaaff}
+.vibe-live-chat form{display:flex;gap:7px}
+.vibe-live-chat input{flex:1;min-width:0;padding:10px;border:1px solid #ffffff1c;border-radius:10px;background:#111a2c;color:white;font-size:12px}
+.vibe-live-chat form button{display:grid;place-items:center;width:38px;border:0;border-radius:10px;background:#8064e9;color:white}
+.vibe-call-error{margin:10px 0 0;color:#ff9eac;font-size:11px}
+.vibe-call-note{display:block;margin-top:10px;color:#7786a7;font-size:9px;line-height:1.5}
+@media(max-width:420px){.vibe-call-room{padding:12px}.vibe-call-start{grid-template-columns:1fr}.vibe-call-self,.vibe-call-self video{min-height:120px}.vibe-call-controls button{flex:1}.vibe-call-controls .vibe-call-hangup{margin-left:0}}
