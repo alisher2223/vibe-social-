@@ -282,3 +282,12 @@ body{background:radial-gradient(ellipse at 50% -24%,#1d2b49 0,transparent 44%),#
 .wallet-transaction{transition:background .2s ease}
 .wallet-transaction:hover{background:#ffffff08}
 @media(prefers-reduced-motion:reduce){.store-item,.store-item-art span,.store-item-art:after{animation:none!important;transition:none!important}}
+
+.rps-choices{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.rps-choices button{display:grid;justify-items:center;gap:8px;min-width:104px;padding:15px!important}
+.rps-choices button span{font-size:28px}
+.memory-board{display:grid;grid-template-columns:repeat(4,minmax(54px,82px));gap:10px;justify-content:center;margin:22px auto}
+.memory-card{aspect-ratio:1;border:1px solid #5b5790;border-radius:14px;background:linear-gradient(145deg,#302b5a,#202e4c);color:#f2edff;font-size:27px;font-weight:800;box-shadow:0 7px 18px #080b1d55;transition:transform .18s ease,background .18s ease}
+.memory-card:hover{transform:translateY(-3px);background:linear-gradient(145deg,#51418b,#28556a)}
+.game-add-player input[type=number]{min-width:0;width:130px}
+@media(max-width:420px){.rps-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rps-choices button{min-width:0}.memory-board{gap:7px}.memory-card{font-size:23px}}
