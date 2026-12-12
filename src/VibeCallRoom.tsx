@@ -164,7 +164,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
   return <section className="vibe-call-room card">
     <div className="vibe-call-heading"><div><span className="eyebrow">VIBE LIVE ROOM</span><h3>{title}</h3><p>Голос, видео и быстрый чат в одной комнате.</p></div><span className="vibe-call-count"><Users size={14}/>{joined ? participants.length : '—'}</span></div>
     {!joined ? <div className="vibe-call-start"><button disabled={busy || !supabase} onClick={() => void join(false)}><Headphones size={17}/>{busy ? 'Подключаем…' : 'Войти с голосом'}</button><button disabled={busy || !supabase} onClick={() => void join(true)}><Video size={17}/>Войти с видео</button></div> : <>
-      <div className="vibe-call-stage">
+      <div className="vibe-call-stage" data-version={remoteVersion}>
         <div className="vibe-call-self"><video ref={localVideo} autoPlay muted playsInline/><span>{displayName} · Вы</span></div>
         {[...remoteStreams.current.entries()].map(([id, stream]) => <RemoteTile key={id} id={id} stream={stream}/>)}
         {participants.length <= 1 && <div className="vibe-call-wait">Ты в комнате. Ждём остальных участников…</div>}
