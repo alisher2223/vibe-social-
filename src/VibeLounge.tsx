@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Headphones, Music2, Pause, Play, Radio, Sparkles, MessageCircle, AudioWaveform, Zap, Users } from 'lucide-react'
+import { Headphones, Pause, Play, Radio, Sparkles, MessageCircle, AudioWaveform, Users } from 'lucide-react'
 
 type Mood = 'lofi'|'dream'|'night'
 const tracks: Record<Mood,{name:string;subtitle:string;notes:number[];color:string}> = {
