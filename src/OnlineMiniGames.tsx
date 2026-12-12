@@ -14,7 +14,6 @@ type Room = {
   winner_id: string|null
 }
 const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
-function boardWinner(board:string[]){return wins.some(line=>line.every(i=>board[i]&&board[i]===board[line[0]]))}
 
 export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNotice:(message:string)=>void}) {
  const [room,setRoom]=useState<Room|null>(null)
