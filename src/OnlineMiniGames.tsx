@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Copy, Gamepad2, LogOut, Plus, RefreshCw, Users, MessageCircle, Mic, MicOff, Music, Send, Volume2 } from 'lucide-react'
+import { Copy, Gamepad2, LogOut, Plus, RefreshCw, Users, MessageCircle, Mic, MicOff, Music, Send } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
 type Room = {
@@ -38,7 +38,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
   const channel=supabase.channel('vibe-game-room-'+room.id,{config:{broadcast:{self:false},presence:{key:userId||'guest'}}})
    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+room.id},payload=>setRoom(payload.new as Room))
    .on('broadcast',{event:'chat'},({payload})=>setMessages(prev=>[...prev,{...payload,mine:false}].slice(-80)))
-   .on('broadcast',{event:'music'},({payload})=>{setMusicMode(payload.mode);onNotice('Ведущий сменил музыку комнаты.')})
+   .on('broadcast',{event:'music'},({payload})=>{playRoomMusic(payload.mode,false);onNotice('Ведущий сменил музыку комнаты.')})
    .on('broadcast',{event:'signal'},async({payload})=>{
      if(!peerRef.current)return
      try{
@@ -70,8 +70,8 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
  }
  const toggleVoice=()=>voiceOn?stopVoice():void joinVoice()
  const stopRoomMusic=()=>{if(musicTimerRef.current!==null)window.clearInterval(musicTimerRef.current);musicTimerRef.current=null;audioContextRef.current?.close();audioContextRef.current=null}
- const playRoomMusic=(mode:'lofi'|'dream'|'night')=>{
-  setMusicMode(mode);void channelRef.current?.send({type:'broadcast',event:'music',payload:{mode}})
+ const playRoomMusic=(mode:'lofi'|'dream'|'night',broadcast=true)=>{
+  setMusicMode(mode);if(broadcast)void channelRef.current?.send({type:'broadcast',event:'music',payload:{mode}})
   stopRoomMusic();const Ctx=window.AudioContext;if(!Ctx){onNotice('Браузер не поддерживает музыку.');return}
   const ctx=new Ctx();audioContextRef.current=ctx;void ctx.resume()
   const notes=mode==='lofi'?[220,261.63,329.63,392]:mode==='dream'?[261.63,329.63,392,493.88]:[196,246.94,293.66,369.99];let i=0
