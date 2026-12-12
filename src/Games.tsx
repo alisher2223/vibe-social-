@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Dices, RotateCcw, Users, Crown, Gamepad2, Coins, Search, Eye, EyeOff } from 'lucide-react'
 
-type Game = 'bottle' | 'tic' | 'mafia' | 'coin' | 'dice'
+type Game = 'bottle' | 'tic' | 'mafia' | 'coin' | 'dice' | 'rps' | 'number' | 'memory'
 const gameCatalog = [
   { id: 'bottle', title: 'Бутылочка', description: 'Случайный выбор участника', category: 'Компания', icon: '🍾' },
   { id: 'tic', title: 'Крестики-нолики', description: 'Дуэль на одном устройстве', category: 'Дуэль', icon: '⭕' },
   { id: 'mafia', title: 'Мафия', description: 'Роли для компании от 4 игроков', category: 'Компания', icon: '🕵️' },
   { id: 'coin', title: 'Монетка', description: 'Орёл или решка — решай спор', category: 'Быстрая', icon: '🪙' },
   { id: 'dice', title: 'Кости', description: 'Бросай кубики и сравнивай результат', category: 'Быстрая', icon: '🎲' },
+  { id: 'rps', title: 'Камень, ножницы, бумага', description: 'Сразись с компьютером', category: 'Дуэль', icon: '✊' },
+  { id: 'number', title: 'Угадай число', description: 'Найди число от 1 до 100', category: 'Быстрая', icon: '🔢' },
+  { id: 'memory', title: 'Память', description: 'Найди все одинаковые пары', category: 'Дуэль', icon: '🧠' },
 ] as const
 const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
 const roleDeck = (count: number) => {
@@ -33,6 +36,13 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
   const [revealedPlayers, setRevealedPlayers] = useState<number[]>([])
   const [coinResult, setCoinResult] = useState('')
   const [diceResult, setDiceResult] = useState<number[]>([])
+  const [rpsResult, setRpsResult] = useState('')
+  const [numberTarget, setNumberTarget] = useState(() => 1 + Math.floor(Math.random() * 100))
+  const [numberGuess, setNumberGuess] = useState('')
+  const [numberHint, setNumberHint] = useState('Загадано число от 1 до 100')
+  const [memoryCards, setMemoryCards] = useState(() => ['🍓','🐼','🌙','🎮','🍓','🐼','🌙','🎮'].sort(() => Math.random() - .5))
+  const [memoryOpen, setMemoryOpen] = useState<number[]>([])
+  const [memoryDone, setMemoryDone] = useState<number[]>([])
   const [catalogSearch, setCatalogSearch] = useState('')
   const [category, setCategory] = useState('Все')
   const names = useMemo(() => {
@@ -75,9 +85,12 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
     setNamesText([...names, clean].join(', ')); setNewName('')
   }
   const removePlayer = (name: string) => { setNamesText(names.filter(n => n !== name).join(', ')); setMafiaStarted(false) }
-  const changeGame = (id: string) => { setGame(id as Game); setBottleResult(''); setCoinResult(''); setDiceResult([]); setRevealedRole(null) }
+  const changeGame = (id: string) => { setGame(id as Game); setBottleResult(''); setCoinResult(''); setDiceResult([]); setRevealedRole(null); setRpsResult('') }
+  const guessNumber = () => { const n = Number(numberGuess); if (!Number.isInteger(n) || n < 1 || n > 100) { onNotice('Введи целое число от 1 до 100.'); return }; setNumberHint(n === numberTarget ? '🎉 Верно! Ты угадал!' : n < numberTarget ? 'Больше ↑' : 'Меньше ↓') }
+  const resetNumber = () => { setNumberTarget(1 + Math.floor(Math.random() * 100)); setNumberGuess(''); setNumberHint('Загадано новое число от 1 до 100') }
+  const flipMemory = (index:number) => { if(memoryOpen.includes(index)||memoryDone.includes(index)||memoryOpen.length===2)return; const next=[...memoryOpen,index]; setMemoryOpen(next); if(next.length===2&&memoryCards[next[0]]===memoryCards[next[1]]){setMemoryDone(v=>[...v,...next]);setMemoryOpen([])}else if(next.length===2){window.setTimeout(()=>setMemoryOpen([]),750)} }
   return <section className="tab-panel games-panel">
-    <div className="feed-heading games-heading"><div><span className="eyebrow">VIBE PLAY</span><h2>Игры и компании</h2><p>Выбирай игру, находи игроков и создавай свои группы.</p></div><button className="outline-button" onClick={onOpenGroups}><Users size={15}/> Игровые группы</button></div>
+    <div className="feed-heading games-heading"><div><span className="eyebrow">VIBE PLAY</span><h2>Игры и компании</h2><p>Выбирай игру, находи игроков и создавай свои группы.</p></div><button className="outline-button" onClick={onOpenGroups}><Users size={15}/> Сообщества</button></div>
     <div className="game-catalog-tools"><label className="game-search"><Search size={15}/><input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="Найти игру…"/></label><div className="game-categories">{['Все','Компания','Дуэль','Быстрая'].map(item=><button key={item} className={category===item?'active':''} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
     <div className="game-catalog-grid">{filteredGames.map(item=><button key={item.id} className={game===item.id?'game-catalog-card selected':'game-catalog-card'} onClick={()=>changeGame(item.id)}><span>{item.icon}</span><strong>{item.title}</strong><small>{item.description}</small></button>)}</div>
     {filteredGames.length===0&&<div className="empty-state card">Игры не найдены. Попробуй другое название.</div>}
@@ -87,6 +100,9 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
       {game==='mafia' && <><div className="game-card-head"><Crown/><div><h3>Мафия</h3><p>Роли открываются по одному игроку — не показывай экран всем сразу.</p></div></div><div className="game-player-editor"><label>Игроки — через запятую</label><textarea value={namesText} onChange={e=>{setNamesText(e.target.value);setMafiaStarted(false);setRevealedRole(null)}} rows={3} maxLength={700}/><small>{names.length} уникальных игроков · максимум 20</small></div><button className="publish-button" onClick={startMafia}>Перемешать и раздать роли</button>{mafiaStarted&&<div className="mafia-list">{names.map((name,i)=><div key={name+i}><strong>{name}</strong>{revealedPlayers.includes(i)?<span>Роль уже просмотрена</span>:revealedRole===i?<span>{roles[i]}</span>:<button className="outline-button" disabled={revealedRole!==null} onClick={()=>setRevealedRole(i)}><Eye size={13}/> Посмотреть роль</button>}</div>)}</div>}{revealedRole!==null&&<div className="mafia-reveal"><strong>{names[revealedRole]}</strong><span>{roles[revealedRole]}</span><button className="outline-button" onClick={()=>{setRevealedPlayers(v=>[...v,revealedRole]);setRevealedRole(null)}}><EyeOff size={14}/> Скрыть роль и передать телефон</button></div>}</>}
       {game==='coin'&&<><div className="game-card-head"><Coins/><div><h3>Монетка</h3><p>Быстрый честный выбор между двумя вариантами.</p></div></div><div className="quick-game-result">{coinResult||'🪙'}</div><button className="publish-button" onClick={()=>setCoinResult(Math.random()<.5?'Орёл 🦅':'Решка 🌙')}><Coins size={16}/> Подбросить монетку</button></>}
       {game==='dice'&&<><div className="game-card-head"><Dices/><div><h3>Кости</h3><p>Брось два кубика и посмотри сумму.</p></div></div><div className="dice-result">{diceResult.length?diceResult.map((n,i)=><span key={i}>{['⚀','⚁','⚂','⚃','⚄','⚅'][n-1]}</span>):'🎲 🎲'}</div>{diceResult.length>0&&<strong className="game-status">Сумма: {diceResult.reduce((a,b)=>a+b,0)}</strong>}<button className="publish-button" onClick={()=>setDiceResult([1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)])}><Dices size={16}/> Бросить кости</button></>}
+      {game==='rps'&&<><div className="game-card-head"><Gamepad2/><div><h3>Камень, ножницы, бумага</h3><p>Выбери ход и сыграй против VIBE.</p></div></div><div className="rps-choices">{[['Камень','✊'],['Ножницы','✌️'],['Бумага','✋']].map(([label,emoji])=><button className="outline-button" key={label} onClick={()=>{const choices=['Камень','Ножницы','Бумага'];const bot=choices[Math.floor(Math.random()*3)];const win=label===bot?'Ничья':(label==='Камень'&&bot==='Ножницы')||(label==='Ножницы'&&bot==='Бумага')||(label==='Бумага'&&bot==='Камень')?'Ты победил!':'Победил VIBE';setRpsResult(`${emoji} ${label} · 🤖 ${bot} — ${win}`)}}><span>{emoji}</span>{label}</button>)}</div>{rpsResult&&<div className="quick-game-result">{rpsResult}</div>}</>}
+      {game==='number'&&<><div className="game-card-head"><Coins/><div><h3>Угадай число</h3><p>Я загадал число от 1 до 100. Попробуй найти его.</p></div></div><div className="quick-game-result">{numberHint}</div><div className="game-add-player"><input type="number" min="1" max="100" value={numberGuess} onChange={e=>setNumberGuess(e.target.value)} placeholder="Твоё число"/><button className="publish-button" onClick={guessNumber}>Проверить</button><button className="outline-button" onClick={resetNumber}>Заново</button></div></>}
+      {game==='memory'&&<><div className="game-card-head"><Gamepad2/><div><h3>Тренировка памяти</h3><p>Открой карточки и найди 4 пары.</p></div></div><div className="memory-board">{memoryCards.map((emoji,index)=><button key={index} className="memory-card" onClick={()=>flipMemory(index)}>{memoryOpen.includes(index)||memoryDone.includes(index)?emoji:'?'}</button>)}</div><strong className="game-status">Найдено пар: {memoryDone.length/2} / 4</strong><button className="outline-button" onClick={()=>{setMemoryCards(['🍓','🐼','🌙','🎮','🍓','🐼','🌙','🎮'].sort(()=>Math.random()-.5));setMemoryOpen([]);setMemoryDone([])}}><RotateCcw size={15}/> Новая игра</button></>}
     </section>
     <a className="chess-link card" href="https://lichess.org" target="_blank" rel="noreferrer"><span>♟️</span><div><strong>Шахматы онлайн</strong><small>Играй с друзьями или соперниками на Lichess</small></div><span>↗</span></a>
     <p className="store-footnote">Мини-игры работают прямо в VIBE. Игровые сообщества помогают найти команду; полноценные сетевые матчи и голосовые комнаты — отдельный следующий этап.</p>
