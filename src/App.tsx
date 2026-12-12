@@ -452,7 +452,7 @@ export default function App() {
     const rows = (data || []) as GroupRow[]
     if (!rows.length) { setGroups([]); return }
     const { data: members, error: membersError } = await supabase.from('group_members').select('group_id').in('group_id', rows.map(row => row.id))
-    if (membersError) { setNotice('Группы загружены, но число участников пока недоступно.'); setGroups(rows); return }
+    if (membersError) { setNotice('Сообщества загружены, но число участников пока недоступно.'); setGroups(rows); return }
     const counts = new Map<string, number>()
     ;(members || []).forEach((member: {group_id:string}) => counts.set(member.group_id, (counts.get(member.group_id) || 0) + 1))
     setGroups(rows.map(row => ({ ...row, member_count: counts.get(row.id) || 0 })))
