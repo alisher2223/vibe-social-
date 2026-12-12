@@ -372,3 +372,12 @@ body{background:radial-gradient(ellipse at 50% -24%,#1d2b49 0,transparent 44%),#
  .dating-optin{align-items:stretch;flex-direction:column}
  .dating-optin button{width:100%}
 }
+
+/* Cleaner high-clarity game directory */
+.game-catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.game-catalog-card{min-height:116px;justify-content:center;align-items:center;text-align:center;padding:17px 12px!important;gap:12px}
+.game-catalog-card>span{width:52px;height:52px;border-radius:16px;font-size:28px}
+.game-catalog-card strong{font-size:14px;line-height:1.35;text-align:center}
+.game-catalog-card small{display:none}
+@media(max-width:900px){.game-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.game-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-catalog-card{min-height:112px;padding:13px 8px!important}.game-catalog-card>span{width:46px;height:46px;font-size:25px}.game-catalog-card strong{font-size:13px}}
