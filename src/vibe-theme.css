@@ -156,3 +156,15 @@ body{
 .dating-profile-card .safety-action{color:#AEB7D2!important}
 .dating-interest-tags span{padding:5px 9px!important;font-size:9px!important}
 @media(max-width:620px){.vibe-online-grid{grid-template-columns:1fr}.vibe-online-game{grid-template-columns:36px minmax(0,1fr)}.math-mode-tabs button{font-size:9px;padding:9px 3px}.math-answer-row{flex-wrap:wrap}.math-answer-row input{width:100%;flex:1}.messenger{grid-template-columns: minmax(94px,34%) minmax(0,1fr)!important;min-height:540px!important}.conversation-list{padding:7px!important}.conversation-item{padding:7px!important;gap:5px!important}.conversation-item .avatar{width:30px!important;height:30px!important}.chat-window{padding:7px!important}.chat-messages{min-height:250px!important;padding:10px 3px!important}.message-bubble{max-width:92%!important;padding:9px 10px!important;font-size:12px!important}.chat-room-head{gap:5px!important;padding:6px!important}.chat-room-head strong{font-size:11px!important}.dating-profile-card{grid-template-columns:58px minmax(0,1fr)!important;padding:13px!important}.dating-profile-card>.avatar{width:58px!important;height:58px!important}.dating-profile-card .person-buttons{grid-template-columns:1fr 1fr!important}.dating-discovery-head{gap:12px!important}.dating-discovery-head strong{font-size:16px!important}}
+
+
+/* VIBE game catalog — search and platform filters */
+.vibe-game-tools{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:12px;align-items:center;margin:16px 0 13px}
+.vibe-game-search{width:100%;min-width:0;min-height:43px;padding:0 14px;border:1px solid #414B70;border-radius:12px;background:#151C33;color:#F5F5FF;font:inherit;outline:none}
+.vibe-game-search:focus{border-color:#8B72FF;box-shadow:0 0 0 3px #8B72FF22}
+.vibe-game-filters{display:flex;flex-wrap:wrap;gap:7px}
+.vibe-game-filters button{padding:10px 13px;border:1px solid #414B70;border-radius:11px;background:#202744;color:#C6CBE2;font:700 11px Manrope,sans-serif;cursor:pointer}
+.vibe-game-filters button.active{border-color:#8B72FF;background:linear-gradient(110deg,#51418B,#315B75);color:#fff;box-shadow:0 5px 18px #8B72FF25}
+.vibe-online-game{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.vibe-online-game:hover{transform:translateY(-2px);border-color:#8170C7!important;box-shadow:0 10px 24px #080B1D55}
+@media(max-width:620px){.vibe-game-tools{grid-template-columns:1fr}.vibe-game-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.vibe-game-filters button{padding:9px 5px;font-size:10px}}
