@@ -222,6 +222,74 @@ export default function App() {
   }
 
   useEffect(() => { if (session?.user) void loadStories(); else setStories([]) }, [session])
+  // Live social activity: keep the feed, stories, likes, comments and notifications in sync across devices.
+  useEffect(() => {
+    if (!supabase || !session?.user?.id) return
+    const userId = session.user.id
+    const channel = supabase.channel('vibe-social-live-' + userId)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, async payload => {
+        const incoming = payload.new as Post
+        const { data } = await supabase!.from('posts')
+          .select('id,user_id,content,image_url,created_at,profiles(id,display_name,username,city,bio,avatar_url)')
+          .eq('id', incoming.id).maybeSingle()
+        if (!data) return
+        setPosts(current => current.some(post => post.id === incoming.id) ? current : [data as unknown as Post, ...current].slice(0, 80))
+      })
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'posts' }, payload => {
+        const updated = payload.new as Post
+        setPosts(current => current.map(post => post.id === updated.id ? { ...post, ...updated } : post))
+      })
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'posts' }, payload => {
+        const removed = payload.old as { id?: string }
+        if (!removed.id) return
+        setPosts(current => current.filter(post => post.id !== removed.id))
+        setSavedPosts(current => current.filter(post => post.id !== removed.id))
+        setSavedPostIds(current => current.filter(id => id !== removed.id))
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'stories' }, async payload => {
+        const incoming = payload.new as StoryRow
+        if (new Date(incoming.expires_at).getTime() <= Date.now()) return
+        const { data } = await supabase!.from('stories')
+          .select('id,user_id,media_url,media_type,caption,created_at,expires_at,profiles(id,display_name,username,city,bio,avatar_url)')
+          .eq('id', incoming.id).maybeSingle()
+        if (!data) return
+        setStories(current => current.some(story => story.id === incoming.id) ? current : [data as unknown as StoryRow, ...current].slice(0, 100))
+      })
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'stories' }, payload => {
+        const removed = payload.old as { id?: string }
+        if (removed.id) setStories(current => current.filter(story => story.id !== removed.id))
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'likes' }, payload => {
+        const like = payload.new as { post_id: string; user_id: string }
+        setLikeCounts(current => ({ ...current, [like.post_id]: (current[like.post_id] || 0) + 1 }))
+        if (like.user_id === userId) setLikedPostIds(current => current.includes(like.post_id) ? current : [...current, like.post_id])
+      })
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'likes' }, payload => {
+        const like = payload.old as { post_id?: string; user_id?: string }
+        if (!like.post_id) return
+        setLikeCounts(current => ({ ...current, [like.post_id!]: Math.max(0, (current[like.post_id!] || 0) - 1) }))
+        if (like.user_id === userId) setLikedPostIds(current => current.filter(id => id !== like.post_id))
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments' }, payload => {
+        const comment = payload.new as { post_id: string }
+        setCommentCounts(current => ({ ...current, [comment.post_id]: (current[comment.post_id] || 0) + 1 }))
+      })
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'comments' }, payload => {
+        const comment = payload.old as { post_id?: string }
+        if (comment.post_id) setCommentCounts(current => ({ ...current, [comment.post_id!]: Math.max(0, (current[comment.post_id!] || 0) - 1) }))
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + userId }, payload => {
+        const notification = payload.new as NotificationRow
+        if (!notification.read_at) setUnreadCount(current => current + 1)
+      })
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + userId }, payload => {
+        const notification = payload.new as NotificationRow
+        if (notification.read_at) setUnreadCount(current => Math.max(0, current - 1))
+      })
+      .subscribe()
+    return () => { void supabase!.removeChannel(channel) }
+  }, [session?.user?.id])
+
 
   const openNotifications = async () => {
     if (!supabase || !session) { openAuth('login'); return }
