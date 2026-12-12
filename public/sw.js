@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vibe-shell-v5';
+const CACHE_NAME = 'vibe-shell-v6';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -16,8 +16,8 @@ self.addEventListener('fetch', event => {
     }).catch(() => caches.match('./index.html').then(response => response || caches.match('./'))));
     return;
   }
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+  event.respondWith(fetch(request).then(response => {
     if (response.ok && response.type === 'basic') { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy)); }
     return response;
-  })));
+  }).catch(() => caches.match(request)));
 });
