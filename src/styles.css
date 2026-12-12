@@ -2293,3 +2293,13 @@ button:active{transform:scale(.97)}
 .profile-highlight-arrow{margin-left:auto;color:#c6b4ff;font-size:23px}
 .instagram-profile-actions{display:none!important}
 @media(max-width:600px){.profile-social-highlights{gap:8px;margin:18px 0 15px}.profile-highlight-friends,.profile-highlight-hobbies{min-height:66px;padding:10px 9px;gap:8px}.profile-highlight-icon{flex-basis:32px;width:32px;height:32px}.profile-highlight-friends strong,.profile-highlight-hobbies strong{font-size:12px}.profile-highlight-friends small,.profile-highlight-hobbies small{font-size:10px}}
+
+
+/* Mutual-follow friends list */
+.profile-friends-page .feed-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0}
+.profile-friends-list{display:grid;gap:10px}
+.profile-friend-card{display:flex;align-items:center;gap:13px;padding:14px}
+.profile-friend-card>div{display:grid;gap:4px;min-width:0;flex:1}
+.profile-friend-card strong{font-size:14px}
+.profile-friend-card small{font-size:12px;color:var(--muted,#9293a4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.profile-friends-page .feed-heading{align-items:flex-start;flex-direction:column}.profile-friend-card{padding:11px}.profile-friend-card .outline-button{font-size:12px;padding:8px 10px}}
