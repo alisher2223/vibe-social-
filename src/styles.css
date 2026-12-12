@@ -2008,3 +2008,17 @@ hr,.divider{border-color:var(--vibe-line)!important;opacity:1}
 .vibe-online-game.has-game-cover{overflow:hidden}
 .vibe-online-game.has-game-cover .vibe-online-game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11131dcc,transparent 65%);pointer-events:none}
 @media(max-width:600px){.cover-editor-preview{height:105px}}
+
+
+/* VIBE communities discovery */
+.community-discovery-heading{display:flex;flex-direction:column;gap:5px;margin:22px 0 12px;padding:17px 18px;border:1px solid #a78bfa33;border-radius:17px;background:radial-gradient(ellipse at 90% 0%,#6d58bd30,transparent 48%),linear-gradient(120deg,#1b1b2a,#171923)}
+.community-discovery-heading strong{font-size:19px;color:#f1edff}
+.community-discovery-heading small{font-size:11px;color:#9996aa}
+.tg-groups-page .group-discovery-tools select{border:1px solid #9b82e755;background:linear-gradient(135deg,#29223d,#191a25);color:#e4dcff;font-weight:700}
+.tg-groups-page>.groups-list .group-icon.community-icon{border:1px solid #ffffff2b;background:linear-gradient(145deg,#6d56a6,#293e60);font-size:22px}
+.tg-groups-page>.groups-list .group-icon.community-anime,.tg-groups-page>.groups-list .group-icon.community-naruto,.tg-groups-page>.groups-list .group-icon.community-onepiece,.tg-groups-page>.groups-list .group-icon.community-jjk,.tg-groups-page>.groups-list .group-icon.community-demonslayer,.tg-groups-page>.groups-list .group-icon.community-aot,.tg-groups-page>.groups-list .group-icon.community-bleach,.tg-groups-page>.groups-list .group-icon.community-sololeveling,.tg-groups-page>.groups-list .group-icon.community-chainsawman,.tg-groups-page>.groups-list .group-icon.community-mha,.tg-groups-page>.groups-list .group-icon.community-frieren,.tg-groups-page>.groups-list .group-icon.community-animeother{background:linear-gradient(145deg,#7a4d9f,#3d477c);box-shadow:0 0 22px #a77bff25}
+.tg-groups-page>.groups-list .group-icon.community-music{background:linear-gradient(145deg,#a64f94,#4d3b8c)}
+.tg-groups-page>.groups-list .group-icon.community-movies{background:linear-gradient(145deg,#b66b48,#593f76)}
+.tg-groups-page>.groups-list .group-icon.community-art{background:linear-gradient(145deg,#c56c9c,#5a4c9a)}
+.tg-groups-page>.groups-list .group-icon.community-tech{background:linear-gradient(145deg,#2d8c9a,#424b8a)}
+@media(max-width:600px){.community-discovery-heading{margin:17px -12px 10px;border-radius:0;border-left:0;border-right:0;padding:15px 13px}}
