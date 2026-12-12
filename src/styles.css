@@ -1301,3 +1301,75 @@ body{
 .setup-notice{background:#F4F0FF!important;border-color:#DED7F8!important;color:#7462B4!important}
 .toast button{color:#7667D8!important}
 @media(max-width:680px){.mobile-nav{background:rgba(247,246,255,.98)!important}}
+
+
+/* VIBE Calm Aura — softer lavender-blue palette */
+:root{
+  color:#303B55!important;background:#EAEFF9!important;
+  --accent:#6489D8;--line:#D9E2F1;--panel:#F4F6FC;
+}
+body{
+  color:#303B55!important;
+  background:
+    radial-gradient(ellipse at 4% 0%,#DCE5F8 0,transparent 35%),
+    radial-gradient(ellipse at 96% 5%,#D9EEF0 0,transparent 30%),
+    #EAEFF9!important;
+}
+.topbar{background:rgba(244,247,253,.94)!important;border-color:#DCE4F0!important}
+.brand{color:#303B55!important}
+.brand-mark,.auth-logo{background:linear-gradient(135deg,#7796DF,#6FAEDB 65%,#79C6C5)!important;box-shadow:0 7px 18px #6489D822!important}
+.brand-dot{color:#6489D8!important}
+.login-button,.profile-chip{background:linear-gradient(110deg,#668BD6,#6BAED8)!important;box-shadow:0 7px 16px #6489D822!important}
+.nav-item.active,.nav-item:hover{background:linear-gradient(100deg,#E0E8F8,#DDEEEF)!important;color:#4F75BE!important}
+.sidebar-note{border-color:#D4E1F0!important;background:linear-gradient(140deg,#E2EAF8,#DDEEEF)!important;color:#4F75BE!important}
+.sidebar-note strong{color:#405875!important}.sidebar-note span{color:#71869E!important}
+.welcome-banner{background:linear-gradient(112deg,#7797D9 0%,#6D9FD4 54%,#72BDBB 100%)!important;box-shadow:0 14px 32px #6489D82B!important}
+.welcome-copy .eyebrow{color:#EAF2FF!important}
+.welcome-copy h1 em{background:linear-gradient(90deg,#FFF2CE,#E1F7F2)!important;background-clip:text!important;color:transparent!important}
+.welcome-copy button,.publish-button{background:linear-gradient(105deg,#F0F4FF,#E4F4F1)!important;color:#496C9C!important;box-shadow:0 7px 17px #345B7A1C!important}
+.orb-one{background:#D9E9FF42!important}.orb-two{background:#FFFFFF30!important}
+.card,.right-card,.store-item,.pet-skin{background:#F5F7FC!important;border-color:#DCE4F0!important;box-shadow:0 8px 25px rgba(69,91,130,.055)!important}
+.composer textarea,.post-content{color:#35415C!important}
+.composer textarea::placeholder{color:#929DB2!important}
+.composer-bottom,.post-actions{border-color:#E4EAF3!important}
+.post-author span,.right-card p{color:#7D8AA2!important}
+.post-actions button{color:#7D8AA2!important}.post-actions button:hover{color:#557FC7!important}
+.filter-button,.game-selector button{background:#F4F7FC!important;border-color:#DCE4F0!important;color:#65758F!important}
+.right-card h3,.feed-heading h2{color:#34415B!important}
+.outline-button{background:#E3EAF8!important;border-color:#D4E0F0!important;color:#5278BC!important}
+.mini-icon,.game-card-head>svg,.group-icon,.notification-avatar{background:#E2EAF8!important;color:#6489D8!important}
+.avatar{background:linear-gradient(135deg,#7796DF,#6FAEDB 65%,#79C6C5)!important;color:#fff!important}
+.message-bubble{background:#E5ECF7!important;color:#39465F!important}
+.message-bubble.mine{background:#DCE8F8!important;color:#456B9E!important}
+.conversation-item{color:#65758F!important}
+.conversation-item.selected,.conversation-item:hover{background:#E1EAF8!important;color:#5278BC!important}
+.conversation-list{background:#F1F5FB!important;border-color:#DCE4F0!important}
+.auth-modal{background:#F5F7FC!important;border-color:#DCE4F0!important;color:#34415B!important}
+.auth-modal input,.auth-modal textarea{background:#EDF2FA!important;border-color:#DCE4F0!important;color:#34415B!important}
+.auth-modal label{color:#65758F!important}.auth-modal input:focus{border-color:#83A5D9!important}
+.auth-modal>p,.auth-switch{color:#7D8AA2!important}
+.auth-switch button,.forgot-password{color:#557FC7!important}
+.auth-switch button.active{background:#E3EAF8!important;color:#5278BC!important}
+.modal-backdrop{background:rgba(43,57,83,.32)!important}
+.mobile-nav{background:rgba(244,247,253,.97)!important;border-top:1px solid #DCE4F0!important;box-shadow:0 -8px 28px rgba(57,75,110,.07)!important}
+.mobile-nav button{color:#8A96AA!important}
+.mobile-nav button.mobile-nav-active{color:#5278BC!important;background:#E3EAF8!important}
+.toast{background:#F5F7FC!important;border-color:#DCE4F0!important;color:#34415B!important}
+.store-wallet{background:linear-gradient(120deg,#E2EAF8,#DDEEEF,#E6F2E9)!important;border-color:#D6E2EF!important;color:#5278BC!important}
+.store-item-art{background:radial-gradient(circle at 50% 45%,#DCE7F7 0%,#E0F0F0 52%,#F5F8FC 100%)!important}
+.store-shortcut{border-color:#D6E2EF!important;background:#E5ECF8!important;color:#5278BC!important}
+.store-shortcut:hover{border-color:#A9C1E2!important;background:#DDE8F7!important}
+.profile-form-divider,.profile-detail-line,.profile-extra>span,.profile-track>span{color:#557FC7!important}
+.pet-badge{border-color:#D6E2EF!important;color:#5278BC!important;background:#E5ECF8!important}
+.pet-species{border-color:#DCE4F0!important;background:#F1F5FB!important;color:#34415B!important}
+.pet-species.selected{border-color:#A9C1E2!important;background:#E3EAF8!important;box-shadow:0 0 0 2px #6489D81A!important}
+.pet-hero-avatar{background:radial-gradient(circle,#DCE7F7,#DDEEEF 75%)!important}
+.pet-hero-glow{background:#83A5D930!important}
+.pet-xp strong,.pet-meter strong,.pet-actions button svg{color:#557FC7!important}
+.pet-meter-track{background:#E2E8F1!important}
+.pet-meter-track i{background:linear-gradient(90deg,#6489D8,#6FAEDB,#79C6C5)!important}
+.pet-actions button{border-color:#DCE4F0!important;background:#EDF2FA!important;color:#65758F!important}
+.store-item-art-rc{background:radial-gradient(ellipse at 50% 58%,#DCE7F7 0%,#E3EFF5 50%,#F5F8FC 100%)!important}
+.setup-notice{background:#EAF0FA!important;border-color:#D6E2EF!important;color:#607FAF!important}
+.toast button{color:#557FC7!important}
+@media(max-width:680px){.mobile-nav{background:rgba(244,247,253,.98)!important}}
