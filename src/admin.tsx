@@ -40,7 +40,7 @@ function AdminApp() {
 
   const loadDashboard = useCallback(async () => {
     const data = await request('dashboard')
-    setStats(data.stats || {})
+    setStats({ ...(data.stats || {}), pending_reports: data.pending_reports || 0 })
     setRole(data.role || '')
     setAccessDenied(false)
   }, [request])
