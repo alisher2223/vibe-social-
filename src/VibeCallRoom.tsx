@@ -36,7 +36,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
       if (payload.from === incomingCall?.from) setIncomingCall(null)
     })
     void inviteChannel.subscribe()
-    return () => { if (inviteChannelRef.current) void supabase.removeChannel(inviteChannelRef.current); inviteChannelRef.current = null }
+    return () => { if (supabase && inviteChannelRef.current) void supabase.removeChannel(inviteChannelRef.current); inviteChannelRef.current = null }
   }, [roomId, userId])
 
   const sendSignal = useCallback((event: string, payload: Record<string, unknown>) => {
