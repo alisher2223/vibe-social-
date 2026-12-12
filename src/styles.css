@@ -1097,3 +1097,59 @@ button,input,textarea{font-family:inherit}
  .chat-messages{min-height:calc(100dvh - 330px)!important;max-height:none!important}
  .conversation-item{font-size:12px!important}
 }
+
+
+/* Instagram-inspired profile polish */
+.instagram-profile{width:100%;max-width:760px;margin:0 auto}
+.instagram-profile .profile-page{overflow:hidden;border:1px solid #ffffff12!important;background:#121b2d!important;box-shadow:0 18px 55px #05091455}
+.instagram-profile .profile-cover{height:190px!important;position:relative}
+.instagram-profile .profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#10182b66)}
+.instagram-profile .profile-page-main{padding:0 34px 26px!important}
+.instagram-profile-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:-58px;position:relative;z-index:1}
+.instagram-profile-top .profile-avatar{width:116px!important;height:116px!important;margin:0!important;border:5px solid #121b2d!important;box-shadow:0 8px 30px #070b17aa;font-size:36px!important}
+.instagram-profile-top .outline-button,.instagram-profile-actions button{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px!important;font-size:12px!important;font-weight:750}
+.instagram-profile .profile-page-main h2{margin:18px 0 3px;font-size:25px;letter-spacing:-.7px}
+.instagram-profile .profile-username{display:block;color:#9ba9c4;font-size:13px}
+.instagram-profile-stats{display:flex;gap:clamp(22px,6vw,48px);margin:22px 0 17px}
+.instagram-profile-stats>div{display:grid;gap:3px}
+.instagram-profile-stats strong{font-size:17px;color:#f7f7ff}
+.instagram-profile-stats span{font-size:11px;color:#9ba9c4}
+.instagram-profile-bio{max-width:580px;color:#e2e6f3;font-size:13px;line-height:1.65}
+.instagram-profile-bio>span{display:inline-block;margin-left:9px;color:#a99aff}
+.instagram-profile .profile-interest-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.instagram-profile .profile-interest-chip{padding:6px 10px;border:1px solid #8b72ff33;border-radius:30px;background:#8b72ff13;color:#c9c0ff;font-size:10px}
+.instagram-profile-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:19px 0 5px}
+.instagram-profile-actions .publish-button{width:100%;background:linear-gradient(110deg,#8068f0,#6753c6)!important;box-shadow:0 8px 24px #6753c633}
+.instagram-profile-actions .profile-settings-action{width:100%;background:#ffffff0a!important;border:1px solid #ffffff18!important}
+.instagram-profile-extras{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.instagram-profile-tabs{display:flex;justify-content:center;gap:clamp(35px,9vw,75px);margin-top:10px;border-top:1px solid #ffffff12}
+.instagram-profile-tabs button{position:relative;min-height:52px;padding:0 7px;border:0;background:transparent;color:#8491ad;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.instagram-profile-tabs button.active{color:#e8e4ff}
+.instagram-profile-tabs button.active:after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:3px;background:#a28bff;box-shadow:0 0 12px #a28bff88}
+.profile-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px!important;padding:0 2px 20px}
+.profile-grid-tile{position:relative;display:grid;place-items:center;aspect-ratio:1/1;min-width:0;overflow:hidden;padding:0;border:0;background:linear-gradient(145deg,#272448,#172b42);color:#e5e5f5;text-align:center}
+.profile-grid-tile img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.profile-grid-tile:hover img{transform:scale(1.045)}
+.profile-grid-tile>span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;padding:12px;font-size:11px;line-height:1.5}
+.profile-grid-tile i{position:absolute;right:9px;top:7px;color:#fff;font-size:17px;font-style:normal;text-shadow:0 2px 8px #000}
+.profile-empty-state{margin:18px 12px;padding:30px!important;text-align:center;color:#aab6d0}
+.instagram-profile-posts{padding:12px 0 24px!important}
+.instagram-profile-posts .post{margin-bottom:13px!important}
+@media(max-width:600px){
+ .instagram-profile{margin:0 -2px;width:calc(100% + 4px)}
+ .instagram-profile .profile-page{border-radius:0!important;border-left:0!important;border-right:0!important}
+ .instagram-profile .profile-cover{height:142px!important}
+ .instagram-profile .profile-page-main{padding:0 16px 20px!important}
+ .instagram-profile-top{margin-top:-45px}
+ .instagram-profile-top .profile-avatar{width:90px!important;height:90px!important;border-width:4px!important;font-size:28px!important}
+ .instagram-profile-top .outline-button{min-height:36px;padding:0 10px;font-size:10px!important}
+ .instagram-profile .profile-page-main h2{margin-top:14px;font-size:22px}
+ .instagram-profile-stats{justify-content:space-between;gap:8px;margin:18px 0 14px}
+ .instagram-profile-stats strong{font-size:15px}
+ .instagram-profile-stats span{font-size:10px}
+ .instagram-profile-bio{font-size:12px}
+ .instagram-profile-actions{gap:7px;margin-top:16px}
+ .instagram-profile-actions button{min-height:37px;font-size:10px!important}
+ .instagram-profile-tabs button{min-height:47px;font-size:9px}
+ .profile-photo-grid{gap:2px!important}
+}
