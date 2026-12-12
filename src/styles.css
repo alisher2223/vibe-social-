@@ -2206,3 +2206,42 @@ button:active{transform:scale(.97)}
  .tg-group-header{margin:0 -12px 10px;border-right:0;border-left:0;border-radius:0}
 }
 @media(prefers-reduced-motion:reduce){.conversation-item,.tg-community-shortcuts button,.tg-groups-page>.groups-list .group-card{transition:none}}
+
+
+/* VIBE Studio — TikTok-inspired profile customization */
+.studio-preview-shade{position:absolute;inset:0;display:flex;align-items:flex-end;gap:12px;padding:15px;background:linear-gradient(180deg,#080b1700 18%,#080b17cc 100%)}
+.studio-preview-avatar{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:2px solid #ffffffa0;border-radius:50%;background:var(--profile-accent,#8b72ff);color:#fff;font-size:18px;font-weight:850}
+.studio-preview-shade>div{display:flex;flex-direction:column;gap:2px;min-width:0;color:white}
+.studio-preview-shade b{font-size:17px;text-shadow:0 2px 8px #0009}
+.studio-preview-shade small{color:#e4e0ef;font-size:10px}
+.studio-preview-shade em{overflow:hidden;color:#f0eafc;font-size:10px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.studio-preview-label{position:absolute;top:10px;right:10px;padding:5px 8px;border:1px solid #ffffff30;border-radius:8px;background:#080b1766;color:#fff;font-size:8px;letter-spacing:.14em}
+.cover-editor-preview{position:relative!important;height:174px!important;min-height:174px;border-radius:17px!important;background-size:cover!important;background-position:center!important;overflow:hidden}
+.cover-editor-preview.cover-theme-aurora{background:radial-gradient(ellipse at 78% 25%,#35c9d866,transparent 38%),linear-gradient(125deg,#28204f,#5b4788 55%,#214d61)}
+.cover-editor-preview.cover-theme-midnight{background:radial-gradient(ellipse at 70% 20%,#7356c866,transparent 40%),linear-gradient(125deg,#080c1c,#171d3c,#44356b)}
+.cover-editor-preview.cover-theme-sunset{background:radial-gradient(ellipse at 75% 20%,#ffd18c88,transparent 35%),linear-gradient(125deg,#713d57,#e4777c,#f0a35e)}
+.cover-editor-preview.cover-theme-forest{background:radial-gradient(ellipse at 70% 20%,#b4d78a66,transparent 40%),linear-gradient(125deg,#173e3c,#397b68,#a0b77b)}
+.cover-editor-preview.cover-theme-mono{background:linear-gradient(125deg,#252735,#666b7d,#aeb2c0)}
+.cover-editor-preview.cover-theme-ocean{background:radial-gradient(ellipse at 70% 20%,#8ff3e866,transparent 38%),linear-gradient(125deg,#143d59,#267c9a,#69c8c4)}
+.studio-control-title{margin:17px 0 9px;color:#a9a2c2;font-size:10px;font-weight:850;letter-spacing:.13em}
+.studio-theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.studio-theme-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:7px;border:1px solid #ffffff15;border-radius:13px;background:#ffffff06;color:#f0edf8;text-align:left;cursor:pointer}
+.studio-theme-option>span{display:block;width:100%;height:43px;border-radius:8px}
+.studio-theme-option.cover-theme-aurora>span{background:linear-gradient(125deg,#28204f,#5b4788,#35a4ad)}
+.studio-theme-option.cover-theme-midnight>span{background:linear-gradient(125deg,#080c1c,#171d3c,#44356b)}
+.studio-theme-option.cover-theme-sunset>span{background:linear-gradient(125deg,#713d57,#e4777c,#f0a35e)}
+.studio-theme-option.cover-theme-forest>span{background:linear-gradient(125deg,#173e3c,#397b68,#a0b77b)}
+.studio-theme-option.cover-theme-mono>span{background:linear-gradient(125deg,#252735,#666b7d,#aeb2c0)}
+.studio-theme-option.cover-theme-ocean>span{background:linear-gradient(125deg,#143d59,#267c9a,#69c8c4)}
+.studio-theme-option b{margin-top:3px;font-size:10px}
+.studio-theme-option small{color:#9693a9;font-size:9px}
+.studio-theme-option.active{border-color:#b49aff;background:#9b82e71a;box-shadow:0 0 0 2px #a78bfa20}
+.studio-color-row{display:flex;flex-wrap:wrap;gap:11px;padding:5px 2px}
+.studio-color-row button{width:31px;height:31px;border:3px solid #252638;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #ffffff35;cursor:pointer}
+.studio-color-row button.active{outline:2px solid #eee7ff;outline-offset:3px;transform:scale(1.08)}
+.studio-layout-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.studio-layout-options button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 5px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff06;color:#aaa8bb;cursor:pointer}
+.studio-layout-options button strong{font-size:22px}
+.studio-layout-options button span{font-size:10px}
+.studio-layout-options button.active{border-color:#a78bfa88;background:#8b72fa20;color:#f0eaff;box-shadow:0 0 0 2px #8b72fa18}
+@media(max-width:600px){.studio-theme-grid{gap:7px}.studio-theme-option{padding:6px}.studio-theme-option>span{height:37px}.cover-editor-preview{height:155px!important;min-height:155px}}
