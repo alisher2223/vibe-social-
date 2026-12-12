@@ -31,6 +31,8 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [posts, setPosts] = useState<Post[]>(demoPosts)
   const [likedPostIds, setLikedPostIds] = useState<string[]>([])
+  const [likeCounts, setLikeCounts] = useState<Record<string, number>>({})
+  const [commentCounts, setCommentCounts] = useState<Record<string, number>>({})
   const [commentPost, setCommentPost] = useState<string | null>(null)
   const [comments, setComments] = useState<CommentRow[]>([])
   const [commentDraft, setCommentDraft] = useState('')
@@ -151,6 +153,20 @@ export default function App() {
       }
       const { data: feed } = await supabase!.from('posts').select('id,user_id,content,image_url,created_at,profiles(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(30)
       if (feed) setPosts(feed as unknown as Post[])
+      const [likesResult, commentsResult] = await Promise.all([
+        supabase!.from('likes').select('post_id'),
+        supabase!.from('comments').select('post_id'),
+      ])
+      if (likesResult.data) {
+        const counts: Record<string, number> = {}
+        likesResult.data.forEach(item => { counts[item.post_id] = (counts[item.post_id] || 0) + 1 })
+        setLikeCounts(counts)
+      }
+      if (commentsResult.data) {
+        const counts: Record<string, number> = {}
+        commentsResult.data.forEach(item => { counts[item.post_id] = (counts[item.post_id] || 0) + 1 })
+        setCommentCounts(counts)
+      }
       const { data: likes } = await supabase!.from('likes').select('post_id').eq('user_id', session.user.id)
       if (likes) setLikedPostIds(likes.map(item => item.post_id))
       const { data: follows } = await supabase!.from('follows').select('following_id').eq('follower_id', session.user.id)
@@ -572,7 +588,7 @@ export default function App() {
 
   const publish = async (event: FormEvent) => {
     event.preventDefault()
-    if (!draft.trim() || busy) return
+    if ((!draft.trim() && !postImage) || busy) return
     if (!session || !supabase) { setNotice('Войдите, чтобы публиковать записи.'); setAuthOpen(true); return }
     if (postImage && (!['image/jpeg','image/png','image/webp','image/gif'].includes(postImage.type) || postImage.size > 10 * 1024 * 1024)) {
       setNotice('Выбери JPG, PNG, WEBP или GIF размером до 10 МБ.')
@@ -610,6 +626,7 @@ export default function App() {
     if (error) setNotice(error.message)
     else {
       setComments(current => [...current, { ...data, profiles: profile ?? undefined }])
+      setCommentCounts(current => ({ ...current, [commentPost]: (current[commentPost] || 0) + 1 }))
       setCommentDraft('')
     }
   }
@@ -638,11 +655,13 @@ export default function App() {
     if (!session || !supabase) { openAuth('login'); return }
     const liked = likedPostIds.includes(postId)
     setLikedPostIds(current => liked ? current.filter(id => id !== postId) : [...current, postId])
+    setLikeCounts(current => ({ ...current, [postId]: Math.max(0, (current[postId] || 0) + (liked ? -1 : 1)) }))
     const result = liked
       ? await supabase.from('likes').delete().eq('post_id', postId).eq('user_id', session.user.id)
       : await supabase.from('likes').insert({ post_id: postId, user_id: session.user.id })
     if (result.error) {
       setLikedPostIds(current => liked ? [...current, postId] : current.filter(id => id !== postId))
+      setLikeCounts(current => ({ ...current, [postId]: Math.max(0, (current[postId] || 0) + (liked ? 1 : -1)) }))
       setNotice(result.error.message)
     }
   }
@@ -705,9 +724,9 @@ export default function App() {
         {activeTab === 'games' && <GamesSection onNotice={setNotice} onOpenGroups={(gameId) => { if (gameId) setGroupGameFilter(gameId); setActiveTab('groups'); void loadGroups() }}/>}
         {activeTab === 'feed' && <>
         <section className="feed-welcome"><div><span className="eyebrow">ТВОЙ МИР · ТВОИ ЛЮДИ</span><h1>Лента</h1><p>Что нового у твоих людей?</p></div><button className="feed-welcome-create" onClick={() => session ? document.querySelector('.composer textarea')?.scrollIntoView({behavior:'smooth',block:'center'}) : openAuth('signup')}><Plus size={18}/><span>Создать пост</span></button></section>
-        <div className="story-strip"><button className="story-add" onClick={() => { setActiveTab('stories'); void loadStories() }}><span><Plus size={20}/></span><small>Моя история</small></button>{stories.slice(0,8).map(story => <button className="story-bubble" key={story.id} onClick={() => setViewingStory(story)}><img src={story.media_url} alt="История" loading="lazy" decoding="async"/><small>{story.profiles?.display_name || 'История'}</small></button>)}<button className="story-more" onClick={() => { setActiveTab('stories'); void loadStories() }}>Все истории</button></div><form className="composer card" onSubmit={publish}><div className="composer-top"><div className="avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Аватар"/> : initials(profile?.display_name || 'V')}</div><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Что у тебя нового?" rows={2} maxLength={3000} aria-label="Текст публикации"/></div><div className="composer-bottom"><label className="subtle-action upload-label"><ImagePlus size={17}/>{postImage ? postImage.name : 'Фото'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e => setPostImage(e.target.files?.[0] || null)} /></label><button className="publish-button" disabled={busy || !draft.trim()}><Send size={15}/> Опубликовать</button></div></form>
+        <div className="story-strip"><button className="story-add" onClick={() => { setActiveTab('stories'); void loadStories() }}><span><Plus size={20}/></span><small>Моя история</small></button>{stories.slice(0,8).map(story => <button className="story-bubble" key={story.id} onClick={() => setViewingStory(story)}><img src={story.media_url} alt="История" loading="lazy" decoding="async"/><small>{story.profiles?.display_name || 'История'}</small></button>)}<button className="story-more" onClick={() => { setActiveTab('stories'); void loadStories() }}>Все истории</button></div><form className="composer card" onSubmit={publish}><div className="composer-top"><div className="avatar">{profile?.avatar_url ? <img src={profile.avatar_url} alt="Аватар"/> : initials(profile?.display_name || 'V')}</div><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Что у тебя нового?" rows={2} maxLength={3000} aria-label="Текст публикации"/></div><div className="composer-bottom"><label className="subtle-action upload-label"><ImagePlus size={17}/>{postImage ? postImage.name : 'Фото'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e => setPostImage(e.target.files?.[0] || null)} /></label><button className="publish-button" disabled={busy || (!draft.trim() && !postImage)}><Send size={15}/> Опубликовать</button></div></form>
         <div className="feed-heading"><div><span className="eyebrow">СЕЙЧАС В VIBE</span><h2>Лента для тебя</h2></div><div className="feed-filter-wrap"><button className="filter-button" onClick={() => setFeedFilterOpen(value => !value)}>{feedFilter === "all" ? "Все публикации" : feedFilter === "following" ? "Подписки" : "Мои публикации"}⌄</button>{feedFilterOpen && <div className="feed-filter-menu"><button className={feedFilter === "all" ? "selected" : ""} onClick={() => { setFeedFilter("all"); setFeedFilterOpen(false) }}>Все публикации</button><button className={feedFilter === "following" ? "selected" : ""} onClick={() => { setFeedFilter("following"); setFeedFilterOpen(false) }}>Подписки</button><button className={feedFilter === "mine" ? "selected" : ""} onClick={() => { setFeedFilter("mine"); setFeedFilterOpen(false) }}>Мои публикации</button></div>}</div></div>
-        {visibleFeedPosts.map(post => <article className="post card" key={post.id}><div className="post-head"><div className="avatar">{post.profiles?.avatar_url ? <img src={post.profiles.avatar_url} alt="Аватар"/> : initials(post.profiles?.display_name)}</div><div className="post-author"><strong>{post.profiles?.display_name || 'Пользователь VIBE'}</strong><span>@{post.profiles?.username || 'user'} · {timeAgo(post.created_at)}</span></div>{session?.user?.id === post.user_id && <button className="more-button" onClick={() => void deletePost(post.id)} title="Удалить публикацию">×</button>}</div><p className="post-content">{post.content}</p>{post.image_url && <img className="post-image" src={post.image_url} alt="Изображение публикации" loading="lazy"/>}<div className="post-actions"><button className={likedPostIds.includes(post.id) ? 'liked' : ''} onClick={() => void toggleLike(post.id)}><Heart size={18} fill={likedPostIds.includes(post.id) ? 'currentColor' : 'none'}/>Нравится</button><button onClick={() => void openComments(post.id)}><MessageCircle size={18}/>Комментировать</button><button onClick={() => void sharePost(post.id)}><Send size={17}/>Поделиться</button></div></article>)}
+        {visibleFeedPosts.map(post => <article className="post card" key={post.id}><div className="post-head"><div className="avatar">{post.profiles?.avatar_url ? <img src={post.profiles.avatar_url} alt="Аватар"/> : initials(post.profiles?.display_name)}</div><div className="post-author"><strong>{post.profiles?.display_name || 'Пользователь VIBE'}</strong><span>@{post.profiles?.username || 'user'} · {timeAgo(post.created_at)}</span></div>{session?.user?.id === post.user_id && <button className="more-button" onClick={() => void deletePost(post.id)} title="Удалить публикацию">×</button>}</div><p className="post-content">{post.content}</p>{post.image_url && <img className="post-image" src={post.image_url} alt="Изображение публикации" loading="lazy"/>}<div className="post-actions"><button className={likedPostIds.includes(post.id) ? 'liked' : ''} onClick={() => void toggleLike(post.id)}><Heart size={18} fill={likedPostIds.includes(post.id) ? 'currentColor' : 'none'}/>Нравится <span className="post-action-count">{likeCounts[post.id] || 0}</span></button><button onClick={() => void openComments(post.id)}><MessageCircle size={18}/>Комментировать <span className="post-action-count">{commentCounts[post.id] || 0}</span></button><button onClick={() => void sharePost(post.id)}><Send size={17}/>Поделиться</button></div></article>)}
         {visibleFeedPosts.length === 0 && <div className="empty-state card">{feedFilter === "following" ? "Пока нет публикаций от тех, на кого ты подписан. Найди людей и подпишись на них." : feedFilter === "mine" ? "Ты ещё не публиковал записи." : "Лента пока пуста. Будь первым, кто поделится моментом!"}</div>}
       </>}
       </section>
