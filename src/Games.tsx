@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { supabase } from './lib/supabase'
 import { Dices, RotateCcw, Users, Crown, Gamepad2, Coins, Search, Eye, EyeOff } from 'lucide-react'
 import ChessGame from './ChessGame'
 
@@ -78,7 +79,8 @@ const roleDeck = (count: number) => {
   for (let i = roles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [roles[i], roles[j]] = [roles[j], roles[i]] }
   return roles
 }
-export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (message: string) => void; onOpenGroups: (gameId?: string) => void }) {
+type OnlineRoom = { id:string; game_id:'tic'|'number'; status:'waiting'|'playing'|'finished'|'cancelled'; host_id:string; guest_id:string|null; invite_code:string; state:Record<string,any>; turn_user_id:string|null; winner_id:string|null }
+export default function GamesSection({ onNotice, onOpenGroups, userId, displayName }: { onNotice: (message: string) => void; onOpenGroups: (gameId?: string) => void; userId?: string; displayName?: string }) {
   const [game, setGame] = useState<Game>('bottle')
   const [namesText, setNamesText] = useState('Игрок 1, Игрок 2, Игрок 3, Игрок 4')
   const [newName, setNewName] = useState('')
@@ -102,6 +104,59 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
   const [memoryDone, setMemoryDone] = useState<number[]>([])
   const [catalogSearch, setCatalogSearch] = useState('')
   const [category, setCategory] = useState('Все')
+  const [onlineRoom, setOnlineRoom] = useState<OnlineRoom|null>(null)
+  const [onlineCode, setOnlineCode] = useState('')
+  const [onlineGuess, setOnlineGuess] = useState('')
+  const [onlineBusy, setOnlineBusy] = useState(false)
+  const [onlineMessage, setOnlineMessage] = useState('')
+  useEffect(() => {
+    if (!supabase || !onlineRoom?.id) return
+    const channel = supabase.channel('vibe-game-room-'+onlineRoom.id)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'game_rooms', filter: 'id=eq.'+onlineRoom.id }, payload => {
+        if (payload.new && (payload.new as OnlineRoom).id) setOnlineRoom(payload.new as OnlineRoom)
+      })
+      .subscribe()
+    return () => { void supabase?.removeChannel(channel) }
+  }, [onlineRoom?.id])
+  const createOnlineRoom = async () => {
+    if (!supabase || !userId) { onNotice('Войди в аккаунт, чтобы играть онлайн.'); return }
+    setOnlineBusy(true); setOnlineMessage('')
+    const { data, error } = await supabase.rpc('vibe_create_game_room', { p_game_id: game })
+    setOnlineBusy(false)
+    if (error) { onNotice(error.message); return }
+    setOnlineRoom(data as OnlineRoom); setOnlineMessage('Комната создана. Отправь код другу.')
+  }
+  const joinOnlineRoom = async () => {
+    if (!supabase || !userId) { onNotice('Войди в аккаунт, чтобы играть онлайн.'); return }
+    if (!onlineCode.trim()) { onNotice('Введи код комнаты.'); return }
+    setOnlineBusy(true); setOnlineMessage('')
+    const { data, error } = await supabase.rpc('vibe_join_game_room', { p_invite_code: onlineCode.trim().toUpperCase() })
+    setOnlineBusy(false)
+    if (error) { onNotice(error.message); return }
+    setOnlineRoom(data as OnlineRoom); setOnlineMessage('Ты присоединился к игре!')
+  }
+  const sendOnlineMove = async (move: Record<string,number>) => {
+    if (!supabase || !onlineRoom) return
+    setOnlineBusy(true)
+    const { data, error } = await supabase.rpc('vibe_make_game_move', { p_room_id: onlineRoom.id, p_move: move })
+    setOnlineBusy(false)
+    if (error) { onNotice(error.message); return }
+    setOnlineRoom(data as OnlineRoom); setOnlineGuess('')
+  }
+  const leaveOnlineRoom = async () => {
+    if (!supabase || !onlineRoom) { setOnlineRoom(null); return }
+    setOnlineBusy(true)
+    const { error } = await supabase.rpc('vibe_leave_game_room', { p_room_id: onlineRoom.id })
+    setOnlineBusy(false)
+    if (error) onNotice(error.message)
+    setOnlineRoom(null); setOnlineMessage('')
+  }
+  const copyInviteCode = async () => {
+    if (!onlineRoom) return
+    try { await navigator.clipboard.writeText(onlineRoom.invite_code); setOnlineMessage('Код скопирован — отправь его другу.') }
+    catch { setOnlineMessage('Код комнаты: '+onlineRoom.invite_code) }
+  }
+
   const names = useMemo(() => {
     const seen = new Set<string>()
     return namesText.split(',').map(x => x.trim()).filter(x => {
@@ -151,14 +206,32 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
     <div className="game-catalog-tools"><label className="game-search"><Search size={15}/><input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="Найти игру…"/></label><div className="game-categories">{['Все','Онлайн','Компания','Дуэль','Быстрая'].map(item=><button key={item} className={category===item?'active':''} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
     <div className="game-discovery-list">{filteredGames.map(item=><button type="button" key={item.id} className={game===item.id?'game-discovery-item selected':'game-discovery-item'} onClick={()=>changeGame(item.id)}><span className="game-discovery-art">{gameCovers[item.id] ? <img src={gameCovers[item.id]} alt={item.title + " official game artwork"} loading="lazy" decoding="async"/> : <span className="game-wordmark">{item.title}</span>}</span><span className="game-discovery-copy"><small>{item.category === 'Онлайн' ? 'ПОИСК КОМАНДЫ' : item.category.toUpperCase()}</small><strong>{item.title}</strong><span>{item.description}</span></span><span className="game-discovery-action">{game===item.id?'Выбрано':'Открыть'} <span>›</span></span></button>)}</div>
     {filteredGames.length===0&&<div className="empty-state card">Игры не найдены. Попробуй другое название.</div>}
+
+    {(game==='tic'||game==='number')&&<section className="online-game-panel card">
+      <div className="game-card-head"><Users/><div><h3>Играть с человеком онлайн</h3><p>{game==='tic'?'Создай комнату и пригласи друга по коду. Ходы синхронизируются между аккаунтами.':'Соревнуйтесь: игроки по очереди угадывают секретное число. Ответ хранится на сервере.'}</p></div></div>
+      {!onlineRoom ? <div className="online-game-actions">
+        <button className="publish-button" onClick={createOnlineRoom} disabled={onlineBusy||!userId}>{onlineBusy?'Создаём…':'Создать комнату'}</button>
+        <div className="online-join-row"><input value={onlineCode} onChange={e=>setOnlineCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8))} placeholder="Код приглашения" maxLength={8}/><button className="outline-button" onClick={joinOnlineRoom} disabled={onlineBusy||!userId||onlineCode.trim().length<6}>Войти</button></div>
+        {!userId&&<small>Для онлайн-игры сначала войди в аккаунт VIBE.</small>}
+      </div> : <div className="online-room">
+        <div className="online-room-top"><span className="online-room-code">Код: <b>{onlineRoom.invite_code}</b></span><button className="outline-button" onClick={copyInviteCode}>Копировать</button></div>
+        <div className="online-room-status">{onlineRoom.status==='waiting'?'Ждём второго игрока…':onlineRoom.status==='playing'?'Игра идёт':onlineRoom.status==='finished'?'Игра завершена':'Комната закрыта'}</div>
+        {onlineRoom.status==='waiting'&&<p>Отправь код другу. Он должен открыть VIBE → Игры → {game==='tic'?'Крестики-нолики':'Угадай число'} и ввести код.</p>}
+        {onlineRoom.status==='playing'&&game==='tic'&&<><div className="tic-scoreboard"><span>❌ {onlineRoom.host_id===userId?(displayName||'Ты'):'Игрок 1'}</span><span>⭕ {onlineRoom.guest_id===userId?(displayName||'Ты'):'Игрок 2'}</span></div><div className="tic-board">{(onlineRoom.state.board||Array(9).fill('')).map((cell:string,i:number)=><button key={i} disabled={Boolean(cell)||onlineRoom.turn_user_id!==userId||onlineBusy} onClick={()=>sendOnlineMove({index:i})}>{cell}</button>)}</div><strong className="game-status">{onlineRoom.turn_user_id===userId?'Твой ход': 'Ход соперника'}</strong></>}
+        {onlineRoom.status==='playing'&&game==='number'&&<><div className="quick-game-result">{onlineRoom.state.last_guess ? 'Последняя попытка: '+onlineRoom.state.last_guess+' · '+(onlineRoom.state.hint==='higher'?'Нужно больше ↑':onlineRoom.state.hint==='lower'?'Нужно меньше ↓':'') : 'Число загадано. Начинайте угадывать по очереди.'}</div><div className="online-join-row"><input type="number" min="1" max="100" value={onlineGuess} onChange={e=>setOnlineGuess(e.target.value)} placeholder="Число от 1 до 100"/><button className="publish-button" disabled={onlineBusy||onlineRoom.turn_user_id!==userId||!onlineGuess||Number(onlineGuess)<1||Number(onlineGuess)>100} onClick={()=>sendOnlineMove({guess:Number(onlineGuess)})}>Угадать</button></div><small>{onlineRoom.turn_user_id===userId?'Твой ход':'Сейчас ход соперника'}</small></>}
+        {onlineRoom.status==='finished'&&<strong className="game-status">{onlineRoom.winner_id===userId?'Ты победил!':onlineRoom.winner_id?'Победил соперник':'Ничья!'}</strong>}
+        <div className="game-controls"><button className="outline-button" onClick={leaveOnlineRoom} disabled={onlineBusy}>Выйти из комнаты</button></div>
+      </div>}
+      {onlineMessage&&<small>{onlineMessage}</small>}
+    </section>}
     <section className="game-card card">
       {game==='bottle' && <><div className="game-card-head"><Dices/><div><h3>Бутылочка</h3><p>Добавь участников — VIBE выберет случайного игрока.</p></div></div><div className="game-player-editor"><label>Список игроков</label><div className="game-add-player"><input value={newName} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addPlayer()}}} placeholder="Имя нового игрока" maxLength={32}/><button className="outline-button" onClick={addPlayer} disabled={!newName.trim()}>Добавить</button></div><div className="game-player-chips">{names.map(name=><button key={name} onClick={()=>removePlayer(name)} title="Убрать игрока">{name} ×</button>)}</div><small>{names.length}/20 игроков · нажми на имя, чтобы убрать</small></div><div className="bottle-stage"><div className="bottle-icon">🍾</div>{bottleResult ? <strong>Выбран: {bottleResult}</strong> : <span>Кто следующий?</span>}</div><button className="publish-button" onClick={spinBottle} disabled={names.length<2}><Dices size={16}/> Крутить бутылочку</button>{bottleHistory.length>0&&<div className="game-history"><strong>Последние результаты</strong>{bottleHistory.map((name,i)=><span key={i}>{name}</span>)}</div>}</>}
-      {game==='tic' && <><div className="game-card-head"><Gamepad2/><div><h3>Крестики-нолики</h3><p>Два игрока на одном устройстве.</p></div></div><div className="tic-scoreboard"><span>❌ X: {score.X}</span><span>⭕ O: {score.O}</span><span>Ничьи: {score.draw}</span></div><div className="tic-board">{cells.map((cell,i)=><button key={i} aria-label={'Клетка '+(i+1)+(cell?', '+cell:' пустая')} disabled={Boolean(cell)||Boolean(winner)} onClick={()=>playCell(i)}>{cell}</button>)}</div><strong className="game-status">{winner ? winner==='draw'?'Ничья!':'Победил '+winner : 'Ход игрока '+turn}</strong><div className="game-controls"><button className="outline-button" onClick={resetTic}><RotateCcw size={15}/> Следующий раунд</button><button className="outline-button" onClick={()=>{resetTic();setScore({X:0,O:0,draw:0})}}>Сбросить счёт</button></div></>}
+      {game==='tic' && <><div className="game-card-head"><Gamepad2/><div><h3>Крестики-нолики</h3><p>Локальная игра на одном устройстве. Для игры с другом создай онлайн-комнату выше.</p></div></div><div className="tic-scoreboard"><span>❌ X: {score.X}</span><span>⭕ O: {score.O}</span><span>Ничьи: {score.draw}</span></div><div className="tic-board">{cells.map((cell,i)=><button key={i} aria-label={'Клетка '+(i+1)+(cell?', '+cell:' пустая')} disabled={Boolean(cell)||Boolean(winner)} onClick={()=>playCell(i)}>{cell}</button>)}</div><strong className="game-status">{winner ? winner==='draw'?'Ничья!':'Победил '+winner : 'Ход игрока '+turn}</strong><div className="game-controls"><button className="outline-button" onClick={resetTic}><RotateCcw size={15}/> Следующий раунд</button><button className="outline-button" onClick={()=>{resetTic();setScore({X:0,O:0,draw:0})}}>Сбросить счёт</button></div></>}
       {game==='mafia' && <><div className="game-card-head"><Crown/><div><h3>Мафия</h3><p>Роли открываются по одному игроку — не показывай экран всем сразу.</p></div></div><div className="game-player-editor"><label>Игроки — через запятую</label><textarea value={namesText} onChange={e=>{setNamesText(e.target.value);setMafiaStarted(false);setRevealedRole(null)}} rows={3} maxLength={700}/><small>{names.length} уникальных игроков · максимум 20</small></div><button className="publish-button" onClick={startMafia}>Перемешать и раздать роли</button>{mafiaStarted&&<div className="mafia-list">{names.map((name,i)=><div key={name+i}><strong>{name}</strong>{revealedPlayers.includes(i)?<span>Роль уже просмотрена</span>:revealedRole===i?<span>{roles[i]}</span>:<button className="outline-button" disabled={revealedRole!==null} onClick={()=>setRevealedRole(i)}><Eye size={13}/> Посмотреть роль</button>}</div>)}</div>}{revealedRole!==null&&<div className="mafia-reveal"><strong>{names[revealedRole]}</strong><span>{roles[revealedRole]}</span><button className="outline-button" onClick={()=>{setRevealedPlayers(v=>[...v,revealedRole]);setRevealedRole(null)}}><EyeOff size={14}/> Скрыть роль и передать телефон</button></div>}</>}
       {game==='coin'&&<><div className="game-card-head"><Coins/><div><h3>Монетка</h3><p>Быстрый честный выбор между двумя вариантами.</p></div></div><div className="quick-game-result">{coinResult||'🪙'}</div><button className="publish-button" onClick={()=>setCoinResult(Math.random()<.5?'Орёл 🦅':'Решка 🌙')}><Coins size={16}/> Подбросить монетку</button></>}
       {game==='dice'&&<><div className="game-card-head"><Dices/><div><h3>Кости</h3><p>Брось два кубика и посмотри сумму.</p></div></div><div className="dice-result">{diceResult.length?diceResult.map((n,i)=><span key={i}>{['⚀','⚁','⚂','⚃','⚄','⚅'][n-1]}</span>):'🎲 🎲'}</div>{diceResult.length>0&&<strong className="game-status">Сумма: {diceResult.reduce((a,b)=>a+b,0)}</strong>}<button className="publish-button" onClick={()=>setDiceResult([1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)])}><Dices size={16}/> Бросить кости</button></>}
       {game==='rps'&&<><div className="game-card-head"><Gamepad2/><div><h3>Камень, ножницы, бумага</h3><p>Выбери ход и сыграй против VIBE.</p></div></div><div className="rps-choices">{[['Камень','✊'],['Ножницы','✌️'],['Бумага','✋']].map(([label,emoji])=><button className="outline-button" key={label} onClick={()=>{const choices=['Камень','Ножницы','Бумага'];const bot=choices[Math.floor(Math.random()*3)];const win=label===bot?'Ничья':(label==='Камень'&&bot==='Ножницы')||(label==='Ножницы'&&bot==='Бумага')||(label==='Бумага'&&bot==='Камень')?'Ты победил!':'Победил VIBE';setRpsResult(`${emoji} ${label} · 🤖 ${bot} — ${win}`)}}><span>{emoji}</span>{label}</button>)}</div>{rpsResult&&<div className="quick-game-result">{rpsResult}</div>}</>}
-      {game==='number'&&<><div className="game-card-head"><Coins/><div><h3>Угадай число</h3><p>Я загадал число от 1 до 100. Попробуй найти его.</p></div></div><div className="quick-game-result">{numberHint}</div><div className="game-add-player"><input type="number" min="1" max="100" value={numberGuess} onChange={e=>setNumberGuess(e.target.value)} placeholder="Твоё число"/><button className="publish-button" onClick={guessNumber}>Проверить</button><button className="outline-button" onClick={resetNumber}>Заново</button></div></>}
+      {game==='number'&&<><div className="game-card-head"><Coins/><div><h3>Угадай число</h3><p>Локальная тренировка против случайного числа. Для дуэли с другом создай онлайн-комнату выше.</p></div></div><div className="quick-game-result">{numberHint}</div><div className="game-add-player"><input type="number" min="1" max="100" value={numberGuess} onChange={e=>setNumberGuess(e.target.value)} placeholder="Твоё число"/><button className="publish-button" onClick={guessNumber}>Проверить</button><button className="outline-button" onClick={resetNumber}>Заново</button></div></>}
       {game==='chess'&&<ChessGame/>}
       {game==='memory'&&<><div className="game-card-head"><Gamepad2/><div><h3>Тренировка памяти</h3><p>Открой карточки и найди 4 пары.</p></div></div><div className="memory-board">{memoryCards.map((emoji,index)=><button key={index} className="memory-card" onClick={()=>flipMemory(index)}>{memoryOpen.includes(index)||memoryDone.includes(index)?emoji:'?'}</button>)}</div><strong className="game-status">Найдено пар: {memoryDone.length/2} / 4</strong><button className="outline-button" onClick={()=>{setMemoryCards(['🍓','🐼','🌙','🎮','🍓','🐼','🌙','🎮'].sort(()=>Math.random()-.5));setMemoryOpen([]);setMemoryDone([])}}><RotateCcw size={15}/> Новая игра</button></>}
       {!['bottle','tic','mafia','coin','dice','rps','number','memory','chess'].includes(game) && <div className="game-community-landing"><div className="game-community-art">{gameCovers[game] ? <img src={gameCovers[game]} alt={gameCatalog.find(item=>item.id===game)?.title || "Обложка игры"} loading="lazy"/> : gameCatalog.find(item=>item.id===game)?.icon || "🎮"}</div><h3>{gameCatalog.find(item=>item.id===game)?.title || 'Игровое сообщество'}</h3><p>{gameCatalog.find(item=>item.id===game)?.description || 'Найди игроков и собери команду.'}</p><button className="publish-button" onClick={()=>onOpenGroups(game)}><Users size={16}/> Найти команду и сообщества</button></div>}
