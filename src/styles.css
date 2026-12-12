@@ -463,3 +463,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .auth-modal select{width:100%;min-height:46px;border:1px solid var(--border-color,#343d60);border-radius:12px;background:#171d32;color:#f4f1ff;padding:0 12px;font:inherit}
 .auth-modal select:focus{outline:2px solid #8b72ff;outline-offset:2px}
 @media(max-width:600px){.profile-page .profile-cover{min-height:145px}.vibe-profile-now-playing,.vibe-profile-pet{padding:12px}.vibe-style-tags{gap:6px}}
+
+
+/* Profile layout presets: each saved layout changes the public page, not just the editor value. */
+.profile-page.profile-layout-visual .profile-cover{min-height:250px;filter:saturate(1.12)}
+.profile-page.profile-layout-visual .profile-page-main{padding:24px 26px 28px}
+.profile-page.profile-layout-visual .vibe-profile-now-playing,
+.profile-page.profile-layout-visual .vibe-profile-pet{border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.14)}
+.profile-page.profile-layout-visual .vibe-style-tags span,
+.profile-page.profile-layout-visual .profile-interest-chip{padding:9px 13px}
+.profile-page.profile-layout-minimal .profile-cover{min-height:112px;filter:saturate(.62)}
+.profile-page.profile-layout-minimal .profile-page-main{max-width:720px;margin:0 auto;padding-top:18px}
+.profile-page.profile-layout-minimal .vibe-profile-now-playing,
+.profile-page.profile-layout-minimal .vibe-profile-pet{background:transparent;box-shadow:none;border-color:var(--profile-accent)}
+.profile-page.profile-layout-minimal .vibe-style-tags span,
+.profile-page.profile-layout-minimal .profile-interest-chip{background:transparent;border-color:var(--profile-accent)}
+@media(max-width:600px){
+ .profile-page.profile-layout-visual .profile-cover{min-height:190px}
+ .profile-page.profile-layout-visual .profile-page-main{padding:18px 15px 22px}
+}
