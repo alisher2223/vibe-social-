@@ -1265,3 +1265,27 @@ body{background:radial-gradient(ellipse at 50% -18%,#2b2850 0,transparent 43%),#
  .message-bubble{max-width:86%!important;font-size:12px!important}
  .chat-compose{padding:9px!important}
 }
+
+
+/* Feed engagement counters */
+.post-action-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  margin-left: .15rem;
+  padding: 0 .35rem;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 999px;
+  color: var(--muted, #9da3ba);
+  background: rgba(255,255,255,.045);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.post-actions button.liked .post-action-count {
+  color: #e7a1e7;
+  border-color: rgba(228,119,199,.25);
+  background: rgba(228,119,199,.10);
+}
