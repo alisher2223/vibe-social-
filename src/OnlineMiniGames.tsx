@@ -53,6 +53,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
  }
  const leave=async()=>{
   if(!room||!supabase)return
+  if(room.status==='finished'){setRoom(null);return}
   setBusy(true)
   const {error}=await supabase.rpc('vibe_leave_game_room',{p_room_id:room.id})
   if(error)onNotice(error.message);else{setRoom(null);onNotice('Ты вышел из игровой комнаты.')}
