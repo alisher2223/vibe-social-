@@ -557,14 +557,6 @@ export default function App() {
     setBusy(false)
   }
 
-  const resetPassword = async () => {
-    if (!supabase || !email.trim()) { setNotice('Сначала укажи электронную почту.'); return }
-    setBusy(true)
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + window.location.pathname })
-    setNotice(error ? error.message : 'Ссылка для восстановления отправлена на почту, если адрес зарегистрирован.')
-    setBusy(false)
-  }
-
   const publish = async (event: FormEvent) => {
     event.preventDefault()
     if (!draft.trim() || busy) return
