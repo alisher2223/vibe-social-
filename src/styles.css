@@ -262,3 +262,23 @@ body{background:radial-gradient(ellipse at 50% -24%,#1d2b49 0,transparent 44%),#
 .top-section-nav{gap:3px}.top-section-nav button{white-space:nowrap}.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.mobile-nav button{min-width:0}.mobile-nav button span{font-size:9px}@media(max-width:390px){.mobile-nav button span{font-size:8px}.mobile-nav button svg{width:18px;height:18px}}
 
 @media(max-width:680px){.mobile-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-content:stretch;padding-left:5px;padding-right:5px}.mobile-nav button{flex:initial}}
+
+/* VIBE polish pass: consistent spacing, luminous surfaces and animated store */
+.settings-modal{max-width:460px;max-height:min(82vh,720px);overflow:auto}
+.settings-action{width:100%;justify-content:flex-start;margin:8px 0;padding:13px 14px!important;border-radius:13px!important}
+.settings-theme{display:grid;gap:7px;margin:14px 0;padding:15px;border:1px solid #45416f;border-radius:14px;background:linear-gradient(135deg,#25294b,#302343)}
+.settings-theme span{font-size:10px;letter-spacing:1.3px;color:#a99cf4;text-transform:uppercase;font-weight:800}
+.settings-theme strong{font-size:15px;color:#f2edff}
+.settings-theme small{font-size:11px;line-height:1.55;color:#b9bdd4}
+.settings-action.danger-action{color:#f1a6b9!important;border-color:#70445a!important;background:#352237!important}
+.store-item{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.store-item:hover{transform:translateY(-4px);border-color:#8b72ff!important;box-shadow:0 14px 34px #080b1d88}
+.store-item-art{position:relative;overflow:hidden}
+.store-item-art:after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 35%,#ffffff20 48%,transparent 60%);transform:translateX(-65%);animation:vibe-shimmer 4s ease-in-out infinite;pointer-events:none}
+.store-item-art span{display:inline-block;animation:vibe-float 3s ease-in-out infinite}
+.store-gift-image{filter:drop-shadow(0 8px 18px #8b72ff66)}
+@keyframes vibe-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes vibe-shimmer{0%,65%,100%{transform:translateX(-75%)}85%{transform:translateX(75%)}}
+.wallet-transaction{transition:background .2s ease}
+.wallet-transaction:hover{background:#ffffff08}
+@media(prefers-reduced-motion:reduce){.store-item,.store-item-art span,.store-item-art:after{animation:none!important;transition:none!important}}
