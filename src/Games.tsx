@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Dices, RotateCcw, Users, Crown, Gamepad2, Coins, Search, Eye, EyeOff } from 'lucide-react'
+import ChessGame from './ChessGame'
 
 type Game = string
 const gameCatalog = [
@@ -11,6 +12,7 @@ const gameCatalog = [
   { id: 'rps', title: 'Камень, ножницы, бумага', description: 'Сразись с компьютером', category: 'Дуэль', icon: '✊' },
   { id: 'number', title: 'Угадай число', description: 'Найди число от 1 до 100', category: 'Быстрая', icon: '🔢' },
   { id: 'memory', title: 'Память', description: 'Найди все одинаковые пары', category: 'Дуэль', icon: '🧠' },
+  { id: 'chess', title: 'Шахматы', description: 'Полноценная партия по официальным правилам', category: 'Дуэль', icon: '♟️' },
   { id: 'cs2', title: 'Counter-Strike 2', description: 'Тактика, рейтинговые матчи и поиск команды', category: 'Онлайн', icon: '🎯' },
   { id: 'dota2', title: 'Dota 2', description: 'Собери команду и найди напарников', category: 'Онлайн', icon: '🛡️' },
   { id: 'valorant', title: 'VALORANT', description: 'Тактический шутер и командная игра', category: 'Онлайн', icon: '⚡' },
@@ -157,10 +159,10 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
       {game==='dice'&&<><div className="game-card-head"><Dices/><div><h3>Кости</h3><p>Брось два кубика и посмотри сумму.</p></div></div><div className="dice-result">{diceResult.length?diceResult.map((n,i)=><span key={i}>{['⚀','⚁','⚂','⚃','⚄','⚅'][n-1]}</span>):'🎲 🎲'}</div>{diceResult.length>0&&<strong className="game-status">Сумма: {diceResult.reduce((a,b)=>a+b,0)}</strong>}<button className="publish-button" onClick={()=>setDiceResult([1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)])}><Dices size={16}/> Бросить кости</button></>}
       {game==='rps'&&<><div className="game-card-head"><Gamepad2/><div><h3>Камень, ножницы, бумага</h3><p>Выбери ход и сыграй против VIBE.</p></div></div><div className="rps-choices">{[['Камень','✊'],['Ножницы','✌️'],['Бумага','✋']].map(([label,emoji])=><button className="outline-button" key={label} onClick={()=>{const choices=['Камень','Ножницы','Бумага'];const bot=choices[Math.floor(Math.random()*3)];const win=label===bot?'Ничья':(label==='Камень'&&bot==='Ножницы')||(label==='Ножницы'&&bot==='Бумага')||(label==='Бумага'&&bot==='Камень')?'Ты победил!':'Победил VIBE';setRpsResult(`${emoji} ${label} · 🤖 ${bot} — ${win}`)}}><span>{emoji}</span>{label}</button>)}</div>{rpsResult&&<div className="quick-game-result">{rpsResult}</div>}</>}
       {game==='number'&&<><div className="game-card-head"><Coins/><div><h3>Угадай число</h3><p>Я загадал число от 1 до 100. Попробуй найти его.</p></div></div><div className="quick-game-result">{numberHint}</div><div className="game-add-player"><input type="number" min="1" max="100" value={numberGuess} onChange={e=>setNumberGuess(e.target.value)} placeholder="Твоё число"/><button className="publish-button" onClick={guessNumber}>Проверить</button><button className="outline-button" onClick={resetNumber}>Заново</button></div></>}
+      {game==='chess'&&<ChessGame/>}
       {game==='memory'&&<><div className="game-card-head"><Gamepad2/><div><h3>Тренировка памяти</h3><p>Открой карточки и найди 4 пары.</p></div></div><div className="memory-board">{memoryCards.map((emoji,index)=><button key={index} className="memory-card" onClick={()=>flipMemory(index)}>{memoryOpen.includes(index)||memoryDone.includes(index)?emoji:'?'}</button>)}</div><strong className="game-status">Найдено пар: {memoryDone.length/2} / 4</strong><button className="outline-button" onClick={()=>{setMemoryCards(['🍓','🐼','🌙','🎮','🍓','🐼','🌙','🎮'].sort(()=>Math.random()-.5));setMemoryOpen([]);setMemoryDone([])}}><RotateCcw size={15}/> Новая игра</button></>}
-      {!['bottle','tic','mafia','coin','dice','rps','number','memory'].includes(game) && <div className="game-community-landing"><div className="game-community-art">{gameCovers[game] ? <img src={gameCovers[game]} alt={gameCatalog.find(item=>item.id===game)?.title || "Обложка игры"} loading="lazy"/> : gameCatalog.find(item=>item.id===game)?.icon || "🎮"}</div><h3>{gameCatalog.find(item=>item.id===game)?.title || 'Игровое сообщество'}</h3><p>{gameCatalog.find(item=>item.id===game)?.description || 'Найди игроков и собери команду.'}</p><button className="publish-button" onClick={()=>onOpenGroups(game)}><Users size={16}/> Найти команду и сообщества</button></div>}
+      {!['bottle','tic','mafia','coin','dice','rps','number','memory','chess'].includes(game) && <div className="game-community-landing"><div className="game-community-art">{gameCovers[game] ? <img src={gameCovers[game]} alt={gameCatalog.find(item=>item.id===game)?.title || "Обложка игры"} loading="lazy"/> : gameCatalog.find(item=>item.id===game)?.icon || "🎮"}</div><h3>{gameCatalog.find(item=>item.id===game)?.title || 'Игровое сообщество'}</h3><p>{gameCatalog.find(item=>item.id===game)?.description || 'Найди игроков и собери команду.'}</p><button className="publish-button" onClick={()=>onOpenGroups(game)}><Users size={16}/> Найти команду и сообщества</button></div>}
     </section>
-    <a className="chess-link card" href="https://lichess.org" target="_blank" rel="noreferrer"><span>♟️</span><div><strong>Шахматы онлайн</strong><small>Играй с друзьями или соперниками на Lichess</small></div><span>↗</span></a>
     <p className="store-footnote">Мини-игры работают прямо в VIBE. Игровые сообщества помогают найти команду; полноценные сетевые матчи и голосовые комнаты — отдельный следующий этап.</p>
   </section>
 }
