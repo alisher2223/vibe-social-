@@ -258,3 +258,5 @@ body{background:radial-gradient(ellipse at 50% -24%,#1d2b49 0,transparent 44%),#
 .dating-interest-tags span{padding:4px 7px;border:1px solid #514b7d;border-radius:999px;background:#282747;color:#d4ccff;font-size:9px}
 .dating-profile-card .safety-action{grid-column:span 1}
 @media(max-width:520px){.people-list:has(.dating-profile-card){grid-template-columns:1fr}.dating-profile-card{min-height:0}.dating-profile-card>.avatar{width:60px;height:60px}.dating-profile-card .person-buttons{grid-template-columns:1fr 1fr}}
+
+.top-section-nav{gap:3px}.top-section-nav button{white-space:nowrap}.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.mobile-nav button{min-width:0}.mobile-nav button span{font-size:9px}@media(max-width:390px){.mobile-nav button span{font-size:8px}.mobile-nav button svg{width:18px;height:18px}}
