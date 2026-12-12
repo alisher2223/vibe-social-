@@ -31,7 +31,10 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
     const existing = peersRef.current.get(peerId)
     if (existing) return existing
     const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] })
-    streamRef.current?.getTracks().forEach(track => pc.addTrack(track, streamRef.current!))
+    streamRef.current?.getAudioTracks().forEach(track => pc.addTrack(track, streamRef.current!))
+    const videoTransceiver = pc.addTransceiver('video', { direction: 'sendrecv' })
+    const localVideoTrack = streamRef.current?.getVideoTracks()[0]
+    if (localVideoTrack) void videoTransceiver.sender.replaceTrack(localVideoTrack)
     pc.onicecandidate = event => { if (event.candidate) sendSignal('ice', { to: peerId, candidate: event.candidate.toJSON() }) }
     pc.ontrack = event => {
       const stream = event.streams[0]
@@ -167,7 +170,10 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
       const camera = await navigator.mediaDevices.getUserMedia({ video: true })
       const track = camera.getVideoTracks()[0]
       streamRef.current.addTrack(track)
-      peersRef.current.forEach(pc => pc.addTrack(track, streamRef.current!))
+      await Promise.all([...peersRef.current.values()].map(async pc => {
+        const videoSender = pc.getTransceivers().find(transceiver => transceiver.receiver.track.kind === 'video')?.sender
+        if (videoSender) await videoSender.replaceTrack(track)
+      }))
       if (localVideo.current) localVideo.current.srcObject = streamRef.current
       setVideoOn(true)
     } catch { setError('Не удалось включить камеру. Проверь разрешение браузера.') }
