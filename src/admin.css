@@ -30,3 +30,13 @@ td small,.admin-long{color:#A0AEC4}
 .admin-alert{background:#392B23;border-color:#72553B;color:#F2D2A6}
 .admin-back-link{color:#B6C6FF}
 @media(max-width:800px){.admin-sidebar{background:#101A2A}}
+
+.admin-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.admin-settings-grid article{padding:22px;border:1px solid #33425f;border-radius:18px;background:linear-gradient(145deg,#1b2942,#141f31);min-width:0}
+.admin-settings-grid article>span{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9aa9c5;font-weight:800}
+.admin-settings-grid h2{font-size:19px;margin:12px 0 8px;color:#edf2ff}
+.admin-settings-grid p{font-size:13px;line-height:1.65;color:#a8b5cb;min-height:62px}
+.admin-palette{display:flex;gap:8px;margin-top:15px}
+.admin-palette i{width:34px;height:34px;border-radius:10px;border:1px solid #ffffff22}
+.admin-palette i:nth-child(1){background:#101426}.admin-palette i:nth-child(2){background:#8B72FF}.admin-palette i:nth-child(3){background:#35C9D8}.admin-palette i:nth-child(4){background:#E477C7}
+@media(max-width:800px){.admin-settings-grid{grid-template-columns:1fr}}
