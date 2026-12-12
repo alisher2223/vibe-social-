@@ -139,3 +139,7 @@ body{
 .story-tile span{color:#A0AEC4!important}
 .story-view-card{background:#121C2C!important;border:1px solid #34445F!important;color:#EAF0FC!important}
 @media(max-width:680px){.mobile-nav{background:rgba(10,16,29,.98)!important}}
+
+
+/* Game-group discovery */
+.group-game-label{display:grid;gap:7px;color:#b8c5dc;font-size:11px;font-weight:700}.group-game-label select,.group-discovery-tools input,.group-discovery-tools select{width:100%;min-width:0;border:1px solid #34445f;border-radius:10px;background:#0d1726;color:#edf2fc;padding:11px 12px;outline:none}.group-game-label select:focus,.group-discovery-tools input:focus,.group-discovery-tools select:focus{border-color:#829dff;box-shadow:0 0 0 3px #829dff20}.group-discovery-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.55fr);gap:9px;margin:12px 0}.group-game-tag{display:inline-flex;margin:4px 0 8px;padding:5px 9px;border:1px solid #3a4b70;border-radius:999px;background:#1b2942;color:#c3d0ff;font-size:10px;font-weight:700}@media(max-width:520px){.group-discovery-tools{grid-template-columns:1fr}}
