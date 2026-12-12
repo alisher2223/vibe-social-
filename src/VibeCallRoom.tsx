@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { Camera, CameraOff, Headphones, Mic, MicOff, PhoneOff, Send, Users, Video, VideoOff, Volume2 } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
@@ -128,7 +129,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
     if (localVideo.current && streamRef.current) localVideo.current.srcObject = streamRef.current
   }, [joined, videoOn])
 
-  const sendChat = (event: React.FormEvent) => {
+  const sendChat = (event: FormEvent) => {
     event.preventDefault()
     const text = draft.trim()
     if (!text || !joined) return
