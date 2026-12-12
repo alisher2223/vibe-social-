@@ -1,0 +1,6 @@
+-- See the applied migration in Supabase: vibe_online_game_rooms.
+-- This file is the version-controlled migration reference for the online game-room schema.
+-- Tables: public.game_rooms, public.game_room_secrets.
+-- RPCs: vibe_create_game_room, vibe_join_game_room, vibe_make_game_move, vibe_leave_game_room.
+-- RLS restricts room reads to participants; all game mutations run through authenticated,
+-- auth.uid()-validated RPCs. The secret number is kept in a table with no client grants.
