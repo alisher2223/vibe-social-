@@ -88,3 +88,71 @@ body{
 .pet-meter-track i{background:linear-gradient(90deg,var(--vibe-primary),var(--vibe-aqua),var(--vibe-rose))!important}
 .setup-notice{background:#302849!important;border-color:#68528C!important;color:#E5D5FF!important}
 :focus-visible{outline-color:var(--vibe-aqua)!important}
+
+/* VIBE PLAY — online game finder and brain arcade */
+.vibe-online-games,.math-arcade{margin:18px 0;padding:19px;border:1px solid #414876;border-radius:19px;background:radial-gradient(circle at 100% 0,#35C9D822,transparent 32%),linear-gradient(145deg,#202747,#171D35 70%,#272044);box-shadow:0 14px 36px #080B1D55}
+.vibe-online-heading,.math-arcade-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#B9A8FF}
+.vibe-online-heading h3,.math-arcade-head h3{margin:5px 0;font:800 19px Manrope,sans-serif;color:#F5F5FF}
+.vibe-online-heading p,.math-arcade-head p{margin:4px 0 0;color:#AEB7D2;font-size:11px;line-height:1.5}
+.vibe-online-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.vibe-online-game{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:9px;position:relative;min-width:0;text-align:left;padding:11px;border:1px solid #3A4569;border-radius:13px;background:linear-gradient(145deg,#252D4C,#1A223B);color:#F4F5FF;transition:transform .18s,border-color .18s,box-shadow .18s}
+.vibe-online-game:hover{transform:translateY(-2px);border-color:#8B72FF;box-shadow:0 8px 22px #8B72FF22}
+.vibe-online-game-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#8B72FF20;font-size:20px}
+.vibe-online-game strong,.vibe-online-game small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vibe-online-game strong{font-size:11px}.vibe-online-game small{margin-top:4px;font-size:8px;letter-spacing:1px;color:#AEB7D2}
+.vibe-online-game>b{grid-column:1/-1;padding-top:7px;border-top:1px solid #ffffff12;font-size:9px;color:#C8B9FF}
+.vibe-online-game.rose .vibe-online-game-icon{background:#E477C722}.vibe-online-game.cyan .vibe-online-game-icon{background:#35C9D822}.vibe-online-game.gold .vibe-online-game-icon{background:#F2C66B22}.vibe-online-game.green .vibe-online-game-icon{background:#55D6A522}
+.vibe-online-foot{display:flex;align-items:center;gap:8px;margin-top:13px;color:#AEB7D2;font-size:10px;line-height:1.5}
+.math-arcade{margin:0;padding:17px;background:radial-gradient(circle at 92% 3%,#8B72FF2A,transparent 35%),linear-gradient(145deg,#202747,#171D35)}
+.math-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:16px 0}
+.math-mode-tabs button{min-width:0;padding:10px 5px;border:1px solid #3B4568;border-radius:10px;background:#171E36;color:#ADB6D0;font-size:10px;font-weight:700}
+.math-mode-tabs button.active{background:linear-gradient(120deg,#493B83,#275466);border-color:#8B72FF;color:#fff}
+.math-challenge{padding:17px;border:1px solid #414B72;border-radius:15px;background:#151D35;text-align:center}
+.math-score-line{display:flex;justify-content:space-between;color:#AEB7D2;font-size:11px}.math-score-line b{display:flex;align-items:center;gap:5px;color:#F0D49A}
+.math-equation{padding:25px 4px;font:800 clamp(32px,7vw,48px) Manrope,sans-serif;letter-spacing:-1px;color:#F8F5FF}.math-equation span{color:#B9A8FF}
+.math-answer-row{display:flex;gap:8px;align-items:center;justify-content:center}.math-answer-row input{width:min(210px,55%);min-width:0;padding:11px 12px;border:1px solid #3E4B70;border-radius:10px;background:#10172B;color:#fff;outline:none}.math-answer-row input:focus{border-color:#8B72FF;box-shadow:0 0 0 3px #8B72FF20}
+.math-correct{color:#67D9B1;font-size:12px}.math-wrong{color:#F0A1BD;font-size:12px}.math-label{display:block;color:#B9A8FF;font-size:9px;letter-spacing:1.4px;font-weight:800}
+.math-sequence{font-size:clamp(25px,6vw,38px)}.math-challenge>.outline-button{display:inline-flex;margin:10px 4px 0}.math-score-caption{color:#B9A8FF;font-size:11px}
+.beauty-crown{font-size:35px;margin-bottom:5px}.beauty-contest h4{margin:8px 0;color:#F5F5FF;font:800 20px Manrope}.beauty-contest>p{max-width:430px;margin:0 auto 14px;color:#AEB7D2;font-size:11px;line-height:1.6}
+.beauty-number-row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}.beauty-number-row button{aspect-ratio:1;border:1px solid #4B4C80;border-radius:12px;background:#262747;color:#F5F5FF;font-size:16px;font-weight:800}.beauty-number-row button.selected{background:linear-gradient(135deg,#8B72FF,#E477C7);color:#19152B;border-color:#E6B4FF}
+.beauty-results{margin-top:16px;padding:12px;border-radius:12px;background:#10172B;text-align:left}.beauty-results>strong{font-size:12px}.beauty-result-row{display:grid;grid-template-columns:18px 1fr 20px;align-items:center;gap:8px;margin-top:8px;font-size:10px}.beauty-result-row i{height:7px;border-radius:10px;background:#303957;overflow:hidden}.beauty-result-row i b{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#8B72FF,#35C9D8)}.beauty-result-row small{text-align:right;color:#AEB7D2}.beauty-results>p{color:#AEB7D2;font-size:9px;margin:12px 0 0}
+.math-arcade-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;color:#AEB7D2;font-size:10px}.math-arcade-bottom span{display:flex;align-items:center;gap:6px}.math-arcade-bottom button{border:0;background:transparent;color:#B9A8FF;font-size:10px}
+.vibe-party-games .party-game-tile{border-color:#3C456C;background:linear-gradient(145deg,#242B4A,#191F38);border-radius:14px}.vibe-party-games .party-game-tile.active{border-color:#9A83FF;box-shadow:0 0 0 2px #8B72FF24,0 10px 26px #080B1D55}.vibe-party-games .party-play-area{border-color:#414876;background:linear-gradient(145deg,#202747,#171D35);border-radius:18px}
+.vibe-party-games .games-hero{border-color:#61549B;background:radial-gradient(circle at 88% 18%,#35C9D833,transparent 30%),linear-gradient(120deg,#30285B,#252B50 60%,#3B2854)}
+/* Messenger — clearer conversation list, roomy chat and readable bubbles */
+.messenger{grid-template-columns:minmax(230px,290px) minmax(0,1fr)!important;min-height:620px!important;border:1px solid #3A4569!important;border-radius:19px!important;box-shadow:0 18px 42px #080B1D66}
+.conversation-list{background:linear-gradient(180deg,#1B2340,#171D34)!important;border-right:1px solid #3A4569!important;padding:14px!important}
+.conversation-item{min-height:58px!important;padding:10px!important;border:1px solid transparent!important;border-radius:12px!important;font-size:11px!important}
+.conversation-item.selected{background:linear-gradient(110deg,#30285B,#253B59)!important;border-color:#6656A2!important}
+.conversation-item .avatar{width:38px!important;height:38px!important;border-radius:13px!important}
+.chat-window{padding:14px!important;background:radial-gradient(ellipse at 50% 0,#34305D 0,transparent 60%),#171E35!important}
+.chat-room-head{min-height:58px;padding:8px 10px!important;border:1px solid #3A4569!important;border-radius:13px!important;background:#202744!important}
+.chat-messages{gap:12px!important;padding:16px 8px!important;scroll-behavior:smooth}
+.message-bubble{max-width:min(78%,460px)!important;padding:11px 14px!important;border:1px solid #414B70!important;border-radius:15px 15px 15px 5px!important;background:#292F50!important;font-size:13px!important;line-height:1.6!important;box-shadow:0 5px 15px #080B1D30}
+.message-bubble.mine{background:linear-gradient(130deg,#51418B,#315B75)!important;border-color:#7667B8!important;border-radius:15px 15px 5px 15px!important}
+.message-bubble time{color:#C4C9E0!important;font-size:9px!important}
+.chat-compose{gap:9px!important;padding:10px!important;border:1px solid #3A4569!important;border-radius:15px!important;background:#202744!important}
+.chat-compose input{min-height:42px!important;border:1px solid #3A4569!important;border-radius:11px!important;padding:0 13px!important;background:#141A30!important}
+.chat-compose .publish-button{width:43px;height:42px;padding:0!important;border-radius:12px!important}
+.chat-empty-premium{min-height:420px!important;padding:30px!important}
+.chat-empty-illustration{box-shadow:0 0 40px #8B72FF35!important;background:linear-gradient(135deg,#51418B,#315B75)!important}
+/* Dating — profile cards and matching actions */
+.people-mode-switch{padding:6px!important;background:#171E36!important;border:1px solid #3A4569!important;border-radius:14px!important}
+.people-mode-switch button{padding:12px 8px!important;border-radius:10px!important;font-size:11px!important}
+.people-mode-switch button.active{background:linear-gradient(110deg,#51418B,#315B75)!important;box-shadow:0 5px 18px #8B72FF30!important}
+.dating-discovery-head{padding:20px!important;border:1px solid #65548F!important;border-radius:18px!important;box-shadow:0 14px 32px #080B1D55!important}
+.dating-discovery-head strong{font:800 19px Manrope,sans-serif!important;color:#F5F5FF!important}
+.dating-discovery-head small{display:block;margin-top:7px!important;color:#C0C5DC!important;font-size:11px!important;line-height:1.5}
+.dating-discovery-head label{color:#D9D5F2!important;font-size:10px!important}
+.dating-discovery-head select{margin-top:6px!important;padding:9px 11px!important;border:1px solid #5B5487!important;border-radius:10px!important;background:#171D35!important;color:#F5F5FF!important}
+.dating-optin{border:1px solid #454A78!important;border-radius:14px!important;background:linear-gradient(120deg,#242B4A,#20213F)!important}
+.dating-optin strong{font-size:12px!important;color:#F5F5FF!important}.dating-optin span{color:#B4BBD4!important;line-height:1.5}
+.dating-profile-card{position:relative;overflow:hidden;grid-template-columns:72px minmax(0,1fr)!important;gap:13px!important;min-height:0!important;padding:17px!important;border:1px solid #55518A!important;border-radius:17px!important;background:radial-gradient(circle at 100% 0,#E477C72B,transparent 38%),linear-gradient(145deg,#29264F,#202944 65%,#302447)!important;box-shadow:0 12px 26px #080B1D44!important}
+.dating-profile-card>.avatar{width:72px!important;height:72px!important;border:2px solid #B49BFF!important;box-shadow:0 0 0 5px #8B72FF18,0 0 24px #8B72FF22!important}
+.dating-profile-card .person-info strong{font-size:15px!important}.dating-profile-card .person-info p{margin:7px 0!important}
+.dating-profile-card .person-buttons{gap:8px!important;margin-top:6px!important}
+.dating-profile-card .dating-like{background:linear-gradient(110deg,#8B72FF,#E477C7)!important;color:#17152B!important;border:0!important}
+.dating-profile-card .message-user-button{border:1px solid #4C5680!important;background:#202B49!important;color:#E4E7FF!important}
+.dating-profile-card .safety-action{color:#AEB7D2!important}
+.dating-interest-tags span{padding:5px 9px!important;font-size:9px!important}
+@media(max-width:620px){.vibe-online-grid{grid-template-columns:1fr}.vibe-online-game{grid-template-columns:36px minmax(0,1fr)}.math-mode-tabs button{font-size:9px;padding:9px 3px}.math-answer-row{flex-wrap:wrap}.math-answer-row input{width:100%;flex:1}.messenger{grid-template-columns: minmax(94px,34%) minmax(0,1fr)!important;min-height:540px!important}.conversation-list{padding:7px!important}.conversation-item{padding:7px!important;gap:5px!important}.conversation-item .avatar{width:30px!important;height:30px!important}.chat-window{padding:7px!important}.chat-messages{min-height:250px!important;padding:10px 3px!important}.message-bubble{max-width:92%!important;padding:9px 10px!important;font-size:12px!important}.chat-room-head{gap:5px!important;padding:6px!important}.chat-room-head strong{font-size:11px!important}.dating-profile-card{grid-template-columns:58px minmax(0,1fr)!important;padding:13px!important}.dating-profile-card>.avatar{width:58px!important;height:58px!important}.dating-profile-card .person-buttons{grid-template-columns:1fr 1fr!important}.dating-discovery-head{gap:12px!important}.dating-discovery-head strong{font-size:16px!important}}
