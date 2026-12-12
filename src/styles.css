@@ -1217,3 +1217,87 @@ body{background:radial-gradient(ellipse at 8% 0%,#DCECF8 0,transparent 32%),radi
 .pet-xp strong,.pet-meter strong,.pet-actions button svg{color:#287EAF!important}
 .pet-meter-track i{background:linear-gradient(90deg,#3998D2,#43B2C3,#5ABF9E)!important}
 .store-item-art-rc{background:radial-gradient(ellipse at 50% 58%,#DCECF8 0%,#E4F1F8 50%,#F6FAFD 100%)!important}
+
+
+/* VIBE Lavender Sky — light violet with Telegram-like clarity */
+:root{
+  color:#29334F!important;
+  background:#F0EEFF!important;
+  --muted:#7D83A2;
+  --line:#DEDDF4;
+  --panel:#F8F7FF;
+  --accent:#7869E8;
+}
+body{
+  color:#29334F!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,#DDD9FF 0,transparent 34%),
+    radial-gradient(ellipse at 92% 8%,#DCEEFF 0,transparent 30%),
+    #F0EEFF!important;
+}
+.topbar{background:rgba(247,246,255,.92)!important;border-color:#DEDCF4!important}
+.brand{color:#29334F!important}
+.brand-mark,.auth-logo{background:linear-gradient(135deg,#8879F0,#659FEA 65%,#72C8D4)!important;color:#fff!important;box-shadow:0 7px 18px #7869E833!important}
+.brand-dot{color:#8273EA!important}
+.search-box{background:#F8F7FF!important;border-color:#DCDCF2!important}
+.search-box input{color:#29334F!important}
+.login-button,.profile-chip{background:linear-gradient(110deg,#7869E8,#649BE8)!important;color:#fff!important}
+.layout{color:#29334F!important}
+.side-profile{border-color:#DEDDF4!important}
+.side-profile strong,.post-author strong{color:#29334F!important}
+.nav-item{color:#737C9C!important}
+.nav-item.active,.nav-item:hover{background:linear-gradient(100deg,#E3DFFF,#DFEDFF)!important;color:#6659D0!important}
+.sidebar-note{border-color:#D8D4F5!important;background:linear-gradient(140deg,#E7E2FF,#E2F0FF)!important;color:#6659D0!important}
+.sidebar-note strong{color:#41446F!important}.sidebar-note span{color:#73799A!important}
+.welcome-banner{background:linear-gradient(112deg,#7668E8 0%,#777FEA 52%,#62B5DE 100%)!important;box-shadow:0 14px 32px #7869E833!important}
+.welcome-copy .eyebrow{color:#EEEAFE!important}
+.welcome-copy h1,.welcome-copy p{color:#fff!important}
+.welcome-copy h1 em{background:linear-gradient(90deg,#FFF1C5,#E4F5FF)!important;background-clip:text!important;color:transparent!important}
+.welcome-copy button,.publish-button{background:linear-gradient(105deg,#F0EDFF,#DFF1FF)!important;color:#5149A2!important}
+.card,.right-card,.store-item,.pet-skin{background:#F9F8FF!important;border-color:#DFDDF3!important;box-shadow:0 8px 25px rgba(83,76,150,.065)!important}
+.composer textarea,.post-content{color:#333B59!important}
+.composer textarea::placeholder{color:#9298B2!important}
+.composer-bottom,.post-actions{border-color:#E8E6F6!important}
+.post-author span,.right-card p{color:#7F87A4!important}
+.post-actions button{color:#7B83A0!important}
+.post-actions button:hover{color:#7162DF!important}
+.filter-button,.game-selector button{background:#F8F7FF!important;border-color:#DFDDF3!important;color:#66708F!important}
+.right-card h3,.feed-heading h2{color:#303754!important}
+.outline-button{background:#E8E4FF!important;border-color:#D9D3FF!important;color:#6659D0!important}
+.mini-icon,.game-card-head>svg,.group-icon,.notification-avatar{background:#E7E3FF!important;color:#7667E6!important}
+.avatar{background:linear-gradient(135deg,#8879F0,#659FEA 65%,#72C8D4)!important;color:#fff!important}
+.message-bubble{background:#E8EDFF!important;color:#343B5A!important}
+.message-bubble.mine{background:#E2DEFF!important;color:#51489B!important}
+.conversation-item{color:#65708F!important}
+.conversation-item.selected,.conversation-item:hover{background:#E7E3FF!important;color:#6659D0!important}
+.conversation-list{background:#F5F4FF!important;border-color:#DFDDF3!important}
+.auth-modal{background:#F9F8FF!important;border-color:#DFDDF3!important;color:#303754!important}
+.auth-modal input,.auth-modal textarea{background:#F0EFFF!important;border-color:#DEDCF3!important;color:#303754!important}
+.auth-modal label{color:#66708F!important}
+.auth-modal input:focus{border-color:#9488F0!important}
+.auth-modal>p,.auth-switch{color:#7F87A4!important}
+.auth-switch button,.forgot-password{color:#6D60D9!important}
+.auth-switch button.active{background:#E8E4FF!important;color:#6659D0!important}
+.modal-backdrop{background:rgba(47,47,91,.34)!important}
+.mobile-nav{background:rgba(247,246,255,.97)!important;border-top:1px solid #DFDDF3!important}
+.mobile-nav button{color:#8990AA!important}
+.mobile-nav button.mobile-nav-active{color:#6659D0!important;background:#E8E4FF!important}
+.toast{background:#F9F8FF!important;border-color:#DCD7FF!important;color:#303754!important}
+.store-wallet{background:linear-gradient(120deg,#E8E3FF,#E1EEFF,#E3F5F7)!important;border-color:#DCD7F5!important;color:#6659D0!important}
+.store-item-art{background:radial-gradient(circle at 50% 45%,#DDD8FF 0%,#E2EDFF 52%,#F7F7FF 100%)!important}
+.store-shortcut{border-color:#DCD7F5!important;background:#EAE6FF!important;color:#6659D0!important}
+.store-shortcut:hover{border-color:#A69CF0!important;background:#E1DCFF!important}
+.profile-form-divider,.profile-detail-line,.profile-extra>span,.profile-track>span{color:#6D60D9!important}
+.pet-badge{border-color:#DCD7F5!important;color:#6659D0!important;background:#EAE6FF!important}
+.pet-species{border-color:#DFDDF3!important;background:#F5F4FF!important;color:#303754!important}
+.pet-species.selected{border-color:#A69CF0!important;background:#E8E4FF!important;box-shadow:0 0 0 2px #7869E81A!important}
+.pet-hero-avatar{background:radial-gradient(circle,#DDD8FF,#DDEEFF 75%)!important}
+.pet-hero-glow{background:#9A8FF030!important}
+.pet-xp strong,.pet-meter strong,.pet-actions button svg{color:#6D60D9!important}
+.pet-meter-track{background:#E7E6F4!important}
+.pet-meter-track i{background:linear-gradient(90deg,#7869E8,#659FEA,#72C8D4)!important}
+.pet-actions button{border-color:#DFDDF3!important;background:#F1F0FF!important;color:#65708F!important}
+.store-item-art-rc{background:radial-gradient(ellipse at 50% 58%,#DED9FF 0%,#E6EEFF 50%,#F7F7FF 100%)!important}
+.setup-notice{background:#F4F0FF!important;border-color:#DED7F8!important;color:#7462B4!important}
+.toast button{color:#7667D8!important}
+@media(max-width:680px){.mobile-nav{background:rgba(247,246,255,.98)!important}}
