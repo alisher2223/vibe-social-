@@ -766,7 +766,7 @@ export default function App() {
               <button className="ig-like-count" onClick={()=>void openComments(post.id)}>{likeCounts[post.id]||0} отметок «Нравится»</button>
               {post.content&&<p className="ig-caption-preview"><strong>{post.profiles?.username||'user'}</strong> {post.content}</p>}
               {(commentCounts[post.id]||0)>0&&<button className="ig-comments-link" onClick={()=>void openComments(post.id)}>Посмотреть все комментарии ({commentCounts[post.id]})</button>}
-              <form className="ig-quick-comment" onSubmit={e=>{e.preventDefault();void openComments(post.id)}}><input placeholder="Добавить комментарий…" aria-label="Добавить комментарий"/><button type="submit">Открыть</button></form>
+              <form className="ig-quick-comment" onSubmit={async e=>{e.preventDefault();const value=String(new FormData(e.currentTarget).get('comment')||'');await openComments(post.id);setCommentDraft(value)}}><input name="comment" placeholder="Добавить комментарий…" aria-label="Добавить комментарий"/><button type="submit">Открыть</button></form>
             </article>)}
             {visibleFeedPosts.length===0&&<div className="ig-empty"><span>✦</span><h3>Лента пока тихая</h3><p>{feedFilter==='following'?'Подпишись на людей, чтобы видеть их публикации.':'Поделись первым моментом или загляни позже.'}</p><button onClick={()=>feedFilter==='following'?setFeedFilter('all'):document.querySelector('.ig-composer textarea')?.scrollIntoView({behavior:'smooth'})}>{feedFilter==='following'?'Посмотреть все публикации':'Создать публикацию'}</button></div>}
           </div>
