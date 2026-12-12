@@ -1031,3 +1031,69 @@ button,input,textarea{font-family:inherit}
 .store-departments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:18px 0 22px}.store-departments button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:132px;padding:15px;border:1px solid #ffffff13;border-radius:18px;background:linear-gradient(145deg,#202c49,#141e33);color:#f4f5fa;text-align:left}.store-departments button.active{border-color:#a28bff;background:linear-gradient(145deg,#332d61,#1a2b43);box-shadow:0 0 0 1px #8b72ff22}.store-departments button>span{font-size:26px}.store-departments button strong{font-size:13px}.store-departments button small{font-size:10px;line-height:1.35;color:#9eabc5}
 .coin-topup-panel{padding:20px!important;border-radius:20px!important;margin:0 0 18px}.coin-topup-panel h3{margin:7px 0;font-size:21px}.coin-topup-panel>p{color:#aab6d0;font-size:12px;line-height:1.5}.coin-package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.coin-package{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1px solid #ffffff16;border-radius:16px;background:#ffffff06;text-align:center}.coin-package>span{font-size:25px}.coin-package>strong{font-size:21px}.coin-package>small{font-size:9px;color:#a99aff;letter-spacing:1px}.coin-package>b{font-size:11px;color:#c4cce0}.coin-package button{width:100%;padding:8px 4px;border:0;border-radius:9px;background:#ffffff10;color:#8e9bb6;font-size:10px}.coin-package em{font-size:9px;font-style:normal;color:#7f8ba5;line-height:1.3}
 @media(max-width:600px){.settings-grid{grid-template-columns:1fr}.settings-tile{min-height:86px}.settings-store-banner{flex-wrap:wrap}.settings-store-banner>b{width:100%;padding-left:62px}.store-departments{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.store-departments button{min-height:118px;padding:12px}.coin-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* VIBE social-first redesign: Instagram-like feed + Telegram-like messenger */
+.layout{width:min(1280px,96vw)!important;grid-template-columns:220px minmax(0,760px)!important;justify-content:center!important;gap:30px!important;margin:26px auto!important}
+.right-sidebar{display:none!important}
+.feed-column{width:100%;min-width:0}
+.topbar{padding:0 max(3vw,20px)!important}
+.top-section-nav{display:flex;align-items:center;gap:5px}
+.top-section-nav button{border:0;background:transparent;color:#9eacc2;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700}
+.top-section-nav button.active,.top-section-nav button:hover{background:#202d49;color:#e7ecff}
+.welcome-banner{display:none!important}
+.feed-heading h2{font-size:23px!important;letter-spacing:-.5px}
+.composer{padding:18px 20px!important;border-radius:18px!important;margin-bottom:22px!important}
+.composer textarea{font-size:14px!important}
+.post{padding:20px!important;border-radius:18px!important;margin-bottom:16px!important}
+.post-head .avatar{width:44px!important;height:44px!important;border-radius:50%!important}
+.post-author strong{font-size:14px!important}
+.post-author span{font-size:11px!important}
+.post-content{font-size:14px!important;line-height:1.65!important;margin:16px 0!important}
+.post-image{max-height:720px!important;border-radius:13px!important;object-fit:cover!important}
+.post-actions{gap:24px!important;padding-top:14px!important}
+.post-actions button{font-size:12px!important}
+.avatar,.profile-avatar{border-radius:50%!important}
+.profile-page{border-radius:20px!important}
+.profile-cover{height:170px!important}
+.profile-page-main{padding:0 28px 28px!important}
+.profile-avatar{width:104px!important;height:104px!important;margin-top:-52px!important;border-width:5px!important;font-size:32px!important}
+.profile-page-main h2{font-size:25px!important}
+.profile-username{font-size:13px!important}
+.profile-page-main p{font-size:14px!important}
+.messenger{grid-template-columns:280px minmax(0,1fr)!important;min-height:650px!important;border-radius:18px!important}
+.conversation-list{padding:14px!important;gap:7px!important}
+.conversation-item{padding:12px!important;border-radius:12px!important;font-size:13px!important;min-height:58px}
+.conversation-item .avatar{width:42px!important;height:42px!important;border-radius:50%!important}
+.chat-window{padding:18px!important}
+.chat-messages{min-height:460px!important;max-height:calc(100vh - 300px)!important;gap:12px!important;padding:12px!important}
+.message-bubble{max-width:72%!important;padding:11px 15px!important;border-radius:17px 17px 17px 5px!important;font-size:13px!important}
+.message-bubble.mine{border-radius:17px 17px 5px 17px!important}
+@media(max-width:900px){
+ .layout{grid-template-columns:190px minmax(0,1fr)!important;width:96vw!important;gap:16px!important}
+ .top-section-nav{gap:0}.top-section-nav button{padding:9px 8px;font-size:11px}
+ .messenger{grid-template-columns:230px minmax(0,1fr)!important}
+}
+@media(max-width:680px){
+ .topbar{height:58px!important;padding:0 13px!important}
+ .top-section-nav{display:none!important}
+ .layout{display:block!important;width:100%!important;margin:0!important;padding:8px 10px 88px!important}
+ .left-sidebar{display:none!important}
+ .feed-column{width:100%!important}
+ .feed-heading{padding:8px 4px!important}
+ .feed-heading h2{font-size:21px!important}
+ .composer{padding:14px!important;margin-bottom:13px!important}
+ .post{padding:15px!important;margin-bottom:12px!important;border-radius:16px!important}
+ .post-content{font-size:14px!important}
+ .post-image{width:calc(100% + 30px)!important;max-width:none!important;margin:12px -15px!important;max-height:72vh!important;border-radius:0!important}
+ .post-actions{justify-content:space-between!important;gap:6px!important}
+ .post-actions button{font-size:11px!important}
+ .profile-cover{height:130px!important}
+ .profile-page-main{padding:0 17px 20px!important}
+ .profile-avatar{width:88px!important;height:88px!important;margin-top:-44px!important}
+ .messenger{display:flex!important;min-height:calc(100dvh - 150px)!important}
+ .conversation-list{width:100%!important;border:0!important}
+ .chat-window{width:100%!important;min-height:calc(100dvh - 170px)!important}
+ .chat-messages{min-height:calc(100dvh - 330px)!important;max-height:none!important}
+ .conversation-item{font-size:12px!important}
+}
