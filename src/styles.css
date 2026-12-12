@@ -995,3 +995,30 @@ button,input,textarea{font-family:inherit}
 .game-selected-label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 15px;border-bottom:1px solid #ffffff12}
 .game-selected-label strong{font-size:14px;color:#dcd5ff}
 @media(max-width:700px){.messenger{display:flex;height:calc(100dvh - 190px);min-height:460px;border-radius:19px!important}.conversation-list{width:100%;border-right:0}.chat-window{display:none}.messenger:has(.chat-room-head) .conversation-list{display:none}.messenger:has(.chat-room-head) .chat-window{display:flex;width:100%}.chat-app-heading h2{font-size:25px}.chat-app-heading .outline-button{font-size:11px;padding:9px}.chat-room-head{min-height:66px;padding:10px 12px}.chat-messages{padding:16px 12px}.message-bubble{max-width:86%}.chat-compose{margin:0 10px 10px}.games-hero{min-height:190px;padding:21px 18px}.games-hero-art{width:100px;height:110px;flex-basis:100px;border-radius:20px}.games-hero-art i{font-size:48px}.games-hero-art b{letter-spacing:2px}.game-discovery-item{grid-template-columns:76px minmax(0,1fr)!important;gap:11px!important;min-height:92px!important;padding:8px!important}.game-discovery-art{width:76px;height:76px}.game-discovery-copy strong{font-size:14px}.game-discovery-copy>span{font-size:11px}.game-discovery-action{display:none}}
+
+/* Feed and discovery refinements */
+.feed-welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 2px 18px}
+.feed-welcome h1{margin:4px 0 0;font-size:30px;letter-spacing:-1px}
+.feed-welcome p{margin:5px 0 0;color:#9eabc5;font-size:13px}
+.feed-welcome-create{display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #8b72ff66;border-radius:14px;background:#8b72ff1b;color:#e8e2ff;font-size:12px;font-weight:700}
+.story-strip{padding:14px 12px!important;margin-bottom:14px!important;border:1px solid #ffffff0d;border-radius:20px;background:#151f34}
+.story-bubble img,.story-add>span{border:2px solid #9a83ff!important;box-shadow:0 0 0 3px #8b72ff1b}
+.composer{border-radius:20px!important;padding:16px!important}
+.post{overflow:hidden;border-radius:20px!important;margin-bottom:16px!important}
+.post-head{padding:15px 17px 8px}
+.post-content{padding:4px 17px 12px;font-size:14px;line-height:1.65}
+.post-image{display:block;width:100%;max-height:680px;object-fit:cover;background:#0e172a}
+.post-actions{display:flex;justify-content:space-around;gap:6px;padding:11px 8px;border-top:1px solid #ffffff0d}
+.post-actions button{display:flex;align-items:center;gap:7px;padding:9px 10px;border:0;border-radius:12px;background:transparent;color:#b5bed9;font-size:12px}
+.post-actions button:hover{background:#ffffff0a;color:#fff}
+.dating-profile-card{display:grid!important;grid-template-columns:142px minmax(0,1fr)!important;align-items:stretch!important;gap:15px!important;padding:12px!important;border-radius:20px!important;overflow:hidden}
+.dating-profile-card>.avatar{width:142px!important;height:174px!important;border-radius:15px!important;overflow:hidden!important;background:linear-gradient(145deg,#51417c,#263e59)!important;font-size:34px!important}
+.dating-profile-card>.avatar img{width:100%;height:100%;object-fit:cover}
+.dating-profile-card .person-info{align-self:center;min-width:0}
+.dating-profile-card .person-info>strong{font-size:17px}
+.dating-profile-card .person-info>span{display:block;margin-top:4px;color:#a8b4cf;font-size:12px}
+.dating-profile-card .person-info p{font-size:12px;line-height:1.5}
+.dating-profile-card .person-buttons{grid-column:2;display:flex;flex-wrap:wrap;gap:7px;margin-top:-2px}
+.dating-profile-card .person-buttons button{min-height:36px;border-radius:11px!important;font-size:11px}
+.dating-profile-card .safety-action{padding:5px 7px!important;background:transparent!important;color:#8e9bb6!important}
+@media(max-width:600px){.feed-welcome{padding:8px 2px 14px}.feed-welcome h1{font-size:27px}.feed-welcome-create{padding:10px 12px}.dating-profile-card{grid-template-columns:112px minmax(0,1fr)!important;gap:11px!important;padding:9px!important}.dating-profile-card>.avatar{width:112px!important;height:146px!important}.dating-profile-card .person-info>strong{font-size:15px}.dating-profile-card .person-buttons{grid-column:2}.dating-profile-card .person-buttons button{min-height:32px}.post-actions button{font-size:10px;gap:5px;padding:8px 5px}}
