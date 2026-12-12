@@ -1648,3 +1648,71 @@ hr,.divider{border-color:var(--vibe-line)!important;opacity:1}
 .battle-setup h4,.battle-results h4{margin:0;font-size:20px}.battle-setup p,.battle-results p{margin:0;color:#aeb3c6;font-size:12px;line-height:1.6}.battle-setup label{font-size:12px;font-weight:800}.battle-setup textarea{width:100%;min-height:90px;resize:vertical;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0e1427;color:#f5f3ff;font:inherit}.battle-setup small,.battle-turn-card small{font-size:10px;color:#9299ae}.battle-setup .publish-button{justify-self:start;margin-top:5px}
 .battle-topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#b8b0d7}.battle-topline b{color:#d7c9ff}.battle-scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.battle-scoreboard>div,.battle-result-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(255,255,255,.035);font-size:11px}.battle-scoreboard>div.current{border-color:#8b72ff;background:rgba(139,114,255,.16)}.battle-scoreboard b,.battle-result-row b{color:#c7b4ff;font-variant-numeric:tabular-nums}.battle-turn-card{display:grid;gap:12px;padding:18px;border:1px solid rgba(139,114,255,.22);border-radius:17px;background:linear-gradient(145deg,rgba(139,114,255,.1),rgba(53,201,216,.045))}.battle-turn-card h4{margin:0;font-size:23px}.battle-result-row.winner{border-color:#d6b66b;background:rgba(214,182,107,.1)}.battle-result-row.winner span{color:#f0d58f}.battle-results .publish-button{justify-self:start}
 @media(max-width:520px){.battle-scoreboard{grid-template-columns:1fr 1fr}.battle-turn-card{padding:14px}.battle-turn-card h4{font-size:20px}}
+
+
+/* VIBE game visual system — distinct scenes for every mini-game */
+.vibe-party-games .vibe-online-games{margin:22px 0;padding:20px;border:1px solid rgba(154,131,255,.22);border-radius:24px;background:radial-gradient(ellipse at 85% 0,rgba(139,114,255,.14),transparent 42%),linear-gradient(145deg,#111a31,#15172d)}
+.vibe-party-games .vibe-online-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.vibe-party-games .vibe-online-heading h3{margin:5px 0;font-size:20px}
+.vibe-party-games .vibe-online-heading p{margin:0;color:#aab5d0;font-size:12px;line-height:1.5}
+.vibe-party-games .vibe-online-heading>svg{color:#b7a6ff;filter:drop-shadow(0 0 12px #9877ff)}
+.vibe-party-games .vibe-game-tools{display:grid;gap:10px;margin:17px 0}
+.vibe-party-games .vibe-game-search{width:100%;padding:12px 14px;border:1px solid #ffffff18;border-radius:13px;background:#0b1223;color:#fff;font:inherit}
+.vibe-party-games .vibe-game-filters{display:flex;gap:7px;flex-wrap:wrap}
+.vibe-party-games .vibe-game-filters button{padding:8px 13px;border:1px solid #ffffff17;border-radius:99px;background:#ffffff08;color:#bfc5dc;font-size:11px}
+.vibe-party-games .vibe-game-filters button.active{border-color:#9a83ff;background:#8b72ff2c;color:#e8deff}
+.vibe-party-games .vibe-online-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vibe-party-games .vibe-online-game{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0;min-height:150px;padding:10px;overflow:hidden;text-align:left;border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(145deg,#202846,#11192d);color:#f7f5ff;cursor:pointer;isolation:isolate;transition:transform .2s,border-color .2s,box-shadow .2s}
+.vibe-party-games .vibe-online-game:before{position:absolute;z-index:-1;inset:0;content:"";opacity:.9;background:radial-gradient(circle at 80% 12%,var(--game-glow,#8b72ff66),transparent 48%),linear-gradient(135deg,var(--game-wash,#8b72ff22),transparent 70%)}
+.vibe-party-games .vibe-online-game:after{position:absolute;z-index:-1;content:"";width:120px;height:120px;right:-35px;top:-48px;border:1px solid #ffffff22;border-radius:35%;transform:rotate(35deg);box-shadow:0 0 0 12px #ffffff05,0 0 0 25px #ffffff04}
+.vibe-party-games .vibe-online-game:hover{transform:translateY(-3px);border-color:var(--game-glow,#a58aff);box-shadow:0 12px 28px #05091488,0 0 20px var(--game-wash,#8b72ff22)}
+.vibe-party-games .vibe-online-game-art{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:75px;padding:8px 10px;overflow:hidden;border-radius:12px;background:linear-gradient(125deg,var(--game-a,#5743a3),var(--game-b,#17243c));}
+.vibe-party-games .vibe-online-game-art:after{content:"";position:absolute;width:76px;height:76px;right:22px;top:-35px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 9px #ffffff12,0 0 25px #ffffff35}
+.vibe-party-games .vibe-online-game-art i{font-size:clamp(12px,2vw,18px);font-weight:1000;font-style:normal;letter-spacing:.04em;color:#fff;text-shadow:0 3px 14px #0009}
+.vibe-party-games .vibe-online-game-art b{font-size:32px;filter:drop-shadow(0 4px 8px #0008)}
+.vibe-party-games .vibe-online-game-copy{display:grid;gap:4px;min-width:0}
+.vibe-party-games .vibe-online-game-copy strong{font-size:12px;line-height:1.3}
+.vibe-party-games .vibe-online-game-copy small{font-size:9px;letter-spacing:.12em;color:#b8afd9}
+.vibe-party-games .vibe-online-game>b{margin-top:auto;color:#c5b8ff;font-size:10px}
+.vibe-party-games .vibe-online-game.violet{--game-a:#6945c7;--game-b:#171d3b;--game-glow:#9c7aff99;--game-wash:#8b72ff33}
+.vibe-party-games .vibe-online-game.rose{--game-a:#a63e65;--game-b:#281b3e;--game-glow:#ff79b899;--game-wash:#ec579033}
+.vibe-party-games .vibe-online-game.gold{--game-a:#a16a2e;--game-b:#292338;--game-glow:#f5c66e99;--game-wash:#e7a84433}
+.vibe-party-games .vibe-online-game.cyan{--game-a:#167e91;--game-b:#17263f;--game-glow:#48d9e899;--game-wash:#35c9d833}
+.vibe-party-games .vibe-online-game.green{--game-a:#247a5e;--game-b:#17283a;--game-glow:#58d5a099;--game-wash:#36b88733}
+.vibe-party-games .vibe-online-game.online-cs2 .vibe-online-game-art{background:linear-gradient(125deg,#bd6d38,#38251f 55%,#151d2b)}
+.vibe-party-games .vibe-online-game.online-dota2 .vibe-online-game-art{background:linear-gradient(125deg,#a43c37,#321d2c 60%,#111827)}
+.vibe-party-games .vibe-online-game.online-pubg .vibe-online-game-art,.vibe-party-games .vibe-online-game.online-pubgm .vibe-online-game-art{background:linear-gradient(125deg,#d19a38,#60432c 55%,#1c2535)}
+.vibe-party-games .vibe-online-game.online-valorant .vibe-online-game-art{background:linear-gradient(125deg,#d94b60,#49243e 60%,#171b31)}
+.vibe-party-games .vibe-online-game.online-minecraft .vibe-online-game-art{background:linear-gradient(125deg,#4f9c55,#385b45 55%,#182c35)}
+.vibe-party-games .vibe-online-game.online-fortnite .vibe-online-game-art{background:linear-gradient(125deg,#5c75db,#8b55bb 55%,#1b2947)}
+.vibe-party-games .vibe-online-game.online-gta5 .vibe-online-game-art{background:linear-gradient(125deg,#d0a33f,#376d68 55%,#20263a)}
+.vibe-party-games .vibe-online-game.online-apex .vibe-online-game-art{background:linear-gradient(125deg,#c64b4b,#4d293b 55%,#1b2035)}
+.vibe-party-games .vibe-online-game.online-rust .vibe-online-game-art{background:linear-gradient(125deg,#a96d42,#574031 55%,#1c2634)}
+.vibe-party-games .vibe-online-game.online-mlbb .vibe-online-game-art{background:linear-gradient(125deg,#2c82b9,#624bb0 55%,#1b2641)}
+.vibe-party-games .vibe-online-foot{display:flex;align-items:center;gap:8px;margin-top:14px;color:#9faac6;font-size:10px;line-height:1.5}
+.vibe-party-games .vibe-online-foot svg{flex:0 0 auto;color:#9d8bff}
+.vibe-party-games .game-stage{position:relative;overflow:hidden}
+.vibe-party-games .game-scene{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:118px;margin:-2px -2px 4px;padding:16px 18px;overflow:hidden;border:1px solid #ffffff18;border-radius:17px;background:radial-gradient(circle at 80% 25%,var(--scene-glow,#9a7cff66),transparent 35%),linear-gradient(115deg,var(--scene-a,#34265e),var(--scene-b,#152b42));isolation:isolate}
+.vibe-party-games .game-scene:after{position:absolute;z-index:-1;content:"";width:170px;height:170px;right:12%;top:-105px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 15px #ffffff08,0 0 0 32px #ffffff05,0 0 45px var(--scene-glow,#9a7cff55)}
+.vibe-party-games .game-scene>i{font-size:clamp(38px,7vw,58px);font-style:normal;filter:drop-shadow(0 8px 14px #050817aa);animation:vibeGameFloat 3.8s ease-in-out infinite}
+.vibe-party-games .game-scene>div{display:grid;gap:5px;min-width:0;margin-right:auto}
+.vibe-party-games .game-scene small{font-size:8px;letter-spacing:.2em;color:#e1d9ffb8;font-weight:900}
+.vibe-party-games .game-scene strong{font-size:clamp(15px,3vw,21px);line-height:1.2;color:#fff}
+.vibe-party-games .game-scene>b{align-self:flex-end;padding:7px 10px;border:1px solid #ffffff35;border-radius:9px;background:#ffffff12;color:#fff;font-size:9px;letter-spacing:.2em}
+.vibe-party-games .game-scene-orbit{position:absolute;z-index:-1;border:1px solid #ffffff30;border-radius:50%;pointer-events:none}
+.vibe-party-games .game-scene .orbit-one{width:90px;height:90px;right:25px;top:10px}
+.vibe-party-games .game-scene .orbit-two{width:130px;height:130px;right:5px;top:-10px;border-style:dashed;animation:vibeGameSpin 24s linear infinite}
+.vibe-party-games .game-stage-truth{--scene-a:#5a326c;--scene-b:#26334e;--scene-glow:#ed81c8aa}
+.vibe-party-games .game-stage-imposter{--scene-a:#29345f;--scene-b:#121c34;--scene-glow:#7f9dffbb}
+.vibe-party-games .game-stage-borderland{--scene-a:#702e4e;--scene-b:#201e3c;--scene-glow:#ff657caa}
+.vibe-party-games .game-stage-alias{--scene-a:#176d78;--scene-b:#202a50;--scene-glow:#42d9d0aa}
+.vibe-party-games .game-stage-most{--scene-a:#684b85;--scene-b:#25304a;--scene-glow:#d78cffaa}
+.vibe-party-games .game-stage-never{--scene-a:#4b376e;--scene-b:#1c2541;--scene-glow:#b7a0ffbb}
+.vibe-party-games .game-stage-choice{--scene-a:#9b572d;--scene-b:#2a2746;--scene-glow:#ffc16aaa}
+.vibe-party-games .game-stage-spy{--scene-a:#235d68;--scene-b:#17223e;--scene-glow:#5fd8e0aa}
+.vibe-party-games .game-stage-quiz{--scene-a:#3e4c91;--scene-b:#1b2542;--scene-glow:#7f9bffbb}
+.vibe-party-games .game-stage-emoji{--scene-a:#8b4b68;--scene-b:#29264b;--scene-glow:#ff9ab8aa}
+@keyframes vibeGameFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes vibeGameSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.vibe-party-games .vibe-online-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vibe-party-games .vibe-online-games{padding:14px}.vibe-party-games .game-scene{min-height:100px;padding:12px}}
+@media(max-width:390px){.vibe-party-games .vibe-online-game{min-height:135px;padding:8px}.vibe-party-games .vibe-online-game-art{min-height:65px}.vibe-party-games .vibe-online-game-art b{font-size:25px}.vibe-party-games .game-scene>b{display:none}}
