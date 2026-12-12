@@ -15,6 +15,8 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
   const [draft, setDraft] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [incomingCall, setIncomingCall] = useState<{from:string;name:string;video:boolean}|null>(null)
+  const inviteChannelRef = useRef<any>(null)
   const localVideo = useRef<HTMLVideoElement>(null)
   const channelRef = useRef<any>(null)
   const streamRef = useRef<MediaStream | null>(null)
@@ -22,6 +24,20 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
   const remoteStreams = useRef<Map<string, MediaStream>>(new Map())
   const pendingIce = useRef<Map<string, RTCIceCandidateInit[]>>(new Map())
   const [remoteVersion, setRemoteVersion] = useState(0)
+
+  useEffect(() => {
+    if (!supabase) return
+    const inviteChannel = supabase.channel('vibe-call-invites-' + roomId)
+    inviteChannelRef.current = inviteChannel
+    inviteChannel.on('broadcast', { event: 'ring' }, ({ payload }) => {
+      if (payload.from !== userId) setIncomingCall({ from:String(payload.from), name:String(payload.name || 'Тебе'), video:Boolean(payload.video) })
+    })
+    inviteChannel.on('broadcast', { event: 'cancel' }, ({ payload }) => {
+      if (payload.from === incomingCall?.from) setIncomingCall(null)
+    })
+    void inviteChannel.subscribe()
+    return () => { if (inviteChannelRef.current) void supabase.removeChannel(inviteChannelRef.current); inviteChannelRef.current = null }
+  }, [roomId, userId])
 
   const sendSignal = useCallback((event: string, payload: Record<string, unknown>) => {
     void channelRef.current?.send({ type: 'broadcast', event, payload: { ...payload, from: userId } })
@@ -51,6 +67,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
 
   const leave = useCallback(() => {
     sendSignal('leave', {})
+    void inviteChannelRef.current?.send({type:'broadcast',event:'cancel',payload:{from:userId}})
     peersRef.current.forEach(pc => pc.close())
     peersRef.current.clear()
     remoteStreams.current.clear()
@@ -70,6 +87,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo })
       streamRef.current = stream
       if (localVideo.current) localVideo.current.srcObject = stream
+      void inviteChannelRef.current?.send({type:'broadcast',event:'ring',payload:{from:userId,name:displayName,video:withVideo}})
       const channel = supabase.channel('vibe-live-' + roomId, { config: { presence: { key: userId }, broadcast: { self: true } } })
       channelRef.current = channel
       channel.on('presence', { event: 'sync' }, () => {
@@ -181,6 +199,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
 
   return <section className="vibe-call-room card" id="vibe-call-panel">
     <div className="vibe-call-heading"><div><span className="eyebrow">VIBE CALLS</span><h3>{title}</h3><p>{joined ? 'Ты на связи. Можно общаться голосом, с видео и в чате.' : 'Начни аудио- или видеозвонок прямо из переписки.'}</p></div><span className="vibe-call-count"><Users size={14}/>{joined ? participants.length : 'Готово'}</span></div>
+    {incomingCall && !joined && <div className="vibe-incoming-call"><div><b>{incomingCall.name} звонит тебе</b><small>{incomingCall.video ? 'Видеозвонок' : 'Голосовой звонок'}</small></div><button onClick={()=>{const video=incomingCall.video;setIncomingCall(null);void join(video)}}>Принять</button><button className="decline" onClick={()=>{setIncomingCall(null);void inviteChannelRef.current?.send({type:'broadcast',event:'cancel',payload:{from:userId}})}}>Отклонить</button></div>}
     {!joined ? <div className="vibe-call-start"><button disabled={busy || !supabase} onClick={() => void join(false)}><Headphones size={17}/>{busy ? 'Подключаем…' : 'Позвонить'}</button><button disabled={busy || !supabase} onClick={() => void join(true)}><Video size={17}/>Видеозвонок</button></div> : <>
       <div className="vibe-call-stage" data-version={remoteVersion}>
         <div className="vibe-call-self"><video ref={localVideo} autoPlay muted playsInline/><span>{displayName} · Вы</span></div>
@@ -191,7 +210,7 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
       <div className="vibe-live-chat"><div className="vibe-live-chat-title"><Volume2 size={15}/> Чат комнаты <small>{participants.length} участн.</small></div><div className="vibe-live-chat-lines">{chat.map(line => <p key={line.id}><b>{line.name}:</b> {line.text}</p>)}</div><form onSubmit={sendChat}><input value={draft} onChange={e => setDraft(e.target.value)} maxLength={500} placeholder="Сообщение в комнату…"/><button disabled={!draft.trim()}><Send size={15}/></button></form></div>
     </>}
     {error && <p className="vibe-call-error">{error}</p>}
-    <small className="vibe-call-note">Для звонка собеседнику нужно открыть этот же диалог и нажать «Позвонить» или «Видеозвонок». Для некоторых сетей может потребоваться TURN-сервер.</small>
+    <small className="vibe-call-note">Чтобы получить входящий вызов, собеседник должен открыть этот диалог. Для некоторых сетей может потребоваться TURN-сервер.</small>
   </section>
 }
 
