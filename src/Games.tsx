@@ -35,6 +35,18 @@ const gameCatalog = [
   { id: 'standoff2', title: 'Standoff 2', description: 'Команда и соревновательные матчи', category: 'Онлайн', icon: '🔫' },
   { id: 'clashroyale', title: 'Clash Royale', description: 'Дуэли и клановые активности', category: 'Онлайн', icon: '👑' },
   { id: 'amongus', title: 'Among Us', description: 'Собери компанию для игры', category: 'Онлайн', icon: '🚀' },
+  { id: 'fc26', title: 'EA SPORTS FC 26', description: 'Найди соперников и собери клуб', category: 'Онлайн', icon: '⚽' },
+  { id: 'efootball', title: 'eFootball', description: 'Матчи и совместная игра', category: 'Онлайн', icon: '🥅' },
+  { id: 'warzone', title: 'Call of Duty: Warzone', description: 'Собери отряд для королевской битвы', category: 'Онлайн', icon: '🪂' },
+  { id: 'thefinals', title: 'THE FINALS', description: 'Командный динамичный шутер', category: 'Онлайн', icon: '🏆' },
+  { id: 'marvelrivals', title: 'Marvel Rivals', description: 'Собери команду героев', category: 'Онлайн', icon: '🦸' },
+  { id: 'rocketleague', title: 'Rocket League', description: 'Футбол на машинах — найди дуо', category: 'Онлайн', icon: '🚗' },
+  { id: 'dbd', title: 'Dead by Daylight', description: 'Найди команду выживших', category: 'Онлайн', icon: '👁️' },
+  { id: 'terraria', title: 'Terraria', description: 'Совместное приключение', category: 'Онлайн', icon: '🌳' },
+  { id: 'stardew', title: 'Stardew Valley', description: 'Ферма и кооператив', category: 'Онлайн', icon: '🌻' },
+  { id: 'clashofclans', title: 'Clash of Clans', description: 'Клан и совместные войны', category: 'Онлайн', icon: '🏰' },
+  { id: 'hearthstone', title: 'Hearthstone', description: 'Карточные дуэли', category: 'Онлайн', icon: '🃏' },
+  { id: 'tft', title: 'Teamfight Tactics', description: 'Тактические автошахматы', category: 'Онлайн', icon: '♟️' },
 ] as const
 const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
 const roleDeck = (count: number) => {
@@ -116,7 +128,7 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
   return <section className="tab-panel games-panel">
     <div className="feed-heading games-heading"><div><span className="eyebrow">VIBE PLAY</span><h2>Игры и компании</h2><p>Выбирай игру, находи игроков и создавай свои группы.</p></div><button className="outline-button" onClick={onOpenGroups}><Users size={15}/> Сообщества</button></div>
     <div className="game-catalog-tools"><label className="game-search"><Search size={15}/><input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="Найти игру…"/></label><div className="game-categories">{['Все','Онлайн','Компания','Дуэль','Быстрая'].map(item=><button key={item} className={category===item?'active':''} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
-    <div className="game-catalog-grid">{filteredGames.map(item=><button key={item.id} className={game===item.id?'game-catalog-card selected':'game-catalog-card'} onClick={()=>changeGame(item.id)}><span>{item.icon}</span><strong>{item.title}</strong><small>{item.description}</small></button>)}</div>
+    <div className="game-catalog-grid">{filteredGames.map(item=><button key={item.id} className={game===item.id?'game-catalog-card selected':'game-catalog-card'} onClick={()=>changeGame(item.id)}><span>{item.icon}</span><strong>{item.title}</strong></button>)}</div>
     {filteredGames.length===0&&<div className="empty-state card">Игры не найдены. Попробуй другое название.</div>}
     <section className="game-card card">
       {game==='bottle' && <><div className="game-card-head"><Dices/><div><h3>Бутылочка</h3><p>Добавь участников — VIBE выберет случайного игрока.</p></div></div><div className="game-player-editor"><label>Список игроков</label><div className="game-add-player"><input value={newName} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addPlayer()}}} placeholder="Имя нового игрока" maxLength={32}/><button className="outline-button" onClick={addPlayer} disabled={!newName.trim()}>Добавить</button></div><div className="game-player-chips">{names.map(name=><button key={name} onClick={()=>removePlayer(name)} title="Убрать игрока">{name} ×</button>)}</div><small>{names.length}/20 игроков · нажми на имя, чтобы убрать</small></div><div className="bottle-stage"><div className="bottle-icon">🍾</div>{bottleResult ? <strong>Выбран: {bottleResult}</strong> : <span>Кто следующий?</span>}</div><button className="publish-button" onClick={spinBottle} disabled={names.length<2}><Dices size={16}/> Крутить бутылочку</button>{bottleHistory.length>0&&<div className="game-history"><strong>Последние результаты</strong>{bottleHistory.map((name,i)=><span key={i}>{name}</span>)}</div>}</>}
