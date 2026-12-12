@@ -23,16 +23,20 @@ export default function PetSection({userId,onNotice,onWalletRefresh}:{userId:str
  const [showSkins,setShowSkins]=useState(false)
  const load=async()=>{
   if(!supabase)return
-  const [s,p,k,i]=await Promise.all([
+  const [s,p,k,i,h,hi]=await Promise.all([
    supabase.from('vibe_pet_species').select('id,name,emoji,description,growth_days').eq('active',true).order('sort_order'),
    userId?supabase.from('vibe_pets').select('*').eq('user_id',userId).maybeSingle():Promise.resolve({data:null,error:null}),
    supabase.from('vibe_pet_skins').select('*').eq('active',true).order('sort_order'),
-   userId?supabase.from('vibe_pet_skin_inventory').select('skin_id').eq('user_id',userId):Promise.resolve({data:[],error:null})
+   userId?supabase.from('vibe_pet_skin_inventory').select('skin_id').eq('user_id',userId):Promise.resolve({data:[],error:null}),
+   supabase.from('vibe_pet_homes').select('id,name,description,emoji,price_coins,rarity').eq('active',true).order('sort_order'),
+   userId?supabase.from('vibe_pet_home_inventory').select('home_id').eq('user_id',userId):Promise.resolve({data:[],error:null})
   ])
   if(s.error)onNotice('Не удалось загрузить питомцев: '+s.error.message);else setSpecies(s.data||[])
   if(p.error)onNotice(p.error.message);else setPet(p.data as PetRow|null)
   if(k.error)onNotice(k.error.message);else setSkins(k.data||[])
   if(i.error)onNotice(i.error.message);else setOwned((i.data||[]).map((x:any)=>x.skin_id))
+  if(h.error)onNotice('Домики не загрузились: '+h.error.message);else setHomes(h.data||[])
+  if(hi.error)onNotice('Коллекция домиков не загрузилась: '+hi.error.message);else setOwnedHomes((hi.data||[]).map((x:any)=>x.home_id))
  }
  useEffect(()=>{void load()},[userId])
  const act=async(action:string)=>{
@@ -66,8 +70,11 @@ export default function PetSection({userId,onNotice,onWalletRefresh}:{userId:str
   if(error)onNotice(error.message);else{setPet(data as PetRow);onNotice('Новый образ питомца применён!')}
   setBusy(false)
  }
+ const buyHome=async(home:PetHome)=>{if(!userId||!supabase)return;setBusy(true);const {error}=await supabase.rpc('buy_vibe_pet_home',{p_home_id:home.id});if(error)onNotice(error.message);else{setOwnedHomes(v=>[...v,home.id]);onNotice('Домик куплен! 🏡');onWalletRefresh()}setBusy(false)}
+ const equipHome=async(home:PetHome)=>{if(!supabase||!pet)return;setBusy(true);const {data,error}=await supabase.rpc('equip_vibe_pet_home',{p_pet_id:pet.id,p_home_id:home.id});if(error)onNotice(error.message);else{setPet(data as PetRow);onNotice('Новый домик установлен! 🏡')}setBusy(false)}
  const currentSpecies=species.find(s=>s.id===pet?.species_id)
  const petSkin=skins.find(s=>s.id===pet?.equipped_skin_id)
+ const petHome=homes.find(h=>h.id===pet?.equipped_home_id)
  const meter=(label:string,value:number,icon:string)=> <div className="pet-meter"><div><span>{icon} {label}</span><strong>{value}%</strong></div><div className="pet-meter-track"><i style={{width:value+'%'}}/></div></div>
  return <section className="tab-panel pet-panel">
   <div className="feed-heading"><div><span className="eyebrow">VIBE PETS</span><h2>Мой питомец</h2><p className="store-intro">Выращивай друга, заботься о нём и подбирай уникальные образы.</p></div><span className="pet-badge">🐾 VIBE PETS</span></div>
