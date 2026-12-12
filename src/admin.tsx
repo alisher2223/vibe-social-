@@ -15,7 +15,6 @@ const actions: Record<Exclude<Section, 'dashboard'>, string> = {
   users: 'list_profiles', posts: 'list_posts', stories: 'list_stories',
   reports: 'list_reports', groups: 'list_groups', store: 'list_store',
 }
-const syntheticEmail = (value: string) => value.includes('@') ? value.trim() : `${value.trim().toLowerCase()}@users.vibe.invalid`
 
 function AdminApp() {
   const [session, setSession] = useState<any>(null)
