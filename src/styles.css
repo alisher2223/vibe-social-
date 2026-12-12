@@ -638,3 +638,186 @@ body{background:radial-gradient(ellipse at 50% -25%,rgba(107,80,181,.23),transpa
  .vibe-hero-actions button{font-size:10px;padding:0 10px}
  .vibe-hero-foot b{display:none}
 }
+
+
+/* VIBE 2026 — product-level mobile redesign */
+@media(max-width:760px){
+  .topbar{height:68px;padding:0 16px}
+  .brand{font-size:27px}
+  .brand-mark{width:42px;height:42px;border-radius:15px}
+  .top-actions{margin-left:auto}
+  .top-actions .icon-button{width:42px;height:42px}
+  .profile-chip{min-width:46px;width:46px;height:46px;padding:4px;justify-content:center;border-radius:16px}
+  .profile-chip>span:last-child{display:none}
+  .layout{width:100%;margin:0 auto 92px;padding:0 14px}
+  .feed-column{width:100%;min-width:0}
+  .vibe-hero{display:none}
+  .story-strip{margin:0 -14px;padding:14px 16px 18px}
+  .composer,.post{border-radius:18px}
+  .mobile-nav{height:76px;display:flex;align-items:center;justify-content:space-around;padding:7px 4px max(8px,env(safe-area-inset-bottom));}
+  .mobile-nav button{gap:4px;min-height:54px}
+  .mobile-nav button svg{width:22px;height:22px}
+  .mobile-nav button span{font-size:10px}
+}
+/* Telegram-like messenger: fixed conversation rail + immersive chat canvas */
+.chat-page>.feed-heading{margin:18px 0 14px}
+.messenger{display:grid;grid-template-columns:minmax(245px,34%) minmax(0,1fr);height:min(720px,calc(100dvh - 190px));min-height:520px;overflow:hidden;border-radius:24px;background:#111a2e}
+.conversation-list{display:flex;flex-direction:column;min-width:0;padding:14px;border-right:1px solid rgba(180,190,225,.12);background:rgba(12,19,35,.7)}
+.conversation-search{height:46px;flex:0 0 46px;padding:0 14px;border:1px solid rgba(180,190,225,.13);border-radius:15px;background:#1a2540}
+.conversation-list-scroll{flex:1;overflow:auto;padding-top:10px}
+.conversation-item{display:flex;align-items:center;gap:11px;width:100%;min-height:76px;padding:10px;border:0;border-radius:15px;background:transparent;text-align:left}
+.conversation-item:hover,.conversation-item.selected{background:linear-gradient(100deg,#8b72ff24,#35c9d812)}
+.conversation-item .avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;overflow:hidden}
+.conversation-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+.conversation-copy strong{font-size:14px;font-weight:750;color:#f5f5ff}
+.conversation-copy small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:#9eabc8}
+.conversation-item time{align-self:flex-start;white-space:nowrap;font-size:10px;color:#7f8ba9}
+.chat-window{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 0,#27304d55,transparent 50%),#131d33}
+.chat-room-head{display:flex;align-items:center;gap:12px;flex:0 0 72px;border-bottom:1px solid rgba(180,190,225,.12);background:#17223a;padding:12px 18px}
+.chat-room-head .avatar{width:43px;height:43px;flex:0 0 43px;border-radius:50%;overflow:hidden}
+.chat-room-head>div{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.chat-room-head strong{font-size:14px;color:#f5f5ff}
+.chat-room-head small{font-size:11px;color:#7fd7c7}
+.chat-back-button{display:none}
+.chat-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow-y:auto;padding:22px 18px;background-image:radial-gradient(#9ba9d00a 1px,transparent 1px);background-size:18px 18px}
+.message-bubble{position:relative;align-self:flex-start;max-width:min(72%,520px);padding:11px 14px 22px;border:1px solid rgba(190,200,235,.09);border-radius:18px 18px 18px 5px;background:#26334f;color:#f4f5ff;box-shadow:0 5px 16px #050a1640;overflow-wrap:anywhere}
+.message-bubble.mine{align-self:flex-end;border-color:#8b72ff3d;border-radius:18px 18px 5px 18px;background:linear-gradient(135deg,#594a9b,#3b527c)}
+.message-bubble time{position:absolute;right:10px;bottom:5px;font-size:9px;color:#aab4ce}
+.chat-compose{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:13px 16px;border-top:1px solid rgba(180,190,225,.1);background:#17223a}
+.chat-compose input{flex:1;min-width:0;height:48px;border:1px solid #ffffff16;border-radius:999px;background:#202d49;padding:0 18px;color:white}
+.chat-compose .publish-button{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%!important}
+.chat-empty-state{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:30px;text-align:center;color:#9eabc8}
+.chat-empty-state svg{width:54px;height:54px;padding:14px;border-radius:19px;background:#8b72ff20;color:#b8a5ff}
+.chat-empty-state strong{font-size:19px;color:#f5f5ff}
+@media(max-width:760px){
+ .chat-page>.feed-heading{margin:16px 2px 12px}
+ .messenger{display:flex;height:calc(100dvh - 230px);min-height:460px;margin:0 -2px;border-radius:20px}
+ .conversation-list{width:100%;border:0;padding:10px}
+ .chat-window{display:none;width:100%;height:100%}
+ .messenger:has(.chat-room-head) .conversation-list{display:none}
+ .messenger:has(.chat-room-head) .chat-window{display:flex}
+ .chat-back-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 10px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff09;color:#d9dff2;font-size:12px}
+ .chat-room-head{gap:9px;padding:10px;flex-basis:64px}
+ .chat-room-head .avatar{width:39px;height:39px;flex-basis:39px}
+ .chat-messages{padding:16px 11px}
+ .message-bubble{max-width:86%;font-size:14px}
+ .chat-compose{padding:10px}
+}
+/* Instagram-inspired profile header and media grid */
+.profile-page{border-radius:24px}
+.profile-page .profile-cover{height:190px;min-height:190px}
+.profile-page-main{position:relative;padding:0 26px 28px!important}
+.profile-page-main>.profile-avatar{position:relative;margin-top:-62px;width:116px;height:116px;border:5px solid #141b31;border-radius:50%;background:#222d49}
+.profile-page-main>.outline-button{float:right;margin-top:15px}
+.profile-page-main>h2{margin:14px 0 3px;font-size:25px;font-weight:850;letter-spacing:-.7px}
+.profile-username{color:#9ea9c6;font-size:13px}
+.profile-page-main>p{max-width:650px}
+.profile-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:17px;overflow:hidden}
+.profile-photo-grid>*{aspect-ratio:1;min-width:0;object-fit:cover}
+@media(max-width:600px){
+ .profile-page .profile-cover{height:145px;min-height:145px}
+ .profile-page-main{padding:0 16px 22px!important}
+ .profile-page-main>.profile-avatar{width:96px;height:96px;margin-top:-49px;border-width:4px}
+ .profile-page-main>.outline-button{margin-top:10px;min-height:38px}
+ .profile-page-main>h2{font-size:23px;margin-top:12px}
+ .profile-photo-grid{gap:3px}
+}
+/* Dating discovery cards: less admin list, more human profiles */
+.dating-discovery-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border:1px solid #a18aff30;border-radius:22px;background:radial-gradient(circle at 100% 0,#8b72ff24,transparent 50%),linear-gradient(125deg,#202744,#172238);margin-bottom:14px}
+.dating-discovery-head>div{display:grid;gap:7px}
+.dating-discovery-head>div>span{font-size:10px;font-weight:850;letter-spacing:1.8px;color:#b9a8ff}
+.dating-discovery-head strong{font-size:19px;color:#fff}
+.dating-discovery-head small{font-size:12px;color:#aeb9d2}
+.dating-discovery-head label{display:grid;gap:6px;font-size:11px;color:#9eabc8}
+.dating-discovery-head select{min-height:40px;border:1px solid #ffffff20;border-radius:12px;background:#141d32;color:#f4f5ff;padding:0 10px}
+.dating-optin{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 18px;margin-bottom:16px}
+.dating-optin>div{display:grid;gap:5px}
+.dating-optin strong{font-size:13px}
+.dating-optin span{font-size:11px;line-height:1.5;color:#aab5d0}
+.people-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dating-profile-card{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:start;gap:12px;padding:17px}
+.dating-profile-card>.avatar{width:62px;height:62px;border-radius:22px;overflow:hidden}
+.dating-profile-card .person-info{min-width:0}
+.dating-profile-card .person-info strong{font-size:15px}
+.dating-profile-card .person-info p{font-size:12px;line-height:1.5;color:#c1c9dd}
+.dating-profile-card .person-buttons{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.dating-interest-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dating-interest-tags span{padding:5px 9px;border-radius:999px;background:#8b72ff1a;border:1px solid #a18aff28;color:#cfc5ff;font-size:10px}
+@media(max-width:600px){
+ .dating-discovery-head{align-items:flex-start;flex-direction:column;padding:16px}
+ .dating-discovery-head strong{font-size:17px}
+ .people-list{grid-template-columns:1fr;gap:10px}
+ .dating-profile-card{grid-template-columns:56px minmax(0,1fr);padding:14px}
+ .dating-profile-card>.avatar{width:56px;height:56px;border-radius:19px}
+}
+/* Real game artwork cards, with a continuous vertical discovery catalogue */
+.games-panel>.games-heading{align-items:flex-end}
+.game-catalog-tools{position:sticky;top:72px;z-index:4;padding:10px 0;background:linear-gradient(#0b1020 78%,transparent)}
+.game-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.game-catalog-card{display:flex;align-items:center;gap:12px;min-height:92px;padding:10px;border:1px solid #ffffff13;border-radius:17px;background:linear-gradient(145deg,#1c2945,#121b30);color:#f4f5ff;text-align:left;overflow:hidden}
+.game-catalog-card>span{display:grid;place-items:center;width:58px;height:70px;flex:0 0 58px;border-radius:11px;background:linear-gradient(145deg,#343c5d,#1c2740);font-size:26px;overflow:hidden}
+.game-catalog-card>span img{width:100%;height:100%;object-fit:cover}
+.game-catalog-card strong{font-size:12px;line-height:1.35}
+.game-catalog-card.selected{border-color:#a18aff88;box-shadow:0 0 0 2px #8b72ff20,0 10px 25px #060a1a66}
+.game-card{margin-top:16px;padding:22px;border-radius:22px}
+.game-card-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.game-card-head>svg{width:48px;height:48px;padding:12px;border-radius:16px;background:#8b72ff20;color:#c5b7ff}
+.game-card-head h3{font-size:19px;margin:0 0 4px}
+.game-card-head p{font-size:12px;color:#aab5d0;margin:0}
+.game-community-landing{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;padding:22px 8px}
+.game-community-art{display:grid;place-items:center;width:160px;height:210px;border:1px solid #ffffff22;border-radius:20px;background:linear-gradient(145deg,#333d5e,#171e34);font-size:70px;box-shadow:0 20px 50px #03081780}
+.game-community-landing h3{font-size:23px;margin:5px 0 0}
+.game-community-landing p{color:#aeb9d2;font-size:13px}
+@media(max-width:760px){
+ .game-catalog-tools{top:64px}
+ .game-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .game-catalog-card{min-height:84px;padding:8px;gap:9px;border-radius:14px}
+ .game-catalog-card>span{width:52px;height:64px;flex-basis:52px;border-radius:9px;font-size:22px}
+ .game-catalog-card strong{font-size:11px}
+ .game-card{padding:16px;margin-top:12px}
+}
+/* Pet adoption and care: visual animal cards, no boxed spreadsheet rows */
+.pet-adopt{padding:22px;border-radius:24px;background:radial-gradient(circle at 50% 0,#8b72ff25,transparent 42%),linear-gradient(145deg,#1d2946,#131c32)}
+.pet-adopt-art{display:grid;place-items:center;width:82px;height:82px;margin:0 auto 12px;border-radius:28px;background:linear-gradient(145deg,#8b72ff35,#35c9d81a);font-size:43px;box-shadow:0 12px 34px #8b72ff25}
+.pet-adopt>h3,.pet-adopt>p{text-align:center}
+.pet-adopt>h3{font-size:22px;margin:8px 0}
+.pet-adopt>p{max-width:520px;margin:0 auto 20px;color:#aeb9d2;font-size:13px;line-height:1.6}
+.pet-species-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0 20px}
+.pet-species{display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0;min-height:165px;padding:15px 11px;border:1px solid #ffffff15;border-radius:19px;background:linear-gradient(145deg,#202c49,#151f35);color:#f4f5ff;text-align:center;transition:.18s}
+.pet-species:hover{transform:translateY(-2px);border-color:#a18aff66}
+.pet-species.selected{border-color:#ad9aff;background:linear-gradient(145deg,#3b3266,#1b2942);box-shadow:0 0 0 2px #a18aff22,0 12px 30px #05091755}
+.pet-species>span{display:grid;place-items:center;width:62px;height:62px;border-radius:22px;background:#ffffff0b;font-size:38px}
+.pet-species strong{font-size:14px;line-height:1.25}
+.pet-species small{font-size:11px;line-height:1.45;color:#aeb9d2}
+.pet-adopt>input{width:100%;height:49px;margin:0 0 11px;padding:0 15px;border:1px solid #ffffff1c;border-radius:14px;background:#111a30;color:#fff;font:inherit}
+.pet-adopt>.publish-button{width:100%;min-height:49px}
+.pet-hero{position:relative;display:flex;align-items:center;gap:20px;overflow:hidden;padding:25px;border-radius:24px;background:radial-gradient(circle at 0 50%,#8b72ff25,transparent 50%),linear-gradient(120deg,#202b49,#131c32)}
+.pet-hero-avatar{display:grid;place-items:center;width:128px;height:128px;flex:0 0 128px;border-radius:36px;background:linear-gradient(145deg,#8b72ff30,#35c9d81c);font-size:76px}
+.pet-hero-info{position:relative;flex:1;min-width:0}
+.pet-hero-info h3{font-size:29px;margin:7px 0}
+.pet-care,.pet-skins{padding:22px;margin-top:14px;border-radius:22px}
+.pet-meter{margin:14px 0}
+.pet-meter>div:first-child{display:flex;justify-content:space-between;margin-bottom:7px;font-size:12px;color:#c3cce0}
+.pet-meter-track{height:9px;border-radius:99px;background:#0d1528;overflow:hidden}
+.pet-meter-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b72ff,#55d6d0)}
+.pet-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:20px}
+.pet-actions button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:84px;border:1px solid #ffffff16;border-radius:16px;background:#1b2944;color:#e8eaff;font-size:11px}
+.pet-actions button svg{width:21px;height:21px;color:#bbaaff}
+.pet-skin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.pet-skin{display:flex;align-items:center;flex-direction:column;gap:7px;padding:13px;border:1px solid #ffffff13;border-radius:17px;background:#19243c;text-align:center}
+.pet-skin>span{font-size:34px}
+.pet-skin strong{font-size:12px}
+.pet-skin small{color:#aab5d0;font-size:10px}
+@media(max-width:600px){
+ .pet-adopt{padding:17px}
+ .pet-species-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .pet-species{min-height:148px;padding:12px 8px}
+ .pet-species>span{width:56px;height:56px;font-size:34px}
+ .pet-hero{align-items:flex-start;gap:13px;padding:17px}
+ .pet-hero-avatar{width:88px;height:88px;flex-basis:88px;border-radius:26px;font-size:54px}
+ .pet-hero-info h3{font-size:23px}
+ .pet-care,.pet-skins{padding:16px}
+ .pet-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pet-actions button{min-height:70px}
+ .pet-skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
