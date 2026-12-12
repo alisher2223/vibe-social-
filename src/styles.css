@@ -381,3 +381,67 @@ body{background:radial-gradient(ellipse at 50% -24%,#1d2b49 0,transparent 44%),#
 .game-catalog-card small{display:none}
 @media(max-width:900px){.game-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.game-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-catalog-card{min-height:112px;padding:13px 8px!important}.game-catalog-card>span{width:46px;height:46px;font-size:25px}.game-catalog-card strong{font-size:13px}}
+
+/* Research-led VIBE experience pass: legibility, calm hierarchy, touch comfort */
+:root{--vibe-surface:#1a213b;--vibe-surface-raised:#222a49;--vibe-border:#343d60;--vibe-text:#f5f4ff;--vibe-muted:#b5bed9}
+body{color:var(--vibe-text);-webkit-font-smoothing:antialiased}
+button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a99aff;outline-offset:3px}
+.topbar{min-height:68px}
+.top-section-nav button{min-height:42px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:700;transition:background .18s ease,color .18s ease}
+.top-section-nav button.active{background:#8b72ff20;color:#d8ceff}
+.nav-item{min-height:46px;border-radius:13px;font-size:14px}
+.nav-item.active{background:linear-gradient(100deg,#8b72ff24,#35c9d812);color:#eeeaff}
+.story-strip{gap:14px;padding:14px 2px 18px;overflow-x:auto;scrollbar-width:none}
+.story-strip::-webkit-scrollbar{display:none}
+.story-add,.story-bubble{flex:0 0 66px;gap:7px}
+.story-add>span,.story-bubble img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.story-add>span{border:2px dashed #8b72ff;background:#211f3c;color:#c6b8ff}
+.story-bubble img{border:2px solid #a18aff;padding:2px}
+.story-add small,.story-bubble small{max-width:68px;font-size:11px;line-height:1.3;color:#c5cbe0}
+.composer,.post,.messenger,.group-create,.group-card,.profile-page{border:1px solid var(--vibe-border);border-radius:20px;background:linear-gradient(145deg,#202744,#171e35)}
+.composer{padding:18px}
+.composer-top textarea{font-size:15px;line-height:1.55;min-height:64px}
+.composer-bottom{gap:12px;padding-top:14px}
+.subtle-action,.publish-button,.outline-button{min-height:42px;border-radius:13px!important}
+.publish-button{font-weight:750;box-shadow:0 7px 18px #715ce333}
+.feed-heading{margin:22px 0 14px;align-items:center}
+.feed-heading h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.6px}
+.post{padding:18px;margin:14px 0}
+.post-head{gap:12px}
+.post-author strong{font-size:14px}
+.post-author span{font-size:12px;color:var(--vibe-muted)}
+.post-content{font-size:15px;line-height:1.65;color:#f0f0fa}
+.messenger{overflow:hidden;border-radius:20px}
+.conversation-search{min-height:48px;border-radius:14px}
+.conversation-search input{font-size:14px}
+.conversation-item{min-height:70px;padding:12px;border-radius:13px}
+.conversation-item.selected{background:#8b72ff1b}
+.conversation-copy strong{font-size:14px}
+.conversation-copy small{font-size:12px;line-height:1.4;color:var(--vibe-muted)}
+.chat-room-head{min-height:68px;padding:12px 16px}
+.chat-room-head strong{font-size:14px}
+.chat-room-head small{font-size:12px;color:var(--vibe-muted)}
+.message-bubble{max-width:min(78%,520px);padding:11px 14px;border-radius:17px;font-size:14px;line-height:1.5}
+.chat-compose{gap:10px;padding:13px}
+.chat-compose input{min-height:46px;border-radius:14px;padding:0 14px;font-size:14px}
+.people-mode-switch{border:1px solid var(--vibe-border);border-radius:16px;background:#151b30}
+.people-mode-switch button{min-height:46px;border-radius:12px;font-size:13px}
+.people-mode-switch button.active{background:linear-gradient(110deg,#765fe0,#326f83);color:white}
+.group-card{min-height:82px}
+.group-card .person-info span{font-size:12px;line-height:1.45}
+.group-game-tag{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:999px;background:#8b72ff20;color:#cbbfff;font-size:12px;font-weight:700}
+.mobile-nav{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));border-top:1px solid #ffffff14;background:#101426f5;backdrop-filter:blur(18px)}
+.mobile-nav button{min-height:52px;gap:5px}
+.mobile-nav button span{font-size:10px;font-weight:650}
+@media(max-width:760px){
+ .topbar{padding:0 14px}
+ .top-section-nav{gap:2px}
+ .top-section-nav button{padding:0 9px;font-size:12px}
+ .composer,.post{padding:15px}
+ .messenger{border-radius:17px}
+ .conversation-item{min-height:66px}
+ .chat-room-head{padding:10px 12px}
+ .message-bubble{max-width:88%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
