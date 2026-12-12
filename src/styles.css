@@ -1453,3 +1453,23 @@ hr,.divider{border-color:var(--vibe-line)!important;opacity:1}
 .chess-moves small,.chess-note{color:#98a7c1;font-size:11px;line-height:1.5}
 .chess-error{margin:0;color:#ff9dba;font-size:12px;text-align:center}
 @media(max-width:480px){.chess-board{border-width:3px;border-radius:8px}.chess-square>span{font-size:clamp(21px,8vw,39px)}.chess-status{font-size:12px}.chess-controls{display:grid;grid-template-columns:1fr 1fr}.chess-controls button{justify-content:center}}
+
+
+/* VIBE online game rooms */
+.online-game-panel{margin:0 0 18px;padding:20px;border:1px solid rgba(139,114,255,.28);background:linear-gradient(135deg,rgba(139,114,255,.10),rgba(53,201,216,.055));border-radius:20px}
+.online-game-panel .game-card-head{margin-bottom:14px}
+.online-game-panel .game-card-head>svg{color:#a894ff;flex:none}
+.online-game-panel .game-card-head p{max-width:620px}
+.online-game-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.online-join-row{display:flex;gap:8px;flex:1;min-width:230px}
+.online-join-row input{min-width:0;flex:1;background:rgba(8,12,27,.7);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 13px;color:inherit}
+.online-room{display:flex;flex-direction:column;gap:12px}
+.online-room-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.online-room-code{font-size:14px;color:var(--muted,#a6acc2)}
+.online-room-code b{font-size:18px;letter-spacing:2px;color:#c4b6ff}
+.online-room-status{font-weight:700;color:#b9aaff}
+.online-room p,.online-game-panel small{color:var(--muted,#a6acc2);font-size:13px}
+.online-room .tic-board{max-width:330px}
+.online-room .tic-board button:disabled{opacity:1}
+.online-room .game-controls{margin-top:2px}
+@media(max-width:600px){.online-game-panel{padding:15px;border-radius:16px}.online-game-actions{align-items:stretch;flex-direction:column}.online-join-row{width:100%;min-width:0}.online-room-top{align-items:flex-start}}
