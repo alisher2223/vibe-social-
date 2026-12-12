@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Dices, RotateCcw, Users, Crown, Gamepad2, Coins, Search, Eye, EyeOff } from 'lucide-react'
 
-type Game = 'bottle' | 'tic' | 'mafia' | 'coin' | 'dice' | 'rps' | 'number' | 'memory'
+type Game = string
 const gameCatalog = [
   { id: 'bottle', title: 'Бутылочка', description: 'Случайный выбор участника', category: 'Компания', icon: '🍾' },
   { id: 'tic', title: 'Крестики-нолики', description: 'Дуэль на одном устройстве', category: 'Дуэль', icon: '⭕' },
@@ -11,6 +11,30 @@ const gameCatalog = [
   { id: 'rps', title: 'Камень, ножницы, бумага', description: 'Сразись с компьютером', category: 'Дуэль', icon: '✊' },
   { id: 'number', title: 'Угадай число', description: 'Найди число от 1 до 100', category: 'Быстрая', icon: '🔢' },
   { id: 'memory', title: 'Память', description: 'Найди все одинаковые пары', category: 'Дуэль', icon: '🧠' },
+  { id: 'cs2', title: 'Counter-Strike 2', description: 'Тактика, рейтинговые матчи и поиск команды', category: 'Онлайн', icon: '🎯' },
+  { id: 'dota2', title: 'Dota 2', description: 'Собери команду и найди напарников', category: 'Онлайн', icon: '🛡️' },
+  { id: 'valorant', title: 'VALORANT', description: 'Тактический шутер и командная игра', category: 'Онлайн', icon: '⚡' },
+  { id: 'pubg', title: 'PUBG: Battlegrounds', description: 'Найди сквад для королевской битвы', category: 'Онлайн', icon: '🪖' },
+  { id: 'minecraft', title: 'Minecraft', description: 'Выживание, строительство и сервера', category: 'Онлайн', icon: '⛏️' },
+  { id: 'fortnite', title: 'Fortnite', description: 'Играй вместе и собирай отряд', category: 'Онлайн', icon: '🌀' },
+  { id: 'gta5', title: 'GTA V / GTA Online', description: 'Ролевые серверы и совместные сессии', category: 'Онлайн', icon: '🚘' },
+  { id: 'roblox', title: 'Roblox', description: 'Миры, режимы и новые друзья', category: 'Онлайн', icon: '🧩' },
+  { id: 'apex', title: 'Apex Legends', description: 'Собери сильный трио-отряд', category: 'Онлайн', icon: '🔺' },
+  { id: 'lol', title: 'League of Legends', description: 'Найди дуо или команду', category: 'Онлайн', icon: '🗡️' },
+  { id: 'overwatch2', title: 'Overwatch 2', description: 'Подбери команду по ролям', category: 'Онлайн', icon: '🦾' },
+  { id: 'r6', title: 'Rainbow Six Siege', description: 'Тактика и командная координация', category: 'Онлайн', icon: '🎧' },
+  { id: 'rust', title: 'Rust', description: 'Клан, выживание и рейды', category: 'Онлайн', icon: '🏕️' },
+  { id: 'warthunder', title: 'War Thunder', description: 'Экипажи и совместные бои', category: 'Онлайн', icon: '✈️' },
+  { id: 'wot', title: 'World of Tanks', description: 'Взводы и командные бои', category: 'Онлайн', icon: '🛞' },
+  { id: 'genshin', title: 'Genshin Impact', description: 'Кооп и совместные приключения', category: 'Онлайн', icon: '✨' },
+  { id: 'pubgm', title: 'PUBG Mobile', description: 'Собери мобильный сквад', category: 'Онлайн', icon: '📱' },
+  { id: 'mlbb', title: 'Mobile Legends', description: 'Найди напарников для рейтинга', category: 'Онлайн', icon: '⚔️' },
+  { id: 'freefire', title: 'Free Fire', description: 'Играй в команде', category: 'Онлайн', icon: '🔥' },
+  { id: 'brawlstars', title: 'Brawl Stars', description: 'Собери команду для событий', category: 'Онлайн', icon: '⭐' },
+  { id: 'codm', title: 'Call of Duty: Mobile', description: 'Найди отряд для сетевой игры', category: 'Онлайн', icon: '🎖️' },
+  { id: 'standoff2', title: 'Standoff 2', description: 'Команда и соревновательные матчи', category: 'Онлайн', icon: '🔫' },
+  { id: 'clashroyale', title: 'Clash Royale', description: 'Дуэли и клановые активности', category: 'Онлайн', icon: '👑' },
+  { id: 'amongus', title: 'Among Us', description: 'Собери компанию для игры', category: 'Онлайн', icon: '🚀' },
 ] as const
 const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
 const roleDeck = (count: number) => {
@@ -21,7 +45,7 @@ const roleDeck = (count: number) => {
   for (let i = roles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [roles[i], roles[j]] = [roles[j], roles[i]] }
   return roles
 }
-export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (message: string) => void; onOpenGroups: () => void }) {
+export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (message: string) => void; onOpenGroups: (gameId?: string) => void }) {
   const [game, setGame] = useState<Game>('bottle')
   const [namesText, setNamesText] = useState('Игрок 1, Игрок 2, Игрок 3, Игрок 4')
   const [newName, setNewName] = useState('')
@@ -91,7 +115,7 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
   const flipMemory = (index:number) => { if(memoryOpen.includes(index)||memoryDone.includes(index)||memoryOpen.length===2)return; const next=[...memoryOpen,index]; setMemoryOpen(next); if(next.length===2&&memoryCards[next[0]]===memoryCards[next[1]]){setMemoryDone(v=>[...v,...next]);setMemoryOpen([])}else if(next.length===2){window.setTimeout(()=>setMemoryOpen([]),750)} }
   return <section className="tab-panel games-panel">
     <div className="feed-heading games-heading"><div><span className="eyebrow">VIBE PLAY</span><h2>Игры и компании</h2><p>Выбирай игру, находи игроков и создавай свои группы.</p></div><button className="outline-button" onClick={onOpenGroups}><Users size={15}/> Сообщества</button></div>
-    <div className="game-catalog-tools"><label className="game-search"><Search size={15}/><input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="Найти игру…"/></label><div className="game-categories">{['Все','Компания','Дуэль','Быстрая'].map(item=><button key={item} className={category===item?'active':''} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
+    <div className="game-catalog-tools"><label className="game-search"><Search size={15}/><input value={catalogSearch} onChange={e=>setCatalogSearch(e.target.value)} placeholder="Найти игру…"/></label><div className="game-categories">{['Все','Онлайн','Компания','Дуэль','Быстрая'].map(item=><button key={item} className={category===item?'active':''} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
     <div className="game-catalog-grid">{filteredGames.map(item=><button key={item.id} className={game===item.id?'game-catalog-card selected':'game-catalog-card'} onClick={()=>changeGame(item.id)}><span>{item.icon}</span><strong>{item.title}</strong><small>{item.description}</small></button>)}</div>
     {filteredGames.length===0&&<div className="empty-state card">Игры не найдены. Попробуй другое название.</div>}
     <section className="game-card card">
@@ -103,6 +127,7 @@ export default function GamesSection({ onNotice, onOpenGroups }: { onNotice: (me
       {game==='rps'&&<><div className="game-card-head"><Gamepad2/><div><h3>Камень, ножницы, бумага</h3><p>Выбери ход и сыграй против VIBE.</p></div></div><div className="rps-choices">{[['Камень','✊'],['Ножницы','✌️'],['Бумага','✋']].map(([label,emoji])=><button className="outline-button" key={label} onClick={()=>{const choices=['Камень','Ножницы','Бумага'];const bot=choices[Math.floor(Math.random()*3)];const win=label===bot?'Ничья':(label==='Камень'&&bot==='Ножницы')||(label==='Ножницы'&&bot==='Бумага')||(label==='Бумага'&&bot==='Камень')?'Ты победил!':'Победил VIBE';setRpsResult(`${emoji} ${label} · 🤖 ${bot} — ${win}`)}}><span>{emoji}</span>{label}</button>)}</div>{rpsResult&&<div className="quick-game-result">{rpsResult}</div>}</>}
       {game==='number'&&<><div className="game-card-head"><Coins/><div><h3>Угадай число</h3><p>Я загадал число от 1 до 100. Попробуй найти его.</p></div></div><div className="quick-game-result">{numberHint}</div><div className="game-add-player"><input type="number" min="1" max="100" value={numberGuess} onChange={e=>setNumberGuess(e.target.value)} placeholder="Твоё число"/><button className="publish-button" onClick={guessNumber}>Проверить</button><button className="outline-button" onClick={resetNumber}>Заново</button></div></>}
       {game==='memory'&&<><div className="game-card-head"><Gamepad2/><div><h3>Тренировка памяти</h3><p>Открой карточки и найди 4 пары.</p></div></div><div className="memory-board">{memoryCards.map((emoji,index)=><button key={index} className="memory-card" onClick={()=>flipMemory(index)}>{memoryOpen.includes(index)||memoryDone.includes(index)?emoji:'?'}</button>)}</div><strong className="game-status">Найдено пар: {memoryDone.length/2} / 4</strong><button className="outline-button" onClick={()=>{setMemoryCards(['🍓','🐼','🌙','🎮','🍓','🐼','🌙','🎮'].sort(()=>Math.random()-.5));setMemoryOpen([]);setMemoryDone([])}}><RotateCcw size={15}/> Новая игра</button></>}
+      {!['bottle','tic','mafia','coin','dice','rps','number','memory'].includes(game) && <div className="game-community-landing"><div className="game-community-art">{gameCatalog.find(item=>item.id===game)?.icon || '🎮'}</div><h3>{gameCatalog.find(item=>item.id===game)?.title || 'Игровое сообщество'}</h3><p>{gameCatalog.find(item=>item.id===game)?.description || 'Найди игроков и собери команду.'}</p><button className="publish-button" onClick={()=>onOpenGroups(game)}><Users size={16}/> Найти команду и сообщества</button></div>}
     </section>
     <a className="chess-link card" href="https://lichess.org" target="_blank" rel="noreferrer"><span>♟️</span><div><strong>Шахматы онлайн</strong><small>Играй с друзьями или соперниками на Lichess</small></div><span>↗</span></a>
     <p className="store-footnote">Мини-игры работают прямо в VIBE. Игровые сообщества помогают найти команду; полноценные сетевые матчи и голосовые комнаты — отдельный следующий этап.</p>
