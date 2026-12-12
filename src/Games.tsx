@@ -50,6 +50,9 @@ const gameCatalog = [
 ] as const
 const gameCovers: Record<string,string> = {
   cs2:'https://cdn.cloudflare.steamstatic.com/steam/apps/730/library_600x900.jpg',
+  overwatch2:'https://cdn.cloudflare.steamstatic.com/steam/apps/2357570/library_600x900.jpg',
+  thefinals:'https://cdn.cloudflare.steamstatic.com/steam/apps/2073850/library_600x900.jpg',
+  marvelrivals:'https://cdn.cloudflare.steamstatic.com/steam/apps/2767030/library_600x900.jpg',
   dota2:'https://cdn.cloudflare.steamstatic.com/steam/apps/570/library_600x900.jpg',
   pubg:'https://cdn.cloudflare.steamstatic.com/steam/apps/578080/library_600x900.jpg',
   gta5:'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg',
