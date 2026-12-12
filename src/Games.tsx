@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Dices, RotateCcw, Users, Crown, Gamepad2, Coins, Search, Trophy, Eye, EyeOff } from 'lucide-react'
+import { Dices, RotateCcw, Users, Crown, Gamepad2, Coins, Search, Eye, EyeOff } from 'lucide-react'
 
 type Game = 'bottle' | 'tic' | 'mafia' | 'coin' | 'dice'
 const gameCatalog = [
