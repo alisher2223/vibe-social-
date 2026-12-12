@@ -243,3 +243,18 @@ body{background:radial-gradient(ellipse at 50% -24%,#1d2b49 0,transparent 44%),#
 @media(max-width:900px){.topbar{gap:12px}.top-section-nav{gap:1px}.top-section-nav button{padding:9px 8px;font-size:11px}.layout{grid-template-columns:185px minmax(0,1fr);gap:16px}.messenger{grid-template-columns:240px minmax(0,1fr)}}
 @media(max-width:680px){.top-section-nav{display:none}.topbar{padding:0 13px}.layout{width:calc(100% - 20px);margin:12px auto}.story-strip{gap:12px;padding:6px 2px 14px}.story-add,.story-bubble{width:62px}.story-add>span,.story-bubble img{width:56px;height:56px}.dating-discovery-head{align-items:stretch;flex-direction:column}.dating-discovery-head label{max-width:180px}.messenger{display:flex;min-height:calc(100dvh - 170px);height:calc(100dvh - 170px)}.conversation-list{width:100%;border:0}.conversation-list-scroll{max-height:calc(100dvh - 270px)}.chat-window{display:none;width:100%;min-height:0}.messenger:has(.chat-room-head) .conversation-list{display:none}.messenger:has(.chat-room-head) .chat-window{display:flex}.chat-messages{min-height:0;max-height:none;flex:1}.chat-back-button{display:inline-flex}.chat-room-head{gap:8px;padding:10px}.chat-room-head .avatar{width:34px;height:34px}.chat-compose{padding:9px}.conversation-item{padding:11px 8px}.person-card{align-items:flex-start;flex-wrap:wrap}.person-card .person-info{min-width:calc(100% - 80px)}.person-buttons{width:100%;grid-template-columns:1fr 1fr 1fr}.dating-optin{align-items:flex-start}.top-actions{gap:7px}}
 @media(max-width:420px){.person-buttons{grid-template-columns:1fr 1fr}.messenger{height:calc(100dvh - 155px)}.conversation-list-scroll{max-height:calc(100dvh - 245px)}}
+
+
+/* Dating discovery cards: intentionally distinct from ordinary member directory */
+.people-list:has(.dating-profile-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.dating-profile-card{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:12px;min-height:170px;padding:16px;background:radial-gradient(circle at 88% 4%,#9a8ceb20,transparent 38%),linear-gradient(145deg,#1b2945,#171e36 60%,#22203d);border-color:#474574}
+.dating-profile-card>.avatar{width:68px;height:68px;border:2px solid #a99af3;padding:3px;box-shadow:0 0 0 5px #9a8ceb15}
+.dating-profile-card .person-info{align-self:center}
+.dating-profile-card .person-info strong{font-size:14px;color:#f0edff}
+.dating-profile-card .person-info span{font-size:10px;color:#aaaed0}
+.dating-profile-card .person-info p{font-size:11px;line-height:1.5;color:#d0cce5}
+.dating-profile-card .person-buttons{grid-column:1/-1;grid-template-columns:1fr 1fr;display:grid}
+.dating-interest-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.dating-interest-tags span{padding:4px 7px;border:1px solid #514b7d;border-radius:999px;background:#282747;color:#d4ccff;font-size:9px}
+.dating-profile-card .safety-action{grid-column:span 1}
+@media(max-width:520px){.people-list:has(.dating-profile-card){grid-template-columns:1fr}.dating-profile-card{min-height:0}.dating-profile-card>.avatar{width:60px;height:60px}.dating-profile-card .person-buttons{grid-template-columns:1fr 1fr}}
