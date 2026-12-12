@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Gamepad2, Users, RotateCcw, Sparkles, Eye, EyeOff, Crown } from 'lucide-react'
+import { Users } from 'lucide-react'
 
 type GameId = 'truth'|'imposter'|'borderland'|'alias'|'most'|'never'|'choice'|'spy'|'quiz'|'emoji'
 const games = [
@@ -77,8 +77,7 @@ export default function GamesSection({ onNotice }: { onNotice: (message:string)=
    setReveal(0);setVote(null);setPhase('reveal')
  }
  const nextReveal=()=>{if(reveal+1<players.length)setReveal(v=>v+1);else setPhase('vote')}
- const startTruth=()=>{if(players.length<2){onNotice('Добавь минимум двух игроков.');return};setTurn(Math.floor(Math.random()*players.length));setTruthMode(Math.random()<.5?'truth':'dare');setPrompt('')}
- const nextTruth=()=>{setTurn(v=>(v+1)%players.length);setTruthMode(Math.random()<.5?'truth':'dare');setPrompt('')}
+ const nextTruth=()=>{if(!players.length){onNotice('Добавь участников игры.');return};setTurn(v=>(v+1)%players.length);setTruthMode(Math.random()<.5?'truth':'dare');setPrompt('')}
  const drawTruth=()=>setPrompt(pick(truthMode==='truth'?truth:dares))
  const startBorder=()=>{setBorderIndex(Math.floor(Math.random()*borderPuzzles.length));setAnswer('');setFeedback('')}
  const checkBorder=()=>{const ok=currentBorder.team?answer.trim().toLowerCase()==='готово':answer.trim().toLowerCase().replace(/ё/g,'е')===currentBorder.a.replace(/ё/g,'е');setFeedback(ok?'Пройдено! Команда справилась ✨':'Пока неверно. Попробуйте ещё раз или откройте подсказку.')}
