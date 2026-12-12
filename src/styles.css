@@ -2347,3 +2347,7 @@ button:active{transform:scale(.97)}
 @keyframes communityPickerUp{from{transform:translateY(24px);opacity:.65}to{transform:translateY(0);opacity:1}}
 @media(min-width:650px){.community-picker-backdrop{align-items:center}.community-picker-sheet{border-radius:24px}}
 @media(max-width:420px){.community-picker-grid{gap:7px}.community-picker-grid button{min-height:50px;padding:7px}.community-picker-grid button strong{font-size:9px}.community-picker-sheet>header h3{font-size:19px}}
+
+.vibe-game-regions{margin-top:8px;flex-wrap:wrap}
+.vibe-game-regions button{font-size:11px}
+.vibe-online-game-copy small{display:block;opacity:.82}
