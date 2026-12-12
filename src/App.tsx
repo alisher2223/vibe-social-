@@ -261,22 +261,30 @@ export default function App() {
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'likes' }, payload => {
         const like = payload.new as { post_id: string; user_id: string }
-        setLikeCounts(current => ({ ...current, [like.post_id]: (current[like.post_id] || 0) + 1 }))
+        void supabase!.from('likes').select('post_id', { count: 'exact', head: true }).eq('post_id', like.post_id).then(({ count }) => {
+          setLikeCounts(current => ({ ...current, [like.post_id]: count || 0 }))
+        })
         if (like.user_id === userId) setLikedPostIds(current => current.includes(like.post_id) ? current : [...current, like.post_id])
       })
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'likes' }, payload => {
         const like = payload.old as { post_id?: string; user_id?: string }
         if (!like.post_id) return
-        setLikeCounts(current => ({ ...current, [like.post_id!]: Math.max(0, (current[like.post_id!] || 0) - 1) }))
+        void supabase!.from('likes').select('post_id', { count: 'exact', head: true }).eq('post_id', like.post_id).then(({ count }) => {
+          setLikeCounts(current => ({ ...current, [like.post_id!]: count || 0 }))
+        })
         if (like.user_id === userId) setLikedPostIds(current => current.filter(id => id !== like.post_id))
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments' }, payload => {
         const comment = payload.new as { post_id: string }
-        setCommentCounts(current => ({ ...current, [comment.post_id]: (current[comment.post_id] || 0) + 1 }))
+        void supabase!.from('comments').select('post_id', { count: 'exact', head: true }).eq('post_id', comment.post_id).then(({ count }) => {
+          setCommentCounts(current => ({ ...current, [comment.post_id]: count || 0 }))
+        })
       })
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'comments' }, payload => {
         const comment = payload.old as { post_id?: string }
-        if (comment.post_id) setCommentCounts(current => ({ ...current, [comment.post_id!]: Math.max(0, (current[comment.post_id!] || 0) - 1) }))
+        if (comment.post_id) void supabase!.from('comments').select('post_id', { count: 'exact', head: true }).eq('post_id', comment.post_id).then(({ count }) => {
+          setCommentCounts(current => ({ ...current, [comment.post_id!]: count || 0 }))
+        })
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + userId }, payload => {
         const notification = payload.new as NotificationRow
@@ -284,7 +292,8 @@ export default function App() {
       })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + userId }, payload => {
         const notification = payload.new as NotificationRow
-        if (notification.read_at) setUnreadCount(current => Math.max(0, current - 1))
+        const previous = payload.old as NotificationRow
+        if (!previous.read_at && notification.read_at) setUnreadCount(current => Math.max(0, current - 1))
       })
       .subscribe()
     return () => { void supabase!.removeChannel(channel) }
