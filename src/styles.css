@@ -291,3 +291,84 @@ body{background:radial-gradient(ellipse at 50% -24%,#1d2b49 0,transparent 44%),#
 .memory-card:hover{transform:translateY(-3px);background:linear-gradient(145deg,#51418b,#28556a)}
 .game-add-player input[type=number]{min-width:0;width:130px}
 @media(max-width:420px){.rps-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rps-choices button{min-width:0}.memory-board{gap:7px}.memory-card{font-size:23px}}
+
+
+/* VIBE 2027 visual refinement — clearer hierarchy, calmer surfaces, touch-friendly controls */
+.games-panel,.chat-page,.tab-panel{min-width:0}
+.feed-heading h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.65px}
+.feed-heading p{font-size:14px;line-height:1.55;color:#B5BED9}
+.eyebrow{font-size:11px;letter-spacing:1px}
+.people-mode-switch{padding:5px;gap:5px}
+.people-mode-switch button{min-height:44px;font-size:13px;font-weight:700}
+.dating-discovery-head{padding:22px;gap:18px;border-radius:22px;box-shadow:0 14px 34px #070b1b40}
+.dating-discovery-head>div>span{display:none}
+.dating-discovery-head strong{font-size:19px;letter-spacing:-.3px}
+.dating-discovery-head small{font-size:13px;line-height:1.55}
+.dating-discovery-head label{font-size:13px;gap:8px}
+.dating-discovery-head select{min-height:46px;font-size:14px;border-radius:12px;padding:10px 13px}
+.dating-optin{padding:17px 18px;border-radius:18px;gap:16px}
+.dating-optin>div{display:grid;gap:7px}
+.dating-optin strong{font-size:14px;line-height:1.35}
+.dating-optin span{font-size:12px;line-height:1.55;color:#B5BED9}
+.dating-optin button{min-height:44px;padding:0 18px!important;font-size:13px}
+.people-list:has(.dating-profile-card){gap:16px}
+.dating-profile-card{padding:18px;min-height:180px;border-radius:20px;box-shadow:0 10px 28px #070b1b40}
+.dating-profile-card .person-info strong{font-size:15px}
+.dating-profile-card .person-info span{font-size:12px;line-height:1.45}
+.dating-profile-card .person-info p{font-size:13px;line-height:1.55}
+.dating-interest-tags span{font-size:11px;padding:6px 9px}
+.dating-profile-card .person-buttons button{min-height:42px;font-size:12px;border-radius:12px}
+.game-catalog-tools{display:grid;gap:13px;margin:18px 0}
+.game-search{min-height:48px;border:1px solid #3B4266;border-radius:15px;background:#171D35;padding:0 15px;display:flex;align-items:center;gap:10px;color:#AFA4FF}
+.game-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#F5F5FF;font-size:14px}
+.game-categories{display:flex;gap:8px;overflow-x:auto;padding:1px 0 5px;scrollbar-width:none}
+.game-categories::-webkit-scrollbar{display:none}
+.game-categories button{flex:none;min-height:38px;padding:0 15px;border:1px solid #3A4264;border-radius:999px;background:#1B223E;color:#B9C2DE;font-size:12px;font-weight:700}
+.game-categories button.active{background:linear-gradient(110deg,#765FE0,#326F83);border-color:#8F80FF;color:white;box-shadow:0 6px 18px #715ce344}
+.game-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.game-catalog-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;min-width:0;min-height:145px;padding:15px!important;text-align:left;border:1px solid #343D61;border-radius:18px;background:linear-gradient(145deg,#242B4B,#191F38);color:#F5F5FF;box-shadow:0 8px 22px #080b1d36}
+.game-catalog-card>span{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#453B7C,#254B60);font-size:24px}
+.game-catalog-card strong{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.game-catalog-card small{font-size:11px;line-height:1.45;color:#B5BED9}
+.game-catalog-card.selected{border-color:#9B8AFF;background:linear-gradient(145deg,#30285B,#1D354C);box-shadow:0 0 0 1px #8B72FF44,0 12px 28px #080b1d66}
+.game-card{padding:22px;border-radius:22px;box-shadow:0 12px 30px #070b1b40}
+.game-card-head{gap:14px;margin-bottom:20px}
+.game-card-head>svg{width:42px;height:42px;padding:10px;border-radius:14px;background:#30285B;color:#B9A8FF}
+.game-card-head h3{font-size:19px;letter-spacing:-.3px}
+.game-card-head p{font-size:13px;line-height:1.5}
+.game-community-landing{display:grid;justify-items:center;gap:12px;text-align:center;padding:12px 4px 8px}
+.game-community-art{display:grid;place-items:center;width:86px;height:86px;border-radius:25px;background:linear-gradient(140deg,#765FE0,#2D8290);font-size:46px;box-shadow:0 14px 32px #715ce344}
+.game-community-landing h3{font-size:21px;margin:0}
+.game-community-landing p{max-width:420px;color:#B5BED9;font-size:14px;line-height:1.55;margin:0 0 6px}
+.game-community-landing .publish-button{min-height:48px;padding:0 20px!important;border-radius:14px!important;font-size:13px}
+.group-create,.group-card,.group-detail{border-radius:20px}
+.group-create{padding:20px;gap:13px}
+.group-create h3{font-size:18px}
+.group-create input,.group-create textarea,.group-create select,.group-discovery-tools input,.group-discovery-tools select{min-height:46px;border-radius:13px;font-size:14px;padding:11px 13px}
+.group-game-label{font-size:13px;gap:8px}
+.group-discovery-tools{gap:10px;margin:16px 0}
+.group-card{padding:16px;gap:13px;min-height:88px}
+.group-card .person-info strong{font-size:14px;line-height:1.4}
+.group-card .person-info span{font-size:12px;line-height:1.5}
+.group-card .outline-button{min-height:40px;padding:0 15px!important;border-radius:12px!important}
+.empty-state{padding:24px 20px;border-radius:18px;font-size:14px;line-height:1.6}
+@media(max-width:760px){
+ .game-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .game-catalog-card{min-height:136px;padding:13px!important}
+ .game-catalog-card>span{width:40px;height:40px;font-size:22px}
+ .game-catalog-card strong{font-size:12px}
+ .game-catalog-card small{font-size:10px}
+ .dating-profile-card{padding:15px}
+ .dating-discovery-head{padding:18px}
+ .game-card{padding:17px}
+ .group-create{padding:16px}
+ .group-card{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}
+ .group-card>.outline-button{grid-column:1/-1;width:100%}
+}
+@media(max-width:390px){
+ .game-catalog-grid{gap:8px}
+ .game-catalog-card{min-height:128px;padding:11px!important}
+ .game-catalog-card small{font-size:10px}
+ .dating-optin{align-items:stretch;flex-direction:column}
+ .dating-optin button{width:100%}
+}
