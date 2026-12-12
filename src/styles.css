@@ -2409,3 +2409,11 @@ button:active{transform:scale(.97)}
 @keyframes petSparkle{0%,100%{opacity:0;transform:translateY(5px) scale(.7)}50%{opacity:1;transform:translateY(-5px) scale(1.1)}}
 @media(max-width:480px){.pet-home-scene{min-height:190px}.pet-home-building{right:5%;min-width:94px}.pet-home-building>span{font-size:52px}.pet-scene-friend{left:12%;font-size:60px}.pet-home-grid{gap:8px}.pet-home-card{padding:8px}}
 @media(prefers-reduced-motion:reduce){.pet-species,.pet-species-visual>i,.pet-adopt-art-live>span,.pet-avatar-live>span,.pet-avatar-live>i,.pet-avatar-live>b,.pet-avatar-live>em,.pet-home-scene *,.pet-home-card-art>span{animation:none!important;transition:none!important}}
+
+.vibe-incoming-call{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:12px;border:1px solid #52d6b588;border-radius:14px;background:linear-gradient(110deg,#1d4a4b55,#282148);box-shadow:0 0 28px #35c9d322;animation:incomingPulse 1.8s ease-in-out infinite}
+.vibe-incoming-call>div{display:grid;gap:4px;flex:1;min-width:125px}
+.vibe-incoming-call b{color:#f3f0ff;font-size:12px}
+.vibe-incoming-call small{color:#a9c9ca;font-size:10px}
+.vibe-incoming-call button{min-height:35px;padding:7px 12px;border:1px solid #55d6b5aa;border-radius:10px;background:#39bd9c2c;color:#e4fff7;font-size:10px;font-weight:800}
+.vibe-incoming-call button.decline{border-color:#f17c8b77;background:#ed60721b;color:#ffc4cd}
+@keyframes incomingPulse{0%,100%{box-shadow:0 0 0 #35c9d300}50%{box-shadow:0 0 24px #35c9d333}}
