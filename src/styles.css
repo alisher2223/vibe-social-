@@ -2303,3 +2303,11 @@ button:active{transform:scale(.97)}
 .profile-friend-card strong{font-size:14px}
 .profile-friend-card small{font-size:12px;color:var(--muted,#9293a4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:600px){.profile-friends-page .feed-heading{align-items:flex-start;flex-direction:column}.profile-friend-card{padding:11px}.profile-friend-card .outline-button{font-size:12px;padding:8px 10px}}
+
+
+/* Saved posts */
+.saved-posts-list{display:grid;gap:14px}
+.saved-post-card{padding:16px}
+.saved-post-card .post-content{white-space:pre-wrap}
+.saved-post-card .post-image{width:100%;max-height:560px;object-fit:cover;border-radius:14px;margin-top:10px}
+.ig-save-post.active{color:var(--accent,#a78bfa)}
