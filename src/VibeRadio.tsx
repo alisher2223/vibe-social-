@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Radio, Headphones, Waves, Music2 } from 'lucide-react'
+import { Radio, Headphones } from 'lucide-react'
 
 const stations = [
   {id:'groovesalad',name:'Chill & Lo-fi',genre:'DOWNTEMPO · CHILL',desc:'Спокойный фон для общения, игр и ночных разговоров.',url:'https://ice.somafm.com/groovesalad',tone:'lilac',icon:'🌙'},
