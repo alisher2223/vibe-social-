@@ -473,13 +473,13 @@ export default function App() {
         if (name.trim().length < 2) throw new Error('Укажи имя не короче 2 символов.')
         if (password.length < 8) throw new Error('Пароль должен содержать не менее 8 символов.')
         if (password !== confirmPassword) throw new Error('Пароли не совпадают.')
-        const { data, error } = await supabase.auth.signUp({ email: login + '@users.vibe.invalid', password, options: { data: { display_name: name.trim(), username: login } } })
+        const { data, error } = await supabase.auth.signUp({ email: login + '@users.vibe.app', password, options: { data: { display_name: name.trim(), username: login } } })
         if (error) throw error
         setPassword(''); setConfirmPassword('')
         if (data.session) { setAuthOpen(false); setNotice('Аккаунт VIBE создан. Добро пожаловать!') }
         else setNotice('Аккаунт создан, но для входа нужно отключить подтверждение email в настройках Supabase.')
       } else {
-        const authEmail = login.includes('@') ? login : login + '@users.vibe.invalid'
+        const authEmail = login.includes('@') ? login : login + '@users.vibe.app'
         const { error } = await supabase.auth.signInWithPassword({ email: authEmail, password })
         if (error) throw error
         setAuthOpen(false); setPassword('')
