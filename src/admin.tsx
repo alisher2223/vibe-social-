@@ -20,6 +20,8 @@ const syntheticEmail = (value: string) => value.includes('@') ? value.trim() : `
 function AdminApp() {
   const [session, setSession] = useState<any>(null)
   const [sessionChecked, setSessionChecked] = useState(false)
+  const [email, setEmail] = useState('')
+  const [emailSent, setEmailSent] = useState(false)
   const [section, setSection] = useState<Section>('dashboard')
   const [stats, setStats] = useState<Record<string, number>>({})
   const [role, setRole] = useState('')
@@ -69,9 +71,32 @@ function AdminApp() {
       setSessionChecked(true)
       if (data.session) void loadDashboard().catch(e => setMessage(e.message))
     })
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => {
+      setSession(next)
+      setSessionChecked(true)
+      if (next) void loadDashboard().catch(e => setMessage(e.message))
+    })
     return () => data.subscription.unsubscribe()
   }, [loadDashboard])
+
+  const sendAdminLink = async (event: React.FormEvent) => {
+    event.preventDefault()
+    if (!supabase || busy) return
+    const cleanEmail = email.trim().toLowerCase()
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)) { setMessage('Введи корректный email.'); return }
+    setBusy(true); setMessage('')
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: cleanEmail,
+        options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + window.location.pathname },
+      })
+      if (error) throw error
+      setEmailSent(true)
+      setMessage('Письмо для входа отправлено. Открой его на этом устройстве и нажми ссылку VIBE Admin.')
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Не удалось отправить ссылку.')
+    } finally { setBusy(false) }
+  }
 
   const signOut = async () => { await supabase?.auth.signOut(); setSession(null); setRows([]); setStats({}); setAccessDenied(false) }
 
@@ -98,11 +123,15 @@ function AdminApp() {
   if (!sessionChecked) return <main className="admin-login"><section className="admin-login-card"><div className="admin-mark">V</div><p className="admin-eyebrow">VIBE ADMIN</p><h1>Проверяем доступ…</h1><p>Проверяем сохранённую сессию VIBE.</p></section></main>
 
   if (!session) return <main className="admin-login"><section className="admin-login-card">
-    <div className="admin-mark">V</div><p className="admin-eyebrow">ВХОД БЕЗ ПОВТОРНОГО ПАРОЛЯ</p><h1>VIBE Admin</h1>
-    <p>Отдельный пароль для админки не нужен. Сначала войди в обычный VIBE в этом же браузере, затем вернись на эту страницу.</p>
+    <div className="admin-mark">V</div><p className="admin-eyebrow">ЗАЩИЩЁННЫЙ ВХОД</p><h1>VIBE Admin</h1>
+    <p>Введи email владельца. Мы отправим одноразовую ссылку для входа — пароль не нужен.</p>
+    <form onSubmit={sendAdminLink}>
+      <label className="admin-email-label">Email<input type="email" autoComplete="email" required value={email} onChange={e => { setEmail(e.target.value); setEmailSent(false) }} placeholder="name@example.com" /></label>
+      <button className="admin-primary admin-email-submit" disabled={busy}>{busy ? 'Отправляем…' : emailSent ? 'Отправить ещё раз' : 'Получить ссылку для входа'}</button>
+    </form>
+    {emailSent && <p className="admin-email-hint">Проверь входящие и папку «Спам». Ссылка одноразовая.</p>}
     {message && <div className="admin-alert">{message}</div>}
-    <a className="admin-primary admin-login-link" href="./">Открыть VIBE и войти</a>
-    <button className="admin-secondary" onClick={() => window.location.reload()}>Я уже вошёл — проверить снова</button>
+    <a className="admin-back-link" href="./">Вернуться в VIBE</a>
   </section></main>
 
   return <div className="admin-shell">
