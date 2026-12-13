@@ -36,7 +36,7 @@ const communityChoices: { group: string; items: [string, string, string][] }[] =
   ]}
 ]
 const initials = (name = 'V') => name.trim().slice(0, 1).toUpperCase()
-const chatMedia = (content: string) => { const match = content.match(/^vibe-media\\|(image|video|audio)\\|([^\\n]+)/); return match ? { type: match[1] as 'image'|'video'|'audio', url: match[2] } : null }
+const chatMedia = (content: string) => { const match = content.match(/^vibe-media\|(image|video|audio)\|([^\n]+)/); return match ? { type: match[1] as 'image'|'video'|'audio', url: match[2] } : null }
 const chatPreview = (content?: string) => { if (!content) return 'Начни общение'; const media = chatMedia(content); return media ? (media.type === 'image' ? '📷 Фото' : media.type === 'video' ? '🎬 Видео' : '🎤 Голосовое сообщение') : content }
 const timeAgo = (date: string) => { const timestamp = new Date(date).getTime(); if (!Number.isFinite(timestamp)) return 'недавно'; const mins = Math.max(0, Math.floor((Date.now() - timestamp) / 60000)); return mins < 1 ? 'только что' : mins < 60 ? `${mins} мин. назад` : mins < 1440 ? `${Math.floor(mins / 60)} ч. назад` : `${Math.floor(mins / 1440)} дн. назад` }
 
