@@ -13,7 +13,7 @@ const stations = [
 type StationId = (typeof stations)[number]['id']
 type LocalTrack = {id:string;name:string;url:string;size:number}
 
-export default function VibeRadio({onNotice}:{onNotice:(message:string)=>void}) {
+export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(message:string)=>void;compact?:boolean;onOpen?:()=>void}) {
  const audioRef=useRef<HTMLAudioElement|null>(null)
  const fileInputRef=useRef<HTMLInputElement|null>(null)
  const objectUrls=useRef<string[]>([])
@@ -97,7 +97,8 @@ export default function VibeRadio({onNotice}:{onNotice:(message:string)=>void}) 
  const displayGenre=mode==='library'?'ЛОКАЛЬНАЯ БИБЛИОТЕКА':station.genre
  const displayDesc=mode==='library'?'Твой трек · воспроизведение с этого устройства':station.desc
 
- return <section className="vibe-radio">
+ return <section className={'vibe-radio'+(compact?' is-compact':'')}>
+  <div className="vibe-radio-mini"><div className="vibe-radio-mini-art">{mode==='radio'?station.icon:'🎧'}</div><div className="vibe-radio-mini-info"><strong>{displayTitle}</strong><small>{mode==='radio'?'VIBE RADIO':'МОЯ МУЗЫКА'} · {playing?'ИГРАЕТ':'ПАУЗА'}</small></div><button type="button" aria-label="Предыдущий трек" onClick={()=>step(-1)}><SkipBack size={17}/></button><button type="button" className="vibe-radio-mini-play" aria-label={playing?'Пауза':'Воспроизвести'} onClick={()=>void play()}>{playing?<Pause size={17}/>:<Play size={17}/>}</button><button type="button" aria-label="Следующий трек" onClick={()=>step(1)}><SkipForward size={17}/></button><button type="button" className="vibe-radio-mini-open" onClick={onOpen}>Открыть плеер</button></div>
   <audio ref={audioRef} preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>step(1)} onError={()=>{setPlaying(false);onNotice(mode==='radio'?'Поток временно недоступен. Попробуй другую волну.':'Не удалось воспроизвести этот аудиофайл.')}}/>
   <input ref={fileInputRef} className="vibe-radio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" multiple onChange={event=>addFiles(event.target.files)}/>
   <div className="vibe-radio-head"><div><span className="eyebrow">VIBE MUSIC · PLAYER</span><h3>Твоя музыка. Твой вайб.</h3><p>Слушай радио или включай собственные аудиофайлы прямо здесь.</p></div><div className="vibe-radio-mark"><Radio size={23}/><span>{playing?'PLAYING':'READY'}</span></div></div>
