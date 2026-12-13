@@ -1085,3 +1085,23 @@ body{
  .pet-species-copy strong{font-size:13px!important}
  .pet-species-copy small{font-size:10px!important}
 }
+
+
+/* Illustrated pet homes and collectible skin previews */
+.pet-home-illustration{width:100%;height:100%;min-height:100px;display:grid;place-items:center;overflow:hidden;border-radius:inherit;background:radial-gradient(circle at 50% 20%,#ffffff22,transparent 52%),linear-gradient(180deg,var(--home-sky),#1b2537 95%)}
+.pet-home-illustration svg{display:block;width:100%;height:100%;max-height:145px;filter:drop-shadow(0 8px 9px #0005)}
+.pet-home-building .pet-home-illustration{width:min(230px,100%);height:130px;min-height:110px;background:linear-gradient(180deg,#ffffff12,transparent)!important}
+.pet-home-card-art .pet-home-illustration{min-height:120px;height:120px;border-radius:14px}
+.pet-home-card-art .pet-home-illustration svg{max-height:120px}
+.pet-skin-art{position:relative;width:100%;height:86px;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#343252,#1b2b3b);margin-bottom:8px}
+.pet-skin-art .pet-character-vector{position:absolute;inset:0;width:100%;height:100%;background:transparent!important}
+.pet-skin-art .pet-character-vector svg{width:82%;height:100%;margin:auto}
+.pet-skin-art>b{position:absolute;right:8px;top:7px;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#171b2ddd;border:1px solid #ffffff25;font-size:17px;box-shadow:0 5px 12px #0005}
+.pet-home-building{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important}
+.pet-home-building small{font-size:10px!important;color:#f5f2ff!important;text-shadow:0 2px 5px #0009}
+.pet-home-card{padding:10px!important}
+.pet-home-card>strong{display:block;margin:9px 2px 4px!important}
+.pet-home-card>small{display:block;min-height:42px;line-height:1.45!important;color:#aeb7c8!important}
+.pet-skin{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+.pet-skin>strong{font-size:12px!important}
+.pet-skin>small{color:#aeb7c8!important}
