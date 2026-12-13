@@ -810,3 +810,153 @@ body{background:radial-gradient(ellipse at 8% 0%,#6541a52e,transparent 34%),radi
  .mobile-nav{justify-content:space-around!important}
  .mobile-nav button{min-width:0!important;flex:1!important}
 }
+
+
+/* VIBE visual direction — reference layout translated into the brand palette */
+:root{
+  --vp-bg:#080912;
+  --vp-surface:#111322;
+  --vp-surface-2:#191a2d;
+  --vp-surface-3:#24213d;
+  --vp-line:#b9a4ff20;
+  --vp-text:#f8f6ff;
+  --vp-muted:#a9a3bd;
+  --vp-purple:#a58bff;
+  --vp-cyan:#54dce0;
+  --vp-pink:#ed86d2;
+}
+html,body{background:#080912!important}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,#583c9a44,transparent 43%),
+    radial-gradient(ellipse at 100% 55%,#34245a22,transparent 36%),
+    #080912!important;
+  color:var(--vp-text)!important;
+}
+.topbar{
+  background:#090a14eF!important;
+  border-bottom:1px solid #a58bff20!important;
+  box-shadow:0 8px 35px #0005!important;
+}
+.brand-mark,.ig-wordmark span{background:linear-gradient(135deg,#bba7ff,#7d5cff 65%,#55d9df)!important}
+.nav-item.active,.top-section-nav button.active{
+  background:linear-gradient(110deg,#9b82ff32,#55d9df12)!important;
+  box-shadow:inset 2px 0 #b49cff,0 5px 18px #8062e51c!important;
+}
+.ig-home{max-width:700px!important}
+.ig-mobile-top{
+  background:#090a14eF!important;
+  border-color:#a58bff20!important;
+  backdrop-filter:blur(22px)!important;
+}
+.ig-wordmark{color:#fff!important}
+.ig-desktop-heading{
+  padding:18px 4px 17px!important;
+  border-color:#a58bff20!important;
+}
+.ig-desktop-heading h1{
+  font-size:clamp(27px,4vw,36px)!important;
+  letter-spacing:-1.2px!important;
+  background:linear-gradient(100deg,#fff 12%,#c6b6ff 68%,#73e1e3)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+}
+.ig-stories{
+  background:linear-gradient(110deg,#17152a88,#11152488)!important;
+  border:1px solid #a58bff20!important;
+  border-radius:20px!important;
+  margin:12px 0 17px!important;
+  padding:15px 13px 16px!important;
+}
+.ig-story-ring{
+  background:conic-gradient(from 20deg,#a58bff,#ed86d2,#55d9df,#a58bff)!important;
+  box-shadow:0 0 18px #9b82ff22!important;
+}
+.ig-story-avatar{background:#111322!important}
+.ig-story-item small{color:#e5def8!important}
+.ig-composer{
+  background:linear-gradient(145deg,#17182a,#111321)!important;
+  border:1px solid #a58bff28!important;
+  border-radius:20px!important;
+  box-shadow:0 12px 32px #0004, inset 0 1px #ffffff08!important;
+}
+.ig-composer-main textarea{color:#f8f6ff!important}
+.ig-composer-footer label,.ig-composer-footer button{
+  color:#d9ceff!important;
+}
+.ig-composer-footer button,.ig-create-top{
+  background:linear-gradient(110deg,#9b82ff,#7658df)!important;
+  color:white!important;
+  border:0!important;
+  border-radius:12px!important;
+  box-shadow:0 7px 22px #8062e544!important;
+}
+.ig-feed-toolbar{
+  align-items:center!important;
+  margin:24px 2px 13px!important;
+}
+.ig-feed-toolbar h2{color:#f6f2ff!important;letter-spacing:-.5px!important}
+.ig-feed-filters button{
+  background:#17182a!important;
+  border:1px solid #a58bff1c!important;
+  color:#bdb6d2!important;
+}
+.ig-feed-filters button.active{
+  background:linear-gradient(110deg,#9b82ff35,#55d9df14)!important;
+  border-color:#a58bff66!important;
+  color:#fff!important;
+}
+.ig-post{
+  background:linear-gradient(145deg,#151626,#10121e)!important;
+  border:1px solid #a58bff22!important;
+  border-radius:21px!important;
+  box-shadow:0 16px 42px #0005!important;
+}
+.ig-post-head{background:linear-gradient(90deg,#ffffff04,transparent)!important}
+.ig-post-actions button.liked,.ig-like-count{color:#c0aaff!important}
+.ig-post-actions button:hover,.ig-top-actions button:hover{color:#bba7ff!important}
+.ig-quick-comment{border-color:#a58bff18!important}
+.ig-quick-comment input{
+  background:#1a1b2d!important;
+  border:1px solid #a58bff1c!important;
+  border-radius:999px!important;
+  color:#fff!important;
+}
+.instagram-profile{
+  background:linear-gradient(145deg,#171629,#10121e)!important;
+  border:1px solid #a58bff2b!important;
+  box-shadow:0 20px 55px #0006!important;
+}
+.instagram-profile-tabs button.active{
+  color:#c3afff!important;
+  border-bottom:2px solid #a58bff!important;
+}
+.profile-control-center{
+  background:linear-gradient(145deg,#171629,#111321)!important;
+  border-color:#a58bff22!important;
+}
+.profile-control-grid>*{
+  background:linear-gradient(145deg,#22203a,#191b2c)!important;
+  border-color:#a58bff20!important;
+}
+.mobile-nav{
+  background:#0a0b16ed!important;
+  border-top:1px solid #a58bff28!important;
+  box-shadow:0 -10px 35px #0006!important;
+  backdrop-filter:blur(22px)!important;
+}
+.mobile-nav button.mobile-nav-active{color:#c1adff!important}
+.mobile-nav button.mobile-nav-active svg{filter:drop-shadow(0 0 8px #a58bff88)!important}
+@media(max-width:760px){
+  .layout{width:100%!important;margin:0 auto!important;padding:0 12px 105px!important}
+  .feed-column{min-width:0!important}
+  .ig-home{width:100%!important;max-width:100%!important}
+  .ig-desktop-heading{padding:15px 3px 13px!important}
+  .ig-desktop-heading h1{font-size:28px!important}
+  .ig-stories{margin:9px 0 14px!important;border-radius:17px!important}
+  .ig-post-list{gap:14px!important}
+  .ig-post{border-radius:17px!important}
+  .ig-post-media img{max-height: min(68vh,620px)!important;object-fit:cover!important}
+  .mobile-nav{padding-bottom:env(safe-area-inset-bottom)!important}
+}
