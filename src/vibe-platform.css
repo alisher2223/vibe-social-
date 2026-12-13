@@ -269,3 +269,33 @@ button,input,textarea,select{font-family:inherit}
 .chat-media-audio{display:block!important;width:min(320px,75vw)!important;max-width:100%!important;min-height:40px!important;accent-color:#9b82ff!important}
 .chat-file-pending{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:8px 12px!important;border-radius:12px!important;background:#8b72ff16!important;border:1px solid #9b82ff30!important;color:#e5ddff!important;font-size:12px!important}
 .chat-file-pending button{border:0!important;background:transparent!important;color:#c9baff!important}
+
+
+/* VIBE Radio v2 — proper playback deck, favorites and station navigation. */
+.vibe-radio-player-controls{display:flex!important;align-items:center!important;gap:12px!important;margin-top:16px!important;min-width:0!important}
+.vibe-radio-player-controls>button{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;flex:0 0 34px!important;border:0!important;border-radius:50%!important;background:#ffffff0c!important;color:#e6e1f7!important}
+.vibe-radio-player-controls>button:hover{background:#ffffff19!important}
+.vibe-radio-player-controls>button.is-favorite,.vibe-radio-station-fav.is-favorite{color:#f08fc8!important}
+.vibe-radio-player-controls>.vibe-radio-play{width:46px!important;height:46px!important;flex-basis:46px!important;background:#f4efff!important;color:#211a35!important;box-shadow:0 5px 22px #0003!important}
+.vibe-radio-volume{display:flex!important;align-items:center!important;gap:8px!important;flex:1!important;min-width:70px!important;color:#b9bfd0!important}
+.vibe-radio-volume input{width:100%!important;min-width:35px!important;accent-color:#b09aff!important}
+.vibe-radio-list-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:18px 0 10px!important}
+.vibe-radio-list-head>div{display:flex!important;align-items:center!important;gap:8px!important;color:#e9e5f7!important;font-size:13px!important}
+.vibe-radio-list-head>div span{font-size:11px!important;color:#9da5b9!important}
+.vibe-radio-list-head>button{display:flex!important;align-items:center!important;gap:6px!important;padding:8px 11px!important;border:1px solid #ffffff14!important;border-radius:999px!important;background:#ffffff08!important;color:#b9bfd0!important;font-size:11px!important}
+.vibe-radio-list-head>button.active{color:#f08fc8!important;border-color:#f08fc844!important;background:#f08fc811!important}
+.vibe-radio-station{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+.vibe-radio-station-main{display:flex!important;align-items:center!important;gap:12px!important;flex:1!important;min-width:0!important;text-align:left!important;border:0!important;background:transparent!important;color:inherit!important;padding:10px!important}
+.vibe-radio-station-main>span{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:12px!important;background:#ffffff0b!important;font-size:20px!important}
+.vibe-radio-station-main>div{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+.vibe-radio-station-main strong{font-size:12px!important;color:#f1eff8!important}
+.vibe-radio-station-main small{font-size:9px!important;color:#969fb4!important;letter-spacing:.5px!important}
+.vibe-radio-station-main>b{margin-left:auto!important;color:#b9aaff!important}
+.vibe-radio-station-fav{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;flex:0 0 34px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#929bb0!important}
+.vibe-radio-station-fav:hover{background:#ffffff0b!important}
+.vibe-radio-eq.is-playing i{animation:vp-eq .7s ease-in-out infinite alternate!important}
+.vibe-radio-eq.is-playing i:nth-child(2n){animation-delay:.2s!important}
+.vibe-radio-eq.is-playing i:nth-child(3n){animation-delay:.4s!important}
+@keyframes vp-eq{from{transform:scaleY(.25);opacity:.55}to{transform:scaleY(1);opacity:1}}
+@media(max-width:620px){.vibe-radio-player-controls{gap:7px!important}.vibe-radio-player-controls>.vibe-radio-play{width:42px!important;height:42px!important;flex-basis:42px!important}.vibe-radio-volume{gap:5px!important}.vibe-radio-station-main{padding:9px 6px!important}}
+@media(prefers-reduced-motion:reduce){.vibe-radio-eq.is-playing i{animation:none!important}}
