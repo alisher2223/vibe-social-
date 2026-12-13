@@ -48,6 +48,9 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
  const myTurn=Boolean(room&&room.status==='playing'&&room.turn_user_id===userId)
  useEffect(()=>{
   if(!room||!supabase)return
+  remoteVoiceReadyRef.current=false
+  offerSentRef.current=false
+  voiceOnRef.current=false
   const channel=supabase.channel('vibe-game-room-'+room.id,{config:{broadcast:{self:false},presence:{key:userId||'guest'}}})
    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+room.id},payload=>setRoom(payload.new as Room))
    .on('broadcast',{event:'chat'},({payload})=>setMessages(prev=>[...prev,{...payload,mine:false}].slice(-80)))
