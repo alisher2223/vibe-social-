@@ -134,10 +134,6 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
         remoteStreams.current.delete(String(payload.from))
         setRemoteVersion(v => v + 1)
       })
-      channel.on('broadcast', { event: 'chat' }, ({ payload }) => {
-        if (payload.from === userId) return
-        setChat(current => [...current.slice(-79), { id: String(payload.id), userId: String(payload.from), name: String(payload.name || 'Участник'), text: String(payload.text || ''), at: Date.now() }])
-      })
       await channel.subscribe(async (status: string) => {
         if (status === 'SUBSCRIBED') {
           await channel.track({ name: displayName, joined_at: new Date().toISOString() })
