@@ -1105,3 +1105,32 @@ body{
 .pet-skin{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
 .pet-skin>strong{font-size:12px!important}
 .pet-skin>small{color:#aeb7c8!important}
+
+
+/* VIBE 3D companion sprites — generated high-detail animal artwork */
+.pet-3d-sprite{
+  width:100%;height:100%;min-height:112px;display:block;position:relative;
+  background-image:url('/vibe-social-/vibe-pets.webp');
+  background-repeat:no-repeat;background-size:300% 200%;
+  background-color:transparent!important;
+  filter:drop-shadow(0 12px 12px color-mix(in srgb,var(--pet-shadow) 34%,transparent));
+  transform-origin:50% 82%;
+  animation:vibe-pet-idle 3.8s ease-in-out infinite;
+  will-change:transform,filter;
+}
+.pet-3d-sprite:after{
+  content:"";position:absolute;inset:10% 13% 7%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 100%,#080b1660,transparent 64%);
+  opacity:.38;pointer-events:none;mix-blend-mode:multiply;
+}
+.pet-3d-sprite:hover{animation-duration:1.25s;filter:drop-shadow(0 16px 17px color-mix(in srgb,var(--pet-shadow) 48%,transparent)) brightness(1.07)}
+.pet-scene-friend .pet-3d-sprite{min-height:150px;filter:drop-shadow(0 15px 15px #080b1670);animation:vibe-pet-home-idle 4.4s ease-in-out infinite}
+.pet-species-visual .pet-3d-sprite{min-height:128px}
+.pet-hero-avatar .pet-3d-sprite{min-height:100%;background-size:300% 200%}
+.store-product-card .store-item-art .pet-3d-sprite{position:absolute;inset:0;min-height:0;border-radius:18px;background-size:300% 200%}
+.pet-skin-art .pet-3d-sprite{position:absolute;inset:0;min-height:0;background-size:300% 200%}
+.pet-character-fallback{display:grid;place-items:center;min-height:112px;font-size:74px;filter:drop-shadow(0 12px 12px #0006);animation:vibe-pet-idle 3.8s ease-in-out infinite}
+.pet-character-fallback span{line-height:1}
+@keyframes vibe-pet-idle{0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-7px) rotate(1deg) scale(1.025)}}
+@keyframes vibe-pet-home-idle{0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-10px) rotate(1deg) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.pet-3d-sprite,.pet-character-fallback{animation:none!important}}
