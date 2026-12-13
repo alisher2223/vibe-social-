@@ -28,8 +28,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
  const streamRef=useRef<MediaStream|null>(null)
  const peerRef=useRef<RTCPeerConnection|null>(null)
  const remoteAudioRef=useRef<HTMLAudioElement|null>(null)
- const audioContextRef=useRef<AudioContext|null>(null)
- const musicTimerRef=useRef<number|null>(null)
+ const roomMusicAudioRef=useRef<HTMLAudioElement|null>(null)
  const voiceOnRef=useRef(false)
  const remoteVoiceReadyRef=useRef(false)
  const offerSentRef=useRef(false)
@@ -63,7 +62,8 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
   const channel=supabase.channel('vibe-game-room-'+room.id,{config:{broadcast:{self:false},presence:{key:userId||'guest'}}})
    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+room.id},payload=>setRoom(payload.new as Room))
    .on('broadcast',{event:'chat'},({payload})=>setMessages(prev=>[...prev,{...payload,mine:false}].slice(-80)))
-   .on('broadcast',{event:'music'},({payload})=>{playRoomMusic(payload.mode,false);onNotice('Ведущий сменил музыку комнаты.')})
+   .on('broadcast',{event:'music'},({payload})=>{if(['lofi','dream','night'].includes(payload.mode)){playRoomMusic(payload.mode,false);onNotice('Ведущий сменил музыку комнаты.')}})
+   .on('broadcast',{event:'music-stop'},()=>stopRoomMusic(false))
    .on('broadcast',{event:'signal'},async({payload})=>{
      if(!peerRef.current)return
      try{
@@ -112,14 +112,20 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
   }catch{stopVoice();onNotice('Нет доступа к микрофону. Разреши доступ в настройках браузера.')}
  }
  const toggleVoice=()=>voiceOn?stopVoice():void joinVoice()
- const stopRoomMusic=()=>{if(musicTimerRef.current!==null)window.clearInterval(musicTimerRef.current);musicTimerRef.current=null;audioContextRef.current?.close();audioContextRef.current=null}
+ const stopRoomMusic=(broadcast=false)=>{
+  const audio=roomMusicAudioRef.current
+  if(audio){audio.pause();audio.removeAttribute('src');audio.load()}
+  if(broadcast)void channelRef.current?.send({type:'broadcast',event:'music-stop',payload:{}})
+ }
  const playRoomMusic=(mode:'lofi'|'dream'|'night',broadcast=true)=>{
-  setMusicMode(mode);if(broadcast)void channelRef.current?.send({type:'broadcast',event:'music',payload:{mode}})
-  stopRoomMusic();const Ctx=window.AudioContext;if(!Ctx){onNotice('Браузер не поддерживает музыку.');return}
-  const ctx=new Ctx();audioContextRef.current=ctx;void ctx.resume()
-  const notes=mode==='lofi'?[220,261.63,329.63,392]:mode==='dream'?[261.63,329.63,392,493.88]:[196,246.94,293.66,369.99];let i=0
-  const play=()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.001,ctx.currentTime);g.gain.linearRampToValueAtTime(.12,ctx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.9);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.95)}
-  play();musicTimerRef.current=window.setInterval(play,600)
+  const audio=roomMusicAudioRef.current
+  if(!audio){onNotice('Музыкальный плеер комнаты ещё не готов.');return}
+  if(musicMode===mode&&!audio.paused){stopRoomMusic(broadcast);return}
+  const streams={lofi:'https://ice.somafm.com/groovesalad',dream:'https://ice.somafm.com/lush',night:'https://ice.somafm.com/secretagent'}
+  setMusicMode(mode)
+  if(broadcast)void channelRef.current?.send({type:'broadcast',event:'music',payload:{mode}})
+  audio.pause();audio.src=streams[mode];audio.load()
+  void audio.play().catch(()=>onNotice('Браузер заблокировал музыку комнаты. Нажми на выбранную волну ещё раз, чтобы включить её.'))
  }
  const create=async()=>{
   if(!userId||!supabase){onNotice('Войди в аккаунт, чтобы играть онлайн.');return}
@@ -163,7 +169,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
   :<div className="online-mini-match"><div className="online-mini-roomline"><div><span className="eyebrow">КОД ПРИГЛАШЕНИЯ</span><strong>{room.invite_code}</strong></div><button className="outline-button" onClick={()=>void copy()}><Copy size={14}/>{copied?'Скопировано':'Копировать'}</button></div><div className="online-mini-status">{room.status==='waiting'?'Ждём второго игрока…':room.status==='finished'?(room.winner_id?'Победитель: '+(room.winner_id===userId?'ты!':'соперник'):'Ничья!'):room.status==='cancelled'?'Комната закрыта':myTurn?'Твой ход — '+symbol:'Ход соперника'}</div><div className="online-tic-board">{board.map((cell,index)=><button key={index} disabled={!myTurn||Boolean(cell)||busy} onClick={()=>void move(index)} className={'online-tic-cell '+(cell==='X'?'tic-x':cell==='O'?'tic-o':'')}>{cell||<span>·</span>}</button>)}</div><div className="online-mini-players"><span><b className="tic-x">X</b> Ты: {symbol==='X'?'играешь за X':'играешь за O'}</span><span><Users size={14}/> {roomMembers} в комнате</span></div>
    <div className="vibe-room-social">
     <div className="vibe-room-toolbar"><span><MessageCircle size={15}/> ОБЩЕНИЕ КОМАНДЫ</span><button className={voiceOn?'voice-active':''} onClick={toggleVoice}>{voiceOn?<Mic size={15}/>:<MicOff size={15}/>} {voiceOn?'Выйти из голоса':'Голосовой чат'}</button></div>
-    <audio ref={remoteAudioRef} autoPlay playsInline/>
+    <audio ref={remoteAudioRef} autoPlay playsInline/><audio ref={roomMusicAudioRef} preload="none" onError={()=>onNotice('Музыкальный поток комнаты временно недоступен.')}/>
     <div className="vibe-room-music"><div><Music size={16}/><span><b>Музыка комнаты</b><small>Выбор ведущего синхронизируется у участников</small></span></div><div className="vibe-room-moods">{(['lofi','dream','night'] as const).map(m=><button key={m} className={musicMode===m?'active':''} onClick={()=>playRoomMusic(m)}>{m==='lofi'?'☁️ Lo-fi':m==='dream'?'🌊 Dream':'🌃 Night'}</button>)}</div></div>
     <div className="vibe-room-chat"><div className="vibe-room-chatlog">{messages.length?messages.map(m=><div key={m.id} className={m.mine?'mine':''}><b>{m.mine?'Ты':m.name}</b><span>{m.text}</span></div>):<p>Пока тихо. Напиши что-нибудь команде 👋</p>}</div><div className="vibe-room-compose"><input value={chatText} onChange={e=>setChatText(e.target.value)} onKeyDown={e=>e.key==='Enter'&&void sendChat()} placeholder="Сообщение команде…"/><button disabled={!chatText.trim()} onClick={()=>void sendChat()}><Send size={16}/></button></div></div>
    </div>
