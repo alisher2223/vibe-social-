@@ -116,7 +116,6 @@ export default function App() {
   const [conversations, setConversations] = useState<ConversationRow[]>([])
   const [activeConversation, setActiveConversation] = useState<string | null>(null)
   const [conversationSearch, setConversationSearch] = useState('')
-  const [datingCityFilter, setDatingCityFilter] = useState('all')
   const [datingCityToAdd, setDatingCityToAdd] = useState('')
   const [datingSelectedCities, setDatingSelectedCities] = useState<string[]>([])
   const [messages, setMessages] = useState<MessageRow[]>([])
@@ -882,7 +881,7 @@ export default function App() {
   const signOut = async () => { const { error } = await supabase?.auth.signOut() || { error: null }; if (error) { setNotice('Не удалось выйти: ' + error.message); return } setSession(null); setProfile(null); setPosts(demoPosts); setLikedPostIds([]); setSavedPostIds([]); setSavedPosts([]); setFollowingIds([]); setPeople([]); setMatchedPeople([]); setBlockedPeople([]); setConversations([]); setMessages([]); setActiveConversation(null); setNotifications([]); setUnreadCount(0); setWalletBalance(null); setCoinTransactions([]); setActiveGroup(null); setGroupPosts([]); setActiveTab('feed'); setNotice('Ты вышел из аккаунта.') }
   const openAuth = (mode: 'login' | 'signup' = 'signup') => { setAuthMode(mode); setAuthOpen(true); setNotice('') }
   const visibleFeedPosts = posts.filter(post => feedFilter === 'mine' ? post.user_id === session?.user?.id : feedFilter === 'following' ? Boolean(post.user_id && followingIds.includes(post.user_id)) : true)
-  const visiblePeople = people.filter(person => (peopleMode !== 'dating' || person.dating_enabled) && (peopleMode !== 'dating' || datingSelectedCities.length === 0 || datingSelectedCities.includes(person.city || '')) && (datingCityFilter === 'all' || person.city === datingCityFilter) && (person.display_name + ' ' + person.username + ' ' + (person.city || '')).toLowerCase().includes(searchQuery.trim().toLowerCase()))
+  const visiblePeople = people.filter(person => (peopleMode !== 'dating' || person.dating_enabled) && (peopleMode !== 'dating' || datingSelectedCities.length === 0 || datingSelectedCities.includes(person.city || '')) && (person.display_name + ' ' + person.username + ' ' + (person.city || '')).toLowerCase().includes(searchQuery.trim().toLowerCase()))
   const tajikistanDatingCities = ['Душанбе','Худжанд','Бохтар','Куляб','Истаравшан','Турсунзаде','Вахдат','Исфара','Канибадам','Пенджикент','Гиссар','Хорог','Нурек','Яван','Дангара','Фархор','Восе','Пяндж','Шахритус','Айни','Гулистон','Бустон','Левакант','Рогун','Табошар','Адрасман']
   const addDatingCity = () => {
     if (datingCityToAdd && !datingSelectedCities.includes(datingCityToAdd)) setDatingSelectedCities(current => [...current, datingCityToAdd])
