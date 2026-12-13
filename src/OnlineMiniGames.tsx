@@ -33,6 +33,11 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
  const voiceOnRef=useRef(false)
  const remoteVoiceReadyRef=useRef(false)
  const offerSentRef=useRef(false)
+ const pendingIceRef=useRef<RTCIceCandidateInit[]>([])
+ const flushPendingIce=async(peer:RTCPeerConnection)=>{
+  const pending=pendingIceRef.current.splice(0)
+  for(const candidate of pending)await peer.addIceCandidate(candidate)
+ }
  const sendVoiceOffer=async(channel:any)=>{
   const peer=peerRef.current
   if(!peer||offerSentRef.current)return
@@ -58,9 +63,9 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
    .on('broadcast',{event:'signal'},async({payload})=>{
      if(!peerRef.current)return
      try{
-       if(payload.type==='offer'){await peerRef.current.setRemoteDescription(payload.description);const answer=await peerRef.current.createAnswer();await peerRef.current.setLocalDescription(answer);await channel.send({type:'broadcast',event:'signal',payload:{type:'answer',description:peerRef.current.localDescription}})}
-       else if(payload.type==='answer')await peerRef.current.setRemoteDescription(payload.description)
-       else if(payload.type==='candidate'&&payload.candidate)await peerRef.current.addIceCandidate(payload.candidate)
+       if(payload.type==='offer'){await peerRef.current.setRemoteDescription(payload.description);await flushPendingIce(peerRef.current);const answer=await peerRef.current.createAnswer();await peerRef.current.setLocalDescription(answer);await channel.send({type:'broadcast',event:'signal',payload:{type:'answer',description:peerRef.current.localDescription}})}
+       else if(payload.type==='answer'){await peerRef.current.setRemoteDescription(payload.description);await flushPendingIce(peerRef.current)}
+       else if(payload.type==='candidate'&&payload.candidate){if(peerRef.current.remoteDescription)await peerRef.current.addIceCandidate(payload.candidate);else pendingIceRef.current.push(payload.candidate)}
      }catch{onNotice('Не удалось установить голосовое соединение. Попробуй подключиться ещё раз.')}
    })
    .on('broadcast',{event:'voice-ready'},async()=>{
@@ -74,7 +79,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
  },[room?.id])
  useEffect(()=>()=>{stopVoice();stopRoomMusic()},[])
  const sendChat=async()=>{const text=chatText.trim();if(!text||!channelRef.current)return;const msg={id:crypto.randomUUID(),name:'Игрок',text,mine:true};setMessages(v=>[...v,msg].slice(-80));setChatText('');await channelRef.current.send({type:'broadcast',event:'chat',payload:msg})}
- const stopVoice=()=>{streamRef.current?.getTracks().forEach(t=>t.stop());streamRef.current=null;peerRef.current?.close();peerRef.current=null;voiceOnRef.current=false;offerSentRef.current=false;setVoiceOn(false)}
+ const stopVoice=()=>{streamRef.current?.getTracks().forEach(t=>t.stop());streamRef.current=null;peerRef.current?.close();peerRef.current=null;voiceOnRef.current=false;offerSentRef.current=false;pendingIceRef.current=[];setVoiceOn(false)}
  const joinVoice=async()=>{
   if(!room||!channelRef.current)return
   try{
@@ -83,6 +88,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
    stream.getTracks().forEach(track=>peer.addTrack(track,stream))
    peer.ontrack=e=>{if(remoteAudioRef.current)remoteAudioRef.current.srcObject=e.streams[0]}
    peer.onicecandidate=e=>{if(e.candidate)void channelRef.current?.send({type:'broadcast',event:'signal',payload:{type:'candidate',candidate:e.candidate}})}
+   pendingIceRef.current=[]
    voiceOnRef.current=true
    setVoiceOn(true)
    if(room.host_id===userId){
@@ -92,7 +98,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
     await channelRef.current.send({type:'broadcast',event:'voice-ready',payload:{userId}})
     onNotice('Микрофон включён. Подключаем голосовой чат…')
    }
-  }catch{onNotice('Нет доступа к микрофону. Разреши доступ в настройках браузера.')}
+  }catch{stopVoice();onNotice('Нет доступа к микрофону. Разреши доступ в настройках браузера.')}
  }
  const toggleVoice=()=>voiceOn?stopVoice():void joinVoice()
  const stopRoomMusic=()=>{if(musicTimerRef.current!==null)window.clearInterval(musicTimerRef.current);musicTimerRef.current=null;audioContextRef.current?.close();audioContextRef.current=null}
