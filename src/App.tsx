@@ -557,13 +557,6 @@ export default function App() {
     else setMessages((data || []) as MessageRow[])
   }
 
-  const sendQuickReaction = async (emoji: string) => {
-    if (!supabase || !session || !activeConversation) { setNotice('Сначала открой диалог.'); return }
-    const { data, error } = await supabase.from('messages').insert({ conversation_id: activeConversation, sender_id: session.user.id, content: emoji }).select('*').single()
-    if (error) setNotice('Не удалось отправить реакцию: ' + error.message)
-    else { const sent = data as MessageRow; setMessages(current => current.some(item => item.id === sent.id) ? current : [...current, sent]); setConversations(current => current.map(row => row.conversation_id === sent.conversation_id ? { ...row, last_message: chatPreview(sent.content), last_at: sent.created_at } : row).sort((a,b) => (b.last_at || '').localeCompare(a.last_at || ''))) }
-  }
-
   const sendMessage = async (event: FormEvent) => {
     event.preventDefault()
     if (!supabase || !session || !activeConversation || (!messageDraft.trim() && !messageFile) || busy) return
