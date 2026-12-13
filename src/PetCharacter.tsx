@@ -32,7 +32,6 @@ const palettes: Record<string, Palette> = {
 const catLike = new Set(['cat','tiger','lion','fox','wolf','snow_leopard','red_panda'])
 const floppy = new Set(['dog','bear','otter','capybara'])
 const longEars = new Set(['rabbit','deer','horse'])
-const birds = new Set(['owl','penguin'])
 export default function PetCharacter({ speciesId, className = '' }: Props) {
  const uid = useId().replace(/:/g,'')
  const p = palettes[speciesId] || palettes.cat
