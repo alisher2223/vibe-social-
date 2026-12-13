@@ -1,180 +1,171 @@
-import { useEffect, useRef, useState } from 'react'
-import { Radio, Headphones, Play, Pause, Heart, SkipBack, SkipForward, Volume2, ListMusic, Upload, Music2, Trash2 } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Search, Play, Pause, SkipBack, SkipForward, Heart, ListMusic, Disc3, Music2, Volume2, Plus, ChevronDown, LoaderCircle, Radio, Headphones, X } from 'lucide-react'
 
-const stations = [
-  {id:'groovesalad',name:'Chill & Lo-fi',genre:'DOWNTEMPO · CHILL',desc:'Спокойный фон для общения, игр и ночных разговоров.',url:'https://ice5.somafm.com/groovesalad-128-mp3',fallback:['https://ice6.somafm.com/groovesalad-128-mp3','https://ice4.somafm.com/groovesalad-128-mp3','https://ice1.somafm.com/groovesalad-128-mp3','https://ice2.somafm.com/groovesalad-128-mp3'],tone:'lilac',icon:'🌙'},
-  {id:'lush',name:'Dream Pop',genre:'DREAM · INDIE',desc:'Мягкие мелодии и атмосферное звучание.',url:'https://ice5.somafm.com/lush-128-mp3',fallback:['https://ice6.somafm.com/lush-128-mp3','https://ice4.somafm.com/lush-128-mp3','https://ice1.somafm.com/lush-128-mp3','https://ice2.somafm.com/lush-128-mp3'],tone:'pink',icon:'🌸'},
-  {id:'beatblender',name:'VIBE Flow',genre:'DEEP · ELECTRONIC',desc:'Ритм для долгих игровых сессий.',url:'https://ice5.somafm.com/beatblender-128-mp3',fallback:['https://ice4.somafm.com/beatblender-128-mp3','https://ice6.somafm.com/beatblender-128-mp3','https://ice1.somafm.com/beatblender-128-mp3','https://ice2.somafm.com/beatblender-128-mp3'],tone:'blue',icon:'💿'},
-  {id:'dronezone',name:'Space Ambient',genre:'AMBIENT · SPACE',desc:'Космическая атмосфера, чтобы перезагрузиться.',url:'https://ice5.somafm.com/dronezone-128-mp3',fallback:['https://ice6.somafm.com/dronezone-128-mp3','https://ice4.somafm.com/dronezone-128-mp3','https://ice1.somafm.com/dronezone-128-mp3','https://ice2.somafm.com/dronezone-128-mp3'],tone:'cyan',icon:'🪐'},
-  {id:'secretagent',name:'Night Drive',genre:'CINEMATIC · JAZZ',desc:'Музыка для ночного города и дороги.',url:'https://ice5.somafm.com/secretagent-128-mp3',fallback:['https://ice6.somafm.com/secretagent-128-mp3','https://ice4.somafm.com/secretagent-128-mp3','https://ice1.somafm.com/secretagent-128-mp3','https://ice2.somafm.com/secretagent-128-mp3'],tone:'amber',icon:'🌃'},
-  {id:'defcon',name:'Cyber Pulse',genre:'SYNTH · ELECTRO',desc:'Электронная энергия и цифровой вайб.',url:'https://ice5.somafm.com/defcon-128-mp3',fallback:['https://ice6.somafm.com/defcon-128-mp3','https://ice4.somafm.com/defcon-128-mp3','https://ice1.somafm.com/defcon-128-mp3','https://ice2.somafm.com/defcon-128-mp3'],tone:'violet',icon:'⚡'}
-] as const
-type StationId = (typeof stations)[number]['id']
-type LocalTrack = {id:string;name:string;url:string;size:number}
-type StoredTrack = {id:string;name:string;blob:Blob;size:number}
+type AudiusTrack = {
+  id: string
+  title: string
+  duration?: number
+  artwork?: Record<string, string> | null
+  user?: { name?: string; handle?: string }
+  genre?: string
+  mood?: string
+  album?: { title?: string } | null
+  permalink?: string
+}
+type Playlist = { id: string; name: string; trackIds: string[] }
+type Tab = 'discover' | 'search' | 'playlists' | 'favorites' | 'albums'
+const API = 'https://discoveryprovider.audius.co/v1'
+const APP_NAME = 'VIBE'
 
-const openLibraryDatabase = (): Promise<IDBDatabase> => new Promise((resolve,reject)=>{
- if(typeof indexedDB==='undefined'){reject(new Error('IndexedDB недоступен'));return}
- const request=indexedDB.open('vibe-audio-library',1)
- request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('tracks'))db.createObjectStore('tracks',{keyPath:'id'})}
- request.onsuccess=()=>resolve(request.result)
- request.onerror=()=>reject(request.error||new Error('Не удалось открыть библиотеку'))
-})
-const readLibraryFiles = async (): Promise<StoredTrack[]> => {
- const db=await openLibraryDatabase()
- try{return await new Promise((resolve,reject)=>{const request=db.transaction('tracks','readonly').objectStore('tracks').getAll();request.onsuccess=()=>resolve(request.result as StoredTrack[]);request.onerror=()=>reject(request.error)})}
- finally{db.close()}
+async function audius(path: string): Promise<any> {
+  const response = await fetch(`${API}${path}`)
+  if (!response.ok) throw new Error(`Музыкальный каталог временно недоступен (${response.status}).`)
+  const json = await response.json()
+  if (json?.data === undefined) throw new Error('Музыкальный сервис вернул пустой ответ.')
+  return json.data
 }
-const saveLibraryFile = async (id:string,name:string,file:File): Promise<void> => {
- const db=await openLibraryDatabase()
- try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').put({id,name,blob:file,size:file.size});tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Сохранение отменено'))})}
- finally{db.close()}
+const artwork = (track: AudiusTrack) => track.artwork?.['480x480'] || track.artwork?.['150x150'] || ''
+const formatTime = (seconds = 0) => {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 }
-const deleteLibraryFile = async (id:string): Promise<void> => {
- const db=await openLibraryDatabase()
- try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Удаление отменено'))})}
- finally{db.close()}
+const readStored = <T,>(key: string, fallback: T): T => {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback } catch { return fallback }
 }
 
-export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(message:string)=>void;compact?:boolean;onOpen?:()=>void}) {
- const audioRef=useRef<HTMLAudioElement|null>(null)
- const fileInputRef=useRef<HTMLInputElement|null>(null)
- const objectUrls=useRef<string[]>([])
- const streamSources=useRef<string[]>([])
- const streamIndex=useRef(0)
- const [active,setActive]=useState<StationId>('groovesalad')
- const [mode,setMode]=useState<'radio'|'library'>('radio')
- const [playing,setPlaying]=useState(false)
- const [volume,setVolume]=useState(72)
- const [favorites,setFavorites]=useState<StationId[]>([])
- const [favoritesLoaded,setFavoritesLoaded]=useState(false)
- const [showFavorites,setShowFavorites]=useState(false)
- const [tracks,setTracks]=useState<LocalTrack[]>([])
- const [libraryLoaded,setLibraryLoaded]=useState(false)
- const [currentTrackId,setCurrentTrackId]=useState<string|null>(null)
- const station=stations.find(item=>item.id===active) || stations[0]
- const currentTrack=tracks.find(track=>track.id===currentTrackId) || null
+export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNotice: (message: string) => void; compact?: boolean; onOpen: () => void }) {
+  const [tab, setTab] = useState<Tab>('discover')
+  const [tracks, setTracks] = useState<AudiusTrack[]>([])
+  const [searchResults, setSearchResults] = useState<AudiusTrack[]>([])
+  const [query, setQuery] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [catalogError, setCatalogError] = useState('')
+  const [current, setCurrent] = useState<AudiusTrack | null>(null)
+  const [playing, setPlaying] = useState(false)
+  const [favorites, setFavorites] = useState<string[]>(() => readStored('vibe-music-favorites', []))
+  const [playlists, setPlaylists] = useState<Playlist[]>(() => readStored('vibe-music-playlists', []))
+  const [activePlaylist, setActivePlaylist] = useState<string | null>(null)
+  const [newPlaylist, setNewPlaylist] = useState('')
+  const [showCreate, setShowCreate] = useState(false)
+  const [volume, setVolume] = useState(75)
+  const [progress, setProgress] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
- useEffect(()=>{
-  try {
-   const saved=JSON.parse(localStorage.getItem('vibe-radio-favorites')||'[]')
-   if(Array.isArray(saved))setFavorites(saved.filter((id):id is StationId=>stations.some(item=>item.id===id)))
-  } catch { /* Ignore invalid local preference data. */ }
-  finally { setFavoritesLoaded(true) }
- },[])
- useEffect(()=>{if(!favoritesLoaded)return;try{localStorage.setItem('vibe-radio-favorites',JSON.stringify(favorites))}catch{/* Storage may be unavailable. */}},[favorites,favoritesLoaded])
- useEffect(()=>{
-  let cancelled=false
-  void readLibraryFiles().then(saved=>{
-   if(cancelled)return
-   const restored=saved.filter(item=>item.blob instanceof Blob).map(item=>{const url=URL.createObjectURL(item.blob);objectUrls.current.push(url);return{id:item.id,name:item.name,url,size:item.size||item.blob.size}})
-   setTracks(restored);setCurrentTrackId(restored[0]?.id||null);setLibraryLoaded(true)
-  }).catch(()=>{if(!cancelled){setLibraryLoaded(true);onNotice('Не удалось открыть локальную музыкальную библиотеку. Проверь доступное место в памяти браузера.')}})
-  return()=>{cancelled=true}
- },[])
- useEffect(()=>{if(audioRef.current)audioRef.current.volume=volume/100},[volume])
- useEffect(()=>()=>{const audio=audioRef.current;if(audio){audio.pause();audio.removeAttribute('src');audio.load()}objectUrls.current.forEach(url=>URL.revokeObjectURL(url))},[])
- const startSource=(source:string, fallback:string[] = [])=>{
-  const audio=audioRef.current
-  if(!audio)return
-  streamSources.current=[source,...fallback]
-  streamIndex.current=0
-  audio.pause();audio.src=source;audio.load()
-  void audio.play().then(()=>setPlaying(true)).catch(()=>{
-   if(streamSources.current.length>1){
-    streamIndex.current=1;audio.src=streamSources.current[1];audio.load()
-    void audio.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);onNotice('Радиопоток не отвечает. Попробуй другую станцию или проверь интернет.')})
-   }else{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')}
-  })
- }
- const play=async()=>{
-  const audio=audioRef.current
-  if(!audio)return
-  if(playing){audio.pause();setPlaying(false);return}
-  if(mode==='library'&&!currentTrack){onNotice('Сначала добавь аудиофайлы в свою библиотеку.');fileInputRef.current?.click();return}
-  const source=mode==='radio'?station.url:currentTrack?.url
-  if(!source){onNotice('Сначала выбери музыку для воспроизведения.');return}
-  if(audio.src!==source){startSource(source,mode==='radio'?[...station.fallback]:[]);return}
-  try{await audio.play();setPlaying(true)}
-  catch{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')}
- }
- const choose=(id:StationId)=>{
-  const selected=stations.find(item=>item.id===id)||stations[0]
-  setMode('radio');setActive(id)
-  if(id===active&&mode==='radio'){if(!playing)void play();return}
-  setPlaying(true);startSource(selected.url,[...selected.fallback])
- }
- const chooseTrack=(track:LocalTrack)=>{
-  if(mode==='library'&&currentTrackId===track.id){if(!playing)void play();return}
-  setCurrentTrackId(track.id);setMode('library');setPlaying(true);startSource(track.url)
- }
- const step=(direction:number)=>{
-  if(mode==='library'&&tracks.length){
-   const index=tracks.findIndex(item=>item.id===currentTrackId)
-   const next=tracks[(Math.max(0,index)+direction+tracks.length)%tracks.length]
-   chooseTrack(next);return
+  useEffect(() => {
+    let cancelled = false
+    setLoading(true)
+    audius(`/tracks/trending?limit=24&app_name=${APP_NAME}`)
+      .then((data: AudiusTrack[]) => { if (!cancelled) { setTracks(data || []); setCatalogError('') } })
+      .catch(error => { if (!cancelled) setCatalogError(error instanceof Error ? error.message : 'Не удалось загрузить каталог.') })
+      .finally(() => { if (!cancelled) setLoading(false) })
+    return () => { cancelled = true }
+  }, [])
+
+  useEffect(() => { localStorage.setItem('vibe-music-favorites', JSON.stringify(favorites)) }, [favorites])
+  useEffect(() => { localStorage.setItem('vibe-music-playlists', JSON.stringify(playlists)) }, [playlists])
+  useEffect(() => { if (audioRef.current) audioRef.current.volume = volume / 100 }, [volume])
+  useEffect(() => () => { if (searchTimer.current) clearTimeout(searchTimer.current) }, [])
+
+  const runSearch = (value: string) => {
+    setQuery(value)
+    if (searchTimer.current) clearTimeout(searchTimer.current)
+    if (!value.trim()) { setSearchResults([]); return }
+    searchTimer.current = setTimeout(async () => {
+      setLoading(true); setCatalogError('')
+      try {
+        const data = await audius(`/tracks/search?query=${encodeURIComponent(value.trim())}&limit=30&app_name=${APP_NAME}`)
+        setSearchResults(data || [])
+      } catch (error) { setCatalogError(error instanceof Error ? error.message : 'Поиск временно недоступен.') }
+      finally { setLoading(false) }
+    }, 350)
   }
-  const list=showFavorites?stations.filter(item=>favorites.includes(item.id)):stations
-  if(!list.length){onNotice('Добавь станции в избранное, чтобы собрать свою подборку.');return}
-  const index=list.findIndex(item=>item.id===active)
-  const base=index<0?(direction>0?-1:0):index
-  choose(list[(base+direction+list.length)%list.length].id)
- }
- const toggleFavorite=(id:StationId)=>setFavorites(current=>current.includes(id)?current.filter(item=>item!==id):[...current,id])
- const addFiles=async(files:FileList|null)=>{
-  if(!files)return
-  const accepted=Array.from(files).filter(file=>file.type.startsWith('audio/')||/\.(mp3|wav|m4a|ogg|flac|aac|opus)$/i.test(file.name))
-  if(!accepted.length){onNotice('Выбери аудиофайлы: MP3, WAV, M4A, OGG, FLAC и другие поддерживаемые форматы.');return}
-  const tooLarge=accepted.filter(file=>file.size>50*1024*1024)
-  if(tooLarge.length)onNotice('Файлы больше 50 МБ пропущены: '+tooLarge.map(file=>file.name).join(', '))
-  const added:LocalTrack[]=[]
-  for(const file of accepted.filter(item=>item.size<=50*1024*1024)){
-   const id=typeof crypto!=='undefined'&&'randomUUID' in crypto?crypto.randomUUID():`${file.name}-${file.lastModified}-${Math.random().toString(36).slice(2)}`
-   try{await saveLibraryFile(id,file.name.replace(/\.[^.]+$/,''),file);const url=URL.createObjectURL(file);objectUrls.current.push(url);added.push({id,name:file.name.replace(/\.[^.]+$/,''),url,size:file.size})}
-   catch{onNotice('Не удалось сохранить «'+file.name+'». Возможно, в памяти браузера недостаточно места.');break}
-  }
-  if(added.length){setTracks(current=>[...current,...added]);if(!currentTrackId){setCurrentTrackId(added[0].id);setMode('library')}onNotice(`Сохранено треков: ${added.length}. Они останутся в библиотеке на этом устройстве после перезапуска браузера.`)}
-  if(fileInputRef.current)fileInputRef.current.value=''
- }
- const removeTrack=async(id:string)=>{
-  try{await deleteLibraryFile(id)}catch{onNotice('Не удалось удалить трек из сохранённой библиотеки.');return}
-  const removed=tracks.find(track=>track.id===id)
-  if(removed){URL.revokeObjectURL(removed.url);objectUrls.current=objectUrls.current.filter(url=>url!==removed.url)}
-  const next=tracks.filter(track=>track.id!==id)
-  setTracks(next)
-  if(currentTrackId===id){audioRef.current?.pause();audioRef.current?.removeAttribute('src');audioRef.current?.load();setPlaying(false);setCurrentTrackId(next[0]?.id||null);if(next[0])setMode('library')}
- }
- const visibleStations=showFavorites?stations.filter(item=>favorites.includes(item.id)):stations
- const displayTitle=mode==='library'?(currentTrack?.name||'Моя музыка'):station.name
- const displayGenre=mode==='library'?'ЛОКАЛЬНАЯ БИБЛИОТЕКА':station.genre
- const displayDesc=mode==='library'?'Твой трек · воспроизведение с этого устройства':station.desc
 
- return <section className={'vibe-radio'+(compact?' is-compact':'')}>
-  <div className="vibe-radio-mini"><div className="vibe-radio-mini-art">{mode==='radio'?station.icon:'🎧'}</div><div className="vibe-radio-mini-info"><strong>{displayTitle}</strong><small>{mode==='radio'?'VIBE RADIO':'МОЯ МУЗЫКА'} · {playing?'ИГРАЕТ':'ПАУЗА'}</small></div><button type="button" aria-label="Предыдущий трек" onClick={()=>step(-1)}><SkipBack size={17}/></button><button type="button" className="vibe-radio-mini-play" aria-label={playing?'Пауза':'Воспроизвести'} onClick={()=>void play()}>{playing?<Pause size={17}/>:<Play size={17}/>}</button><button type="button" aria-label="Следующий трек" onClick={()=>step(1)}><SkipForward size={17}/></button><button type="button" className="vibe-radio-mini-open" onClick={onOpen}>Открыть плеер</button></div>
-  <audio ref={audioRef} controls preload="none" aria-label="Аудиоплеер VIBE" playsInline onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>step(1)} onError={()=>{const audio=audioRef.current;if(mode==='radio'&&audio&&streamIndex.current+1<streamSources.current.length){streamIndex.current+=1;audio.src=streamSources.current[streamIndex.current];audio.load();void audio.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);onNotice('Оба сервера радиостанции недоступны. Попробуй другую волну.')})}else{setPlaying(false);onNotice(mode==='radio'?'Радиопоток временно недоступен. Проверь интернет или выбери другую волну.':'Не удалось воспроизвести этот аудиофайл.')}}}/>
-  <input ref={fileInputRef} className="vibe-radio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" multiple onChange={event=>void addFiles(event.target.files)}/>
-  <div className="vibe-radio-head"><div><span className="eyebrow">VIBE MUSIC · PLAYER</span><h3>Твоя музыка. Твой вайб.</h3><p>Слушай радио или включай собственные аудиофайлы прямо здесь.</p></div><div className="vibe-radio-mark"><Radio size={23}/><span>{playing?'PLAYING':'READY'}</span></div></div>
-  <div className={'vibe-radio-now radio-'+(mode==='radio'?station.tone:'violet')}>
-   <div className="vibe-radio-art"><span>{mode==='radio'?station.icon:'🎧'}</span><div className={'vibe-radio-eq'+(playing?' is-playing':'')}><i/><i/><i/><i/><i/><i/><i/></div></div>
-   <div className="vibe-radio-info"><small>{playing?'СЕЙЧАС ИГРАЕТ':'ВЫБРАНО'} · {displayGenre}</small><strong>{displayTitle}</strong><p>{displayDesc}</p>
-    <div className="vibe-radio-player-controls">
-     <button type="button" aria-label="Предыдущий трек или станция" onClick={()=>step(-1)}><SkipBack size={18}/></button>
-     <button type="button" className="vibe-radio-play" aria-label={playing?'Пауза':'Воспроизвести'} onClick={()=>void play()}>{playing?<Pause size={20} fill="currentColor"/>:<Play size={20} fill="currentColor"/>}</button>
-     <button type="button" aria-label="Следующий трек или станция" onClick={()=>step(1)}><SkipForward size={18}/></button>
-     <div className="vibe-radio-volume"><Volume2 size={16}/><input aria-label="Громкость" type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></div>
-     {mode==='radio'&&<button type="button" aria-label={favorites.includes(active)?'Убрать из избранного':'Добавить в избранное'} className={favorites.includes(active)?'is-favorite':''} onClick={()=>toggleFavorite(active)}><Heart size={18} fill={favorites.includes(active)?'currentColor':'none'}/></button>}
+  const playTrack = async (track: AudiusTrack) => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (current?.id === track.id && playing) { audio.pause(); setPlaying(false); return }
+    if (current?.id === track.id && audio.src) {
+      try { await audio.play(); setPlaying(true) } catch { onNotice('Браузер не разрешил воспроизведение. Нажми Play ещё раз.'); }
+      return
+    }
+    setCurrent(track); setPlaying(false); setProgress(0)
+    audio.pause()
+    audio.src = `${API}/tracks/${encodeURIComponent(track.id)}/stream?app_name=${APP_NAME}`
+    audio.load()
+    try { await audio.play(); setPlaying(true) }
+    catch { setPlaying(false); onNotice('Не удалось запустить этот трек. Попробуй другой — доступность зависит от автора и источника.'); }
+  }
+
+  const nextTrack = (direction: number) => {
+    const list = tab === 'search' ? searchResults : tab === 'favorites' ? tracks.filter(t => favorites.includes(t.id)) : tracks
+    if (!list.length) return
+    const index = list.findIndex(t => t.id === current?.id)
+    const next = list[(Math.max(0, index) + direction + list.length) % list.length]
+    void playTrack(next)
+  }
+  const toggleFavorite = (id: string) => setFavorites(items => items.includes(id) ? items.filter(x => x !== id) : [...items, id])
+  const createPlaylist = () => {
+    const name = newPlaylist.trim()
+    if (!name) return
+    const item = { id: `pl-${Date.now()}`, name, trackIds: [] }
+    setPlaylists(items => [...items, item]); setActivePlaylist(item.id); setNewPlaylist(''); setShowCreate(false); setTab('playlists')
+  }
+  const addToPlaylist = (playlistId: string, trackId: string) => {
+    setPlaylists(items => items.map(p => p.id === playlistId ? { ...p, trackIds: p.trackIds.includes(trackId) ? p.trackIds : [...p.trackIds, trackId] } : p))
+    onNotice('Трек добавлен в плейлист.')
+  }
+  const allKnown = useMemo(() => [...tracks, ...searchResults].filter((t, i, arr) => arr.findIndex(x => x.id === t.id) === i), [tracks, searchResults])
+  const displayed = tab === 'search' ? searchResults : tab === 'favorites' ? allKnown.filter(t => favorites.includes(t.id)) : tab === 'playlists' && activePlaylist ? allKnown.filter(t => playlists.find(p => p.id === activePlaylist)?.trackIds.includes(t.id)) : tracks
+  const albums = useMemo(() => {
+    const map = new Map<string, AudiusTrack>()
+    allKnown.forEach(t => { const name = t.album?.title; if (name) map.set(name, t) })
+    return [...map.entries()]
+  }, [allKnown])
+  const currentArtwork = current ? artwork(current) : ''
+
+  if (compact) return <section className="vibe-music-mini">
+    <div className="vibe-music-mini-cover">{currentArtwork ? <img src={currentArtwork} alt=""/> : <Disc3 size={22}/>}</div>
+    <div className="vibe-music-mini-meta"><strong>{current?.title || 'VIBE Music'}</strong><small>{current?.user?.name || (playing ? 'Сейчас играет' : 'Выбери музыку')}</small></div>
+    <button type="button" aria-label="Предыдущий трек" onClick={() => nextTrack(-1)}><SkipBack size={17}/></button>
+    <button type="button" className="vibe-music-mini-play" aria-label={playing ? 'Пауза' : 'Воспроизвести'} onClick={() => { if (current) void playTrack(current); else onOpen() }}>{playing ? <Pause size={17}/> : <Play size={17}/>}</button>
+    <button type="button" aria-label="Следующий трек" onClick={() => nextTrack(1)}><SkipForward size={17}/></button>
+    <button type="button" className="vibe-music-mini-open" onClick={onOpen}>Открыть</button>
+    <audio ref={audioRef} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => nextTrack(1)} onError={() => { setPlaying(false); onNotice('Поток этого трека недоступен. Попробуй другой трек.') }}/>
+  </section>
+
+  return <section className="vibe-music-page">
+    <div className="vibe-music-hero">
+      <div><span className="vibe-music-kicker"><Headphones size={14}/> VIBE MUSIC</span><h1>Твоя музыка.<br/><em>Твой мир.</em></h1><p>Открывай новых артистов, находи любимые треки и собирай свои плейлисты.</p></div>
+      <div className="vibe-music-hero-disc"><Disc3 size={118} strokeWidth={1}/><span>V</span></div>
     </div>
-    <span className="vibe-radio-credit">{mode==='radio'?'Интернет-радио SomaFM · внешние live-потоки':'Локальные файлы · доступны только на этом устройстве'}</span>
-   </div>
-  </div>
-  <div className="vibe-radio-tabs"><button type="button" className={mode==='radio'?'active':''} onClick={()=>{audioRef.current?.pause();setMode('radio');setPlaying(false)}}><Radio size={15}/> Радио</button><button type="button" className={mode==='library'?'active':''} onClick={()=>{audioRef.current?.pause();setMode('library');setPlaying(false)}}><ListMusic size={15}/> Моя музыка <span>{tracks.length}</span></button><button type="button" className="vibe-radio-upload" onClick={()=>fileInputRef.current?.click()}><Upload size={15}/> Добавить треки</button></div>
-  {mode==='radio'?<>
-   <div className="vibe-radio-list-head"><div><ListMusic size={16}/><strong>Станции</strong><span>{visibleStations.length}</span></div><button type="button" className={showFavorites?'active':''} onClick={()=>setShowFavorites(value=>!value)}><Heart size={14} fill={showFavorites?'currentColor':'none'}/> Избранное</button></div>
-   <div className="vibe-radio-stations">{visibleStations.map(item=><div key={item.id} className={'vibe-radio-station radio-'+item.tone+(active===item.id?' active':'')}><button type="button" className="vibe-radio-station-main" onClick={()=>choose(item.id)}><span>{item.icon}</span><div><strong>{item.name}</strong><small>{item.genre}</small></div><b>{active===item.id&&mode==='radio'&&playing?'♫':'›'}</b></button><button type="button" className={'vibe-radio-station-fav'+(favorites.includes(item.id)?' is-favorite':'')} aria-label={favorites.includes(item.id)?'Убрать из избранного':'В избранное'} onClick={()=>toggleFavorite(item.id)}><Heart size={16} fill={favorites.includes(item.id)?'currentColor':'none'}/></button></div>)}{visibleStations.length===0&&<div className="vibe-radio-empty">В избранном пока пусто. Нажми на сердечко у любой станции, чтобы сохранить её здесь.</div>}</div>
-  </>:<>
-   <div className="vibe-radio-list-head"><div><Music2 size={16}/><strong>Твоя библиотека</strong><span>{tracks.length}</span></div><span className="vibe-radio-library-note">Локально · без синхронизации</span></div>
-   <div className="vibe-radio-library">{!libraryLoaded&&<div className="vibe-radio-empty">Загружаем сохранённую библиотеку…</div>}{tracks.map((track,index)=><div key={track.id} className={'vibe-radio-track'+(currentTrackId===track.id?' active':'')}><button type="button" className="vibe-radio-track-play" onClick={()=>chooseTrack(track)} aria-label={'Слушать '+track.name}>{currentTrackId===track.id&&playing?<span className="vibe-radio-track-bars">♫</span>:<Play size={16}/>}</button><button type="button" className="vibe-radio-track-info" onClick={()=>chooseTrack(track)}><strong>{track.name}</strong><small>Трек {index+1} · {(track.size/1024/1024).toFixed(1)} МБ</small></button><button type="button" className="vibe-radio-track-remove" onClick={()=>removeTrack(track.id)} aria-label={'Удалить '+track.name}><Trash2 size={16}/></button></div>)}{tracks.length===0&&<div className="vibe-radio-empty"><Headphones size={24}/><strong>Здесь пока нет музыки</strong><p>Добавь MP3, WAV, M4A или другой аудиофайл и слушай его в плеере.</p><button type="button" onClick={()=>fileInputRef.current?.click()}><Upload size={15}/> Выбрать музыку</button></div>}</div>
-  </>}
-  <div className="vibe-radio-foot"><Headphones size={14}/> Переключай треки и станции, регулируй громкость и собирай любимую музыку.</div>
- </section>
+    <div className="vibe-music-search"><Search size={19}/><input value={query} onChange={e => { runSearch(e.target.value); if (e.target.value.trim()) setTab('search') }} onKeyDown={e => { if (e.key === 'Enter') setTab('search') }} placeholder="Найти песню, исполнителя или настроение…"/>{query && <button type="button" onClick={() => { setQuery(''); setSearchResults([]); setTab('discover') }}><X size={17}/></button>}</div>
+    <nav className="vibe-music-tabs">
+      {([['discover','Для тебя'],['search','Поиск'],['albums','Альбомы'],['playlists','Плейлисты'],['favorites','Избранное']] as [Tab,string][]).map(([id,label]) => <button type="button" key={id} className={tab===id?'active':''} onClick={() => setTab(id)}>{label}</button>)}
+    </nav>
+    {tab === 'albums' ? <div className="vibe-music-albums">{albums.length ? albums.map(([name,track]) => <button type="button" key={name} onClick={() => void playTrack(track)}><span className="vibe-music-album-art">{artwork(track) ? <img src={artwork(track)} alt=""/> : <Disc3/>}</span><strong>{name}</strong><small>{track.user?.name || 'Исполнитель'}</small></button>) : <p className="vibe-music-empty">Альбомы появятся вместе с найденными треками. Попробуй поиск.</p>}</div> :
+      tab === 'playlists' && !activePlaylist ? <div className="vibe-music-playlists"><button type="button" className="vibe-music-create" onClick={() => setShowCreate(true)}><Plus size={20}/> Создать плейлист</button>{playlists.map(p => <button type="button" key={p.id} onClick={() => setActivePlaylist(p.id)}><ListMusic size={22}/><span><strong>{p.name}</strong><small>{p.trackIds.length} треков</small></span></button>)}{!playlists.length && <p className="vibe-music-empty">Создай первый плейлист и собирай музыку по настроению.</p>}</div> :
+      <div className="vibe-music-track-section">
+        <div className="vibe-music-section-title"><div><span>{tab === 'search' ? 'РЕЗУЛЬТАТЫ ПОИСКА' : tab === 'favorites' ? 'ТВОЯ КОЛЛЕКЦИЯ' : activePlaylist ? playlists.find(p => p.id === activePlaylist)?.name : 'СЕЙЧАС В ТРЕНДЕ'}</span><h2>{tab === 'search' ? 'Найдено для тебя' : tab === 'favorites' ? 'Избранные треки' : activePlaylist ? 'Твой плейлист' : 'Открой что-то новое'}</h2></div>{activePlaylist && <button type="button" onClick={() => setActivePlaylist(null)}><ChevronDown size={16}/> Все плейлисты</button>}</div>
+        {loading && <div className="vibe-music-loading"><LoaderCircle size={18}/> Загружаем музыку…</div>}
+        {catalogError && <div className="vibe-music-error">{catalogError}<button type="button" onClick={() => { setCatalogError(''); if (tab==='search' && query) runSearch(query) }}>Повторить</button></div>}
+        {!loading && !catalogError && displayed.length === 0 && <p className="vibe-music-empty">{tab==='search'?'Введи название песни или исполнителя в строке поиска.':tab==='favorites'?'Пока нет избранных треков. Нажми на сердечко у песни.':'Пока нет треков в этом разделе.'}</p>}
+        {displayed.map((track,index) => <div className={'vibe-music-track'+(current?.id===track.id?' is-current':'')} key={track.id}>
+          <button type="button" className="vibe-music-track-cover" onClick={() => void playTrack(track)}>{artwork(track) ? <img src={artwork(track)} alt="Обложка"/> : <Disc3/>}<span>{current?.id===track.id&&playing?<Pause size={18}/>:<Play size={18}/>}</span></button>
+          <button type="button" className="vibe-music-track-info" onClick={() => void playTrack(track)}><strong>{track.title}</strong><small>{track.user?.name || 'Неизвестный исполнитель'}{track.album?.title ? ` · ${track.album.title}` : ''}</small></button>
+          <span className="vibe-music-track-duration">{formatTime(track.duration)}</span>
+          <button type="button" className={favorites.includes(track.id)?'is-favorite':''} aria-label="В избранное" onClick={() => toggleFavorite(track.id)}><Heart size={17} fill={favorites.includes(track.id)?'currentColor':'none'}/></button>
+          {playlists.length>0 && <details className="vibe-music-add"><summary aria-label="Добавить в плейлист"><Plus size={17}/></summary><div>{playlists.map(p=><button type="button" key={p.id} onClick={() => addToPlaylist(p.id,track.id)}>{p.name}</button>)}</div></details>}
+        </div>)}
+      </div>}
+    {showCreate && <div className="vibe-music-dialog"><form onSubmit={e => { e.preventDefault(); createPlaylist() }}><button type="button" className="vibe-music-dialog-close" onClick={() => setShowCreate(false)}><X size={18}/></button><h3>Новый плейлист</h3><input autoFocus maxLength={48} value={newPlaylist} onChange={e => setNewPlaylist(e.target.value)} placeholder="Например, Ночной вайб"/><button type="submit" disabled={!newPlaylist.trim()}>Создать</button></form></div>}
+    <div className="vibe-music-player">
+      <div className="vibe-music-player-track"><div className="vibe-music-player-cover">{currentArtwork ? <img src={currentArtwork} alt=""/> : <Disc3/>}</div><div><strong>{current?.title || 'Выбери свой трек'}</strong><small>{current?.user?.name || 'VIBE Music'}</small></div></div>
+      <div className="vibe-music-player-center"><div className="vibe-music-controls"><button type="button" onClick={() => nextTrack(-1)}><SkipBack size={19}/></button><button type="button" className="vibe-music-main-play" onClick={() => current ? void playTrack(current) : onNotice('Сначала выбери трек из каталога.')}>{playing ? <Pause size={21} fill="currentColor"/> : <Play size={21} fill="currentColor"/>}</button><button type="button" onClick={() => nextTrack(1)}><SkipForward size={19}/></button></div><div className="vibe-music-timeline"><span>{formatTime(progress)}</span><input aria-label="Перемотка" type="range" min="0" max={duration || 0} step="1" value={Math.min(progress,duration||0)} onChange={e => { const value=Number(e.target.value); if(audioRef.current) audioRef.current.currentTime=value; setProgress(value) }}/><span>{formatTime(duration)}</span></div></div>
+      <div className="vibe-music-player-volume"><Volume2 size={17}/><input aria-label="Громкость" type="range" min="0" max="100" value={volume} onChange={e => setVolume(Number(e.target.value))}/></div>
+    </div>
+    <p className="vibe-music-attribution">Музыкальный каталог Audius · доступность треков и права на воспроизведение определяются авторами.</p>
+    <audio ref={audioRef} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => nextTrack(1)} onError={() => { setPlaying(false); onNotice('Поток этого трека недоступен. Попробуй другой трек.') }}/>
+  </section>
 }
