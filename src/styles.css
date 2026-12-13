@@ -3079,3 +3079,9 @@ input:focus,textarea:focus,select:focus{border-color:rgba(154,155,250,.62)!impor
  .vibe-music-mini>button{width:28px;height:30px}
  .vibe-music-mini>button.vibe-music-mini-open{font-size:9px;padding:0 7px}
 }
+
+
+/* Dismiss controls for VIBE music players */
+.vibe-music-player-volume>button,.vibe-music-mini>button[aria-label="Скрыть мини-плеер"]{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid #ffffff18;border-radius:9px;background:#ffffff0a;color:#aaa2bf;cursor:pointer}
+.vibe-music-player-volume>button:hover,.vibe-music-mini>button[aria-label="Скрыть мини-плеер"]:hover{background:#ed8bc722;color:#ffd1e8}
+@media(max-width:700px){.vibe-music-player-volume>button{width:27px;height:27px}}
