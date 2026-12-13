@@ -1037,3 +1037,10 @@ body{
 .pet-hero{border-radius:24px!important;background:linear-gradient(120deg,#30254b,#192b3c)!important}
 .pet-home-scene{border-radius:24px!important;overflow:hidden!important;box-shadow:inset 0 0 60px #8b72ff18!important}
 @media(max-width:650px){.store-grand-hero{min-height:350px;padding:25px 22px 96px}.store-grand-copy{max-width:100%}.store-grand-copy h2{font-size:34px}.store-grand-art{width:45%;height:45%;right:0;top:48%}.store-hero-pet{font-size:76px}.store-hero-pet.pet-float{font-size:48px}.store-hero-pet.pet-float-two{font-size:44px}.store-wallet-pill{right:16px;bottom:14px}.store-section-heading{align-items:start}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.store-item-art{height:130px!important}.store-product-emoji{font-size:58px!important}.store-item-info{padding:11px!important}.store-item-info>p{font-size:10px!important;min-height:48px!important}.store-item-bottom{align-items:flex-start;flex-direction:column}.store-buy-button{width:100%!important}.pet-food-grid{grid-template-columns:1fr}.pet-food-card{flex-wrap:wrap}.pet-food-card button{margin-left:auto}}
+
+
+.store-departments{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))!important;gap:10px!important;margin:0 0 20px!important}
+.store-departments>button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:13px!important;min-height:92px!important;border:1px solid #ffffff12!important;border-radius:17px!important;background:linear-gradient(145deg,#1a2031,#141824)!important;color:#fff!important;text-align:left!important}
+.store-departments>button.active{border-color:#a58cff88!important;background:linear-gradient(145deg,#44336d88,#1b293b)!important;box-shadow:0 0 0 1px #a58cff22,0 10px 26px #0003!important}
+.store-departments>button>span{font-size:23px!important}.store-departments>button>strong{font-size:12px!important}.store-departments>button>small{font-size:9px!important;color:#9da5b8!important}
+.pet-species-price{display:block;margin-top:7px;color:#d5c7ff;font-size:10px;font-weight:800}
