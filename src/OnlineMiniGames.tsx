@@ -72,25 +72,32 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
      remoteVoiceReadyRef.current=true
      if(room.host_id===userId&&voiceOnRef.current)await sendVoiceOffer(channel)
    })
-   .on('presence',{event:'sync'},()=>setRoomMembers(Object.keys(channel.presenceState()).length))
-   .subscribe(async status=>{if(status==='SUBSCRIBED')await channel.track({userId,joinedAt:Date.now()})})
+   .on('presence',{event:'sync'},()=>{
+     const presence=channel.presenceState() as Record<string,Array<{userId?:string;voiceOn?:boolean}>>
+     const peers=Object.values(presence).flat().filter(member=>member.userId&&member.userId!==userId)
+     setRoomMembers(Object.keys(presence).length)
+     remoteVoiceReadyRef.current=peers.some(member=>member.voiceOn===true)
+     if(room.host_id===userId&&voiceOnRef.current&&remoteVoiceReadyRef.current)void sendVoiceOffer(channel)
+   })
+   .subscribe(async status=>{if(status==='SUBSCRIBED')await channel.track({userId,joinedAt:Date.now(),voiceOn:voiceOnRef.current})})
   channelRef.current=channel
   return ()=>{channelRef.current=null;if(supabase)void supabase.removeChannel(channel);stopVoice();stopRoomMusic()}
  },[room?.id])
  useEffect(()=>()=>{stopVoice();stopRoomMusic()},[])
  const sendChat=async()=>{const text=chatText.trim();if(!text||!channelRef.current)return;const msg={id:crypto.randomUUID(),name:'Игрок',text,mine:true};setMessages(v=>[...v,msg].slice(-80));setChatText('');await channelRef.current.send({type:'broadcast',event:'chat',payload:msg})}
- const stopVoice=()=>{streamRef.current?.getTracks().forEach(t=>t.stop());streamRef.current=null;peerRef.current?.close();peerRef.current=null;voiceOnRef.current=false;offerSentRef.current=false;pendingIceRef.current=[];setVoiceOn(false)}
+ const stopVoice=()=>{streamRef.current?.getTracks().forEach(t=>t.stop());streamRef.current=null;peerRef.current?.close();peerRef.current=null;voiceOnRef.current=false;offerSentRef.current=false;pendingIceRef.current=[];if(channelRef.current)void channelRef.current.track({userId,joinedAt:Date.now(),voiceOn:false});setVoiceOn(false)}
  const joinVoice=async()=>{
   if(!room||!channelRef.current)return
   try{
    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});streamRef.current=stream
    const peer=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});peerRef.current=peer
    stream.getTracks().forEach(track=>peer.addTrack(track,stream))
-   peer.ontrack=e=>{if(remoteAudioRef.current)remoteAudioRef.current.srcObject=e.streams[0]}
+   peer.ontrack=e=>{if(remoteAudioRef.current){remoteAudioRef.current.srcObject=e.streams[0];void remoteAudioRef.current.play().catch(()=>onNotice('Голос подключён. Нажми на воспроизведение звука, если браузер заблокировал автоматический запуск.'))}}
    peer.onicecandidate=e=>{if(e.candidate)void channelRef.current?.send({type:'broadcast',event:'signal',payload:{type:'candidate',candidate:e.candidate}})}
    pendingIceRef.current=[]
    voiceOnRef.current=true
    setVoiceOn(true)
+   await channelRef.current.track({userId,joinedAt:Date.now(),voiceOn:true})
    if(room.host_id===userId){
     if(remoteVoiceReadyRef.current)await sendVoiceOffer(channelRef.current)
     else onNotice('Микрофон включён. Ожидаем подключения второго игрока к голосовому чату.')
