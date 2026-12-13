@@ -816,21 +816,28 @@ export default function App() {
       return
     }
     setBusy(true)
-    let imageUrl: string | null = null
-    if (postImage) {
-      let preparedImage: File
-      try { preparedImage = await prepareImageForUpload(postImage) } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось подготовить фото.'); setBusy(false); return }
-      const safeName = preparedImage.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-      const filePath = session.user.id + '/posts/' + crypto.randomUUID() + '-' + safeName
-      let upload
-      try { upload = await supabase.storage.from('vibe-media').upload(filePath, preparedImage, { upsert: false, contentType: preparedImage.type }) } catch (error) { setNotice('Сбой сети при загрузке фото: ' + (error instanceof Error ? error.message : 'попробуй ещё раз')); setBusy(false); return }
-      if (upload.error) { setNotice(upload.error.message); setBusy(false); return }
-      imageUrl = supabase.storage.from('vibe-media').getPublicUrl(filePath).data.publicUrl
+    setNotice('')
+    try {
+      let imageUrl: string | null = null
+      if (postImage) {
+        const preparedImage = await prepareImageForUpload(postImage)
+        const safeName = preparedImage.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+        const filePath = session.user.id + '/posts/' + crypto.randomUUID() + '-' + safeName
+        const { error: uploadError } = await supabase.storage.from('vibe-media').upload(filePath, preparedImage, { upsert: false, contentType: preparedImage.type })
+        if (uploadError) throw new Error('Не удалось загрузить фото: ' + uploadError.message)
+        imageUrl = supabase.storage.from('vibe-media').getPublicUrl(filePath).data.publicUrl
+      }
+      const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim(), image_url: imageUrl }).select('id,user_id,content,image_url,created_at').single()
+      if (error) throw error
+      setPosts(current => [{ ...data, profiles: profile ?? undefined }, ...current])
+      setDraft('')
+      setPostImage(null)
+      setNotice('Публикация добавлена.')
+    } catch (error) {
+      setNotice('Не удалось опубликовать запись: ' + (error instanceof Error ? error.message : 'проверь интернет и попробуй ещё раз'))
+    } finally {
+      setBusy(false)
     }
-    const { data, error } = await supabase.from('posts').insert({ user_id: session.user.id, content: draft.trim(), image_url: imageUrl }).select('id,user_id,content,image_url,created_at').single()
-    if (error) setNotice(error.message)
-    else { setPosts(current => [{ ...data, profiles: profile ?? undefined }, ...current]); setDraft(''); setPostImage(null) }
-    setBusy(false)
   }
 
   const openComments = async (postId: string) => {
