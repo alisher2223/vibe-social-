@@ -63,7 +63,7 @@ export default function PetCharacter({speciesId,className=''}:Props){
   const mvpLoc=gl.getUniformLocation(prog,'mvp'),modelLoc=gl.getUniformLocation(prog,'model'),tintLoc=gl.getUniformLocation(prog,'tint')
   const p=colors[speciesId]||colors.cat
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  let raf=0,start=performance.now()
+  let raf=0,start=performance.now(),visible=true
   const draw=(now:number)=>{
    const w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight),dpr=Math.min(devicePixelRatio||1,2)
    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
@@ -103,10 +103,15 @@ export default function PetCharacter({speciesId,className=''}:Props){
    if(speciesId==='tiger'){headPart(-.49,-.04,-.43,.07,.22,.045,p.dark,-.5);headPart(.49,-.04,-.43,.07,.22,.045,p.dark,.5)}
    if(speciesId==='turtle'){part(0,-.17,-.48,.59,.52,.16,'#A8A66C')}
    if(speciesId==='hedgehog'){for(let k=0;k<7;k++){const a=(k-3)*.19;headPart(a,.45,-.27,.055,.28,.055,p.dark,a)}}
-   raf=requestAnimationFrame(draw)
+   if(!reduced&&visible&&!document.hidden)raf=requestAnimationFrame(draw)
   }
-  raf=requestAnimationFrame(draw)
-  return ()=>{cancelAnimationFrame(raf);gl.deleteBuffer(pb);gl.deleteBuffer(nb);gl.deleteBuffer(ib);gl.deleteProgram(prog);gl.deleteShader(v);gl.deleteShader(f)}
+  const requestDraw=()=>{if(raf===0&&!reduced&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
+  const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else requestDraw()}
+  document.addEventListener('visibilitychange',onVisibility)
+  const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);if(visible)requestDraw();else{cancelAnimationFrame(raf);raf=0}}):null
+  observer?.observe(c)
+  if(reduced)raf=requestAnimationFrame(draw);else requestDraw()
+  return ()=>{cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',onVisibility);observer?.disconnect();gl.deleteBuffer(pb);gl.deleteBuffer(nb);gl.deleteBuffer(ib);gl.deleteProgram(prog);gl.deleteShader(v);gl.deleteShader(f)}
  },[speciesId])
  return <canvas ref={canvas} className={'pet-character pet-character-3d '+className} aria-label={speciesId+' 3D питомец'}/>
 }
