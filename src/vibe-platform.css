@@ -361,3 +361,40 @@ body{background:radial-gradient(ellipse at 12% 0%,#51418b35,transparent 34%),rad
 @media(max-width:760px){.topbar{height:60px!important;padding-inline:13px!important}.top-section-nav{display:none!important}.layout{display:block!important;width:100%!important;margin:0 auto 82px!important;padding:0 12px!important}.sidebar{display:none!important}.feed-column{width:100%!important}.music-page-heading{padding:18px!important;border-radius:18px!important}.vibe-radio{padding:14px!important;border-radius:18px!important}.vibe-radio-head h3{font-size:20px!important}.mobile-nav{display:flex!important;justify-content:space-around!important;gap:1px!important}.mobile-nav button span{font-size:8px!important;white-space:nowrap!important}.mobile-nav button svg{width:18px!important;height:18px!important}}
 @media(max-width:390px){.mobile-nav button span{font-size:7px!important}.mobile-nav button svg{width:17px!important;height:17px!important}.mobile-nav{padding-inline:2px!important}.vibe-radio-player-controls{gap:5px!important}}
 @media(prefers-reduced-motion:reduce){.tab-panel,.game-card,.game-catalog-card,.party-game-tile{animation:none!important;transition:none!important}}
+
+
+/* VIBE Music: local library, persistent mini-player and responsive controls */
+.vibe-radio-file-input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.vibe-radio-tabs{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin:20px 0 14px!important}
+.vibe-radio-tabs button{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:10px 14px!important;border:1px solid #ffffff16!important;border-radius:12px!important;background:#ffffff07!important;color:#b8c1dc!important;font-size:12px!important;font-weight:750!important;transition:all .18s ease!important}
+.vibe-radio-tabs button.active{border-color:#a58cff66!important;background:linear-gradient(110deg,#8b72ff30,#35c9d81b)!important;color:#fff!important}
+.vibe-radio-tabs button.vibe-radio-upload{margin-left:auto!important;border-color:#a58cff55!important;background:#8b72ff20!important;color:#d9d0ff!important}
+.vibe-radio-tabs button:hover{border-color:#a58cff77!important;color:#fff!important}
+.vibe-radio-library{display:grid!important;gap:8px!important}
+.vibe-radio-track{display:flex!important;align-items:center!important;gap:12px!important;padding:11px 13px!important;border:1px solid #ffffff12!important;border-radius:14px!important;background:#ffffff06!important;transition:all .18s ease!important}
+.vibe-radio-track.active{border-color:#a58cff70!important;background:linear-gradient(100deg,#8b72ff20,#35c9d812)!important}
+.vibe-radio-track-play,.vibe-radio-track-remove{display:grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;border:1px solid #ffffff15!important;border-radius:11px!important;background:#ffffff09!important;color:#d9d2ff!important}
+.vibe-radio-track-info{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:4px!important;text-align:left!important;background:transparent!important;color:#fff!important}
+.vibe-radio-track-info strong{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:13px!important}
+.vibe-radio-track-info small,.vibe-radio-library-note{color:#8995b5!important;font-size:10px!important}
+.vibe-radio-track-remove{color:#9ca7c2!important}
+.vibe-radio-track-remove:hover{color:#ff9cb8!important;border-color:#ff9cb855!important}
+.vibe-radio-track-bars{font-size:18px!important;color:#c7baff!important}
+.vibe-radio-empty{display:flex!important;align-items:center!important;flex-direction:column!important;gap:9px!important;padding:30px 18px!important;border:1px dashed #ffffff24!important;border-radius:16px!important;color:#aeb9d6!important;text-align:center!important}
+.vibe-radio-empty strong{color:#fff!important;font-size:14px!important}
+.vibe-radio-empty p{max-width:360px!important;margin:0!important;font-size:12px!important;line-height:1.55!important}
+.vibe-radio-empty button{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:10px 14px!important;border-radius:11px!important;background:linear-gradient(120deg,#8b72ff,#6656d8)!important;color:#fff!important;font-size:12px!important;font-weight:800!important}
+.vibe-radio-mini{display:none}
+.vibe-radio.is-compact{position:fixed!important;z-index:80!important;right:20px!important;bottom:18px!important;width:min(430px,calc(100vw - 40px))!important;margin:0!important;padding:0!important;border:0!important;border-radius:17px!important;background:transparent!important;box-shadow:none!important}
+.vibe-radio.is-compact>:not(audio):not(.vibe-radio-mini){display:none!important}
+.vibe-radio.is-compact .vibe-radio-mini{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;padding:10px 12px!important;border:1px solid #a58cff55!important;border-radius:17px!important;background:rgba(19,24,44,.96)!important;box-shadow:0 18px 48px #030611aa,0 0 24px #8b72ff20!important;backdrop-filter:blur(22px)!important}
+.vibe-radio-mini-art{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:11px!important;background:linear-gradient(135deg,#8b72ff55,#35c9d855)!important;font-size:19px!important}
+.vibe-radio-mini-info{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:4px!important}
+.vibe-radio-mini-info strong{overflow:hidden!important;color:#fff!important;font-size:12px!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.vibe-radio-mini-info small{color:#9ea9c7!important;font-size:9px!important;letter-spacing:.4px!important}
+.vibe-radio-mini>button{display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#cbd2e7!important}
+.vibe-radio-mini>button.vibe-radio-mini-play{background:linear-gradient(135deg,#9a80ff,#6658d8)!important;color:#fff!important}
+.vibe-radio-mini>button.vibe-radio-mini-open{display:none!important}
+.vibe-radio.is-compact .vibe-radio-mini>button:hover{background:#ffffff12!important;color:#fff!important}
+.vibe-radio-mini>button.vibe-radio-mini-play:hover{background:linear-gradient(135deg,#b29fff,#7567ed)!important}
+@media(max-width:760px){.vibe-radio.is-compact{right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:calc(100vw - 20px)!important}.vibe-radio.is-compact .vibe-radio-mini{gap:5px!important;padding:8px!important}.vibe-radio-mini-art{flex-basis:34px!important;width:34px!important;height:34px!important}.vibe-radio-mini-info strong{font-size:11px!important}.vibe-radio-mini>button{flex-basis:28px!important;width:28px!important}.vibe-radio-tabs button{padding:9px 10px!important;font-size:11px!important}.vibe-radio-tabs button.vibe-radio-upload{margin-left:0!important}.vibe-radio-list-head{gap:8px!important;flex-wrap:wrap!important}.vibe-radio-library-note{font-size:9px!important}}
