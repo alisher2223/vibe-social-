@@ -856,8 +856,10 @@ export default function App() {
       const chunks: BlobPart[] = []
       recorder.ondataavailable = event => { if (event.data.size > 0) chunks.push(event.data) }
       recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'audio/webm' })
-        const file = new File([blob], 'vibe-recording-' + Date.now() + '.webm', { type: 'audio/webm' })
+        const recordedType = recorder.mimeType?.split(';')[0] || 'audio/webm'
+        const extension = recordedType === 'audio/mp4' ? 'm4a' : recordedType === 'audio/ogg' ? 'ogg' : 'webm'
+        const blob = new Blob(chunks, { type: recordedType })
+        const file = new File([blob], 'vibe-recording-' + Date.now() + '.' + extension, { type: recordedType })
         setMusicFile(file)
         stream.getTracks().forEach(track => track.stop())
         setRecordingMusic(false)
