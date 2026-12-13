@@ -7,7 +7,6 @@ type Species = { id:string; name:string; emoji:string; description:string; growt
 type PetRow = { id:string; species_id:string; name:string; personality:string; level:number; xp:number; hunger:number; thirst:number; energy:number; happiness:number; born_at:string; equipped_skin_id:string|null; equipped_home_id?:string|null }
 type Skin = { id:string; species_id:string|null; name:string; description:string; emoji:string; price_coins:number; rarity:string }
 type PetHome = {id:string;name:string;description:string;emoji:string;price_coins:number;rarity:string}
-const speciesEmoji:Record<string,string>={cat:'🐱',panda:'🐼',koala:'🐨',capybara:'🦫',snow_leopard:'🐆',dog:'🐶',fox:'🦊',rabbit:'🐰',red_panda:'🦊',penguin:'🐧',otter:'🦦',hamster:'🐹',hedgehog:'🦔',deer:'🦌',owl:'🦉',dragon:'🐉',unicorn:'🦄',wolf:'🐺',tiger:'🐯',frog:'🐸',turtle:'🐢'}
 const rarityLabel:Record<string,string>={common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный'}
 
 export default function PetSection({userId,onNotice,onWalletRefresh}:{userId:string|null;onNotice:(message:string)=>void;onWalletRefresh:()=>void}) {
