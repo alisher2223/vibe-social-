@@ -197,7 +197,6 @@ export default function App() {
         setEditProfileStatus(data.profile_status || '')
         setEditStyleTags(Array.isArray(data.style_tags) ? data.style_tags.join(', ') : '')
         setEditProfilePet(data.profile_pet || '')
-        setEditProfileMusicNow(data.profile_music_now || '')
         setEditProfileLayout(data.profile_layout || 'classic')
       }
       const { data: feed } = await supabase!.from('posts').select('id,user_id,content,image_url,created_at,profiles(id,display_name,username,city,bio,avatar_url)').order('created_at', { ascending: false }).limit(30)
