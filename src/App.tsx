@@ -246,18 +246,25 @@ export default function App() {
     if (!storyFile) { setNotice('Выбери изображение для истории.'); return }
     if (!storyFile.type.startsWith('image/') || storyFile.size > MAX_IMAGE_UPLOAD_BYTES) { setNotice('Для истории выбери изображение до 25 МБ.'); return }
     setBusy(true)
-    let preparedStory: File
-    try { preparedStory = await prepareImageForUpload(storyFile) } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось подготовить фото.'); setBusy(false); return }
-    const ext = preparedStory.name.split('.').pop()?.toLowerCase() || 'jpg'
-    const path = session.user.id + '/stories/' + crypto.randomUUID() + '.' + ext
-    let upload
-    try { upload = await supabase.storage.from('vibe-media').upload(path, preparedStory, { upsert:false, contentType:preparedStory.type }) } catch (error) { setNotice('Сбой сети при загрузке истории: ' + (error instanceof Error ? error.message : 'попробуй ещё раз')); setBusy(false); return }
-    if (upload.error) { setNotice(upload.error.message); setBusy(false); return }
-    const mediaUrl = supabase.storage.from('vibe-media').getPublicUrl(path).data.publicUrl
-    const { error } = await supabase.from('stories').insert({ user_id:session.user.id, media_url:mediaUrl, media_type:'image', caption:storyCaption.trim().slice(0,300), expires_at:new Date(Date.now()+24*60*60*1000).toISOString() })
-    if (error) setNotice('Файл загружен, но историю сохранить не удалось: ' + error.message)
-    else { setStoryFile(null); setStoryCaption(''); setNotice('История опубликована на 24 часа.'); await loadStories() }
-    setBusy(false)
+    setNotice('')
+    try {
+      const preparedStory = await prepareImageForUpload(storyFile)
+      const ext = preparedStory.name.split('.').pop()?.toLowerCase() || 'jpg'
+      const path = session.user.id + '/stories/' + crypto.randomUUID() + '.' + ext
+      const { error: uploadError } = await supabase.storage.from('vibe-media').upload(path, preparedStory, { upsert:false, contentType:preparedStory.type })
+      if (uploadError) throw new Error('Не удалось загрузить фото: ' + uploadError.message)
+      const mediaUrl = supabase.storage.from('vibe-media').getPublicUrl(path).data.publicUrl
+      const { error } = await supabase.from('stories').insert({ user_id:session.user.id, media_url:mediaUrl, media_type:'image', caption:storyCaption.trim().slice(0,300), expires_at:new Date(Date.now()+24*60*60*1000).toISOString() })
+      if (error) throw error
+      setStoryFile(null)
+      setStoryCaption('')
+      setNotice('История опубликована на 24 часа.')
+      await loadStories()
+    } catch (error) {
+      setNotice('Не удалось опубликовать историю: ' + (error instanceof Error ? error.message : 'проверь интернет и попробуй ещё раз'))
+    } finally {
+      setBusy(false)
+    }
   }
 
   useEffect(() => { if (session?.user) void loadStories(); else setStories([]) }, [session])
