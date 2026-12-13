@@ -261,3 +261,12 @@ button,input,textarea,select{font-family:inherit}
  .chat-window{padding:8px!important}
  .chat-messages{min-height:0!important;flex:1!important}
 }
+
+
+/* Voice notes: native-feeling recording control and compact audio playback in chats. */
+.chat-voice-button{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;border:1px solid #9b82ff35!important;border-radius:50%!important;background:#8b72ff18!important;color:#cfc3ff!important;transition:background .18s,transform .18s!important}
+.chat-voice-button:hover{background:#8b72ff35!important;transform:scale(1.04)!important}
+.chat-voice-button:disabled{opacity:.45!important;cursor:not-allowed!important}
+.chat-media-audio{display:block!important;width:min(320px,75vw)!important;max-width:100%!important;min-height:40px!important;accent-color:#9b82ff!important}
+.chat-file-pending{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:8px 12px!important;border-radius:12px!important;background:#8b72ff16!important;border:1px solid #9b82ff30!important;color:#e5ddff!important;font-size:12px!important}
+.chat-file-pending button{border:0!important;background:transparent!important;color:#c9baff!important}
