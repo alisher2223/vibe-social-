@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Camera, CameraOff, Headphones, Mic, MicOff, PhoneOff, Send, Users, Video, Volume2 } from 'lucide-react'
+import { Camera, CameraOff, Headphones, Mic, MicOff, Phone, PhoneOff, Send, Users, Video, Volume2, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
 type Props = { roomId: string; userId: string; displayName: string; title: string }
@@ -201,21 +201,25 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
     } catch { setError('Не удалось включить камеру. Проверь разрешение браузера.') }
   }
 
-  return <section className="vibe-call-room card" id="vibe-call-panel">
-    <div className="vibe-call-heading"><div><span className="eyebrow">VIBE CALLS</span><h3>{title}</h3><p>{joined ? 'Ты на связи. Можно общаться голосом, с видео и в чате.' : 'Начни аудио- или видеозвонок прямо из переписки.'}</p></div><span className="vibe-call-count"><Users size={14}/>{joined ? participants.length : 'Готово'}</span></div>
-    {incomingCall && !joined && <div className="vibe-incoming-call"><div><b>{incomingCall.name} звонит тебе</b><small>{incomingCall.video ? 'Видеозвонок' : 'Голосовой звонок'}</small></div><button onClick={()=>{const video=incomingCall.video;setIncomingCall(null);incomingCallRef.current=null;void join(video,false)}}>Принять</button><button className="decline" onClick={()=>{setIncomingCall(null);incomingCallRef.current=null;void inviteChannelRef.current?.send({type:'broadcast',event:'declined',payload:{from:userId,to:incomingCall.from}})}}>Отклонить</button></div>}
-    {!joined ? <div className="vibe-call-start"><button disabled={busy || !supabase} onClick={() => void join(false)}><Headphones size={17}/>{busy ? 'Подключаем…' : 'Позвонить'}</button><button disabled={busy || !supabase} onClick={() => void join(true)}><Video size={17}/>Видеозвонок</button></div> : <>
+  return <>
+    <div className="vibe-call-toolbar" aria-label="Звонки">
+      <button type="button" disabled={busy || !supabase || joined} onClick={() => void join(false)} title="Голосовой звонок"><Phone size={18}/><span>Звонок</span></button>
+      <button type="button" disabled={busy || !supabase || joined} onClick={() => void join(true)} title="Видеозвонок"><Video size={18}/><span>Видео</span></button>
+    </div>
+    {incomingCall && !joined && <div className="vibe-call-incoming-backdrop"><section className="vibe-call-incoming-card"><div className="vibe-call-incoming-avatar">☎</div><strong>{incomingCall.name}</strong><span>Входящий {incomingCall.video ? 'видеозвонок' : 'голосовой звонок'}</span><div><button type="button" onClick={()=>{const video=incomingCall.video;setIncomingCall(null);incomingCallRef.current=null;void join(video,false)}}>Принять</button><button type="button" className="decline" onClick={()=>{setIncomingCall(null);incomingCallRef.current=null;void inviteChannelRef.current?.send({type:'broadcast',event:'declined',payload:{from:userId,to:incomingCall.from}})}}>Отклонить</button></div></section></div>}
+    {joined && <div className="vibe-call-overlay"><section className="vibe-call-dialog card">
+      <header><div><span className="eyebrow">VIBE CALL</span><strong>{title}</strong><small>{participants.length} участн. · соединение активно</small></div><button type="button" className="vibe-call-close" onClick={leave} aria-label="Завершить звонок"><X size={20}/></button></header>
       <div className="vibe-call-stage" data-version={remoteVersion}>
         <div className="vibe-call-self"><video ref={localVideo} autoPlay muted playsInline/><span>{displayName} · Вы</span></div>
         {[...remoteStreams.current.entries()].map(([id, stream]) => <RemoteTile key={id} id={id} stream={stream}/>)}
-        {participants.length <= 1 && <div className="vibe-call-wait">Ты в комнате. Ждём остальных участников…</div>}
+        {participants.length <= 1 && <div className="vibe-call-wait">Вызов начат. Ожидаем собеседника…</div>}
       </div>
-      <div className="vibe-call-controls"><button className={muted ? 'is-muted' : ''} onClick={toggleMic}>{muted ? <MicOff/> : <Mic/>}{muted ? 'Включить микрофон' : 'Выключить микрофон'}</button><button onClick={() => void toggleCamera()}>{videoOn ? <CameraOff/> : <Camera/>}{videoOn ? 'Выключить камеру' : 'Включить камеру'}</button><button className="vibe-call-hangup" onClick={leave}><PhoneOff/>Завершить</button></div>
-      <div className="vibe-live-chat"><div className="vibe-live-chat-title"><Volume2 size={15}/> Чат комнаты <small>{participants.length} участн.</small></div><div className="vibe-live-chat-lines">{chat.map(line => <p key={line.id}><b>{line.name}:</b> {line.text}</p>)}</div><form onSubmit={sendChat}><input value={draft} onChange={e => setDraft(e.target.value)} maxLength={500} placeholder="Сообщение в комнату…"/><button disabled={!draft.trim()}><Send size={15}/></button></form></div>
-    </>}
-    {error && <p className="vibe-call-error">{error}</p>}
-    <small className="vibe-call-note">Чтобы получить входящий вызов, собеседник должен открыть этот диалог. Для некоторых сетей может потребоваться TURN-сервер.</small>
-  </section>
+      <div className="vibe-call-controls"><button className={muted ? 'is-muted' : ''} onClick={toggleMic}>{muted ? <MicOff/> : <Mic/>}<span>{muted ? 'Микрофон вкл.' : 'Микрофон выкл.'}</span></button><button onClick={() => void toggleCamera()}>{videoOn ? <CameraOff/> : <Camera/>}<span>{videoOn ? 'Камеру выкл.' : 'Камеру вкл.'}</span></button><button className="vibe-call-hangup" onClick={leave}><PhoneOff/><span>Завершить</span></button></div>
+      {error && <p className="vibe-call-error">{error}</p>}
+      <p className="vibe-call-note">Звонки используют WebRTC. Для стабильного соединения в сетях с жёстким NAT понадобится TURN-сервер.</p>
+    </section></div>}
+    {error && !joined && <div className="vibe-call-inline-error">{error}</div>}
+  </>
 }
 
 function RemoteTile({ id, stream }: { id: string; stream: MediaStream }) {
