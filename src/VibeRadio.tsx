@@ -35,7 +35,8 @@ const readStored = <T,>(key: string, fallback: T): T => {
 
 export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNotice: (message: string) => void; compact?: boolean; onOpen: () => void }) {
   const [tab, setTab] = useState<Tab>('discover')
-  const [tracks, setTracks] = useState<AudiusTrack[]>([])\n  const [cachedTracks, setCachedTracks] = useState<AudiusTrack[]>(() => readStored('vibe-music-track-cache', []))
+  const [tracks, setTracks] = useState<AudiusTrack[]>([])
+  const [cachedTracks, setCachedTracks] = useState<AudiusTrack[]>(() => readStored('vibe-music-track-cache', []))
   const [searchResults, setSearchResults] = useState<AudiusTrack[]>([])
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(false)
@@ -63,7 +64,8 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
     return () => { cancelled = true }
   }, [])
 
-  useEffect(() => { localStorage.setItem('vibe-music-favorites', JSON.stringify(favorites)) }, [favorites])\n  useEffect(() => { localStorage.setItem('vibe-music-track-cache', JSON.stringify(cachedTracks)) }, [cachedTracks])
+  useEffect(() => { localStorage.setItem('vibe-music-favorites', JSON.stringify(favorites)) }, [favorites])
+  useEffect(() => { localStorage.setItem('vibe-music-track-cache', JSON.stringify(cachedTracks)) }, [cachedTracks])
   useEffect(() => { localStorage.setItem('vibe-music-playlists', JSON.stringify(playlists)) }, [playlists])
   useEffect(() => { if (audioRef.current) audioRef.current.volume = volume / 100 }, [volume])
   useEffect(() => () => { if (searchTimer.current) clearTimeout(searchTimer.current) }, [])
