@@ -1,68 +1,103 @@
-import React from 'react'
+import {useEffect,useRef} from 'react'
 
 type Props={speciesId:string;className?:string}
-const palette:Record<string,{main:string;light:string;shade:string;ear:string;belly:string}> = {
- cat:{main:'#E9A7A0',light:'#FFD0B9',shade:'#A95F70',ear:'#F28E9A',belly:'#FFF0DE'},
- panda:{main:'#F4F0E9',light:'#FFFFFF',shade:'#9CA6B8',ear:'#303747',belly:'#FFFFFF'},
- koala:{main:'#AEBBC8',light:'#E2E9EF',shade:'#71869A',ear:'#D6A9B7',belly:'#F8F2ED'},
- capybara:{main:'#B9855D',light:'#E2B58C',shade:'#81563F',ear:'#8E5A43',belly:'#F5D9B5'},
- snow_leopard:{main:'#D9D7D2',light:'#FFFFFF',shade:'#8C91A0',ear:'#777D8A',belly:'#F9F4E9'},
- dog:{main:'#DCA66C',light:'#F4D09C',shade:'#95633F',ear:'#9B654B',belly:'#FFF0D8'},
- fox:{main:'#E9854D',light:'#FFBD79',shade:'#A64E37',ear:'#633D3C',belly:'#FFF1D9'},
- rabbit:{main:'#E9C9D8',light:'#FFF0F4',shade:'#B47C9D',ear:'#D88EAD',belly:'#FFFFFF'},
- red_panda:{main:'#D97848',light:'#F5B56E',shade:'#7E4A46',ear:'#6D4141',belly:'#FFF0D6'},
- penguin:{main:'#475A78',light:'#8199B9',shade:'#26364E',ear:'#26364E',belly:'#F7F5EF'},
- otter:{main:'#A87959',light:'#D6AE8A',shade:'#684A42',ear:'#80533F',belly:'#F6E6D0'},
- hamster:{main:'#E7B77E',light:'#FFE0A8',shade:'#AD7954',ear:'#D78D91',belly:'#FFF4DC'},
- hedgehog:{main:'#9B765C',light:'#D0A47B',shade:'#58483F',ear:'#C88F82',belly:'#F5DEC0'},
- deer:{main:'#C78D61',light:'#F2C89C',shade:'#8B5A45',ear:'#A86E59',belly:'#FFF0D7'},
- owl:{main:'#9877B6',light:'#C7A8DC',shade:'#604C7B',ear:'#75598E',belly:'#F7E8D0'},
- dragon:{main:'#65BDAA',light:'#A4E4D1',shade:'#347D82',ear:'#398B84',belly:'#D9F4D9'},
- unicorn:{main:'#B49AE8',light:'#E8D7FF',shade:'#7865BA',ear:'#D98CBF',belly:'#FFF1FA'},
- wolf:{main:'#8293B3',light:'#C5D0E2',shade:'#4E5D7C',ear:'#45536D',belly:'#F2F3F7'},
- tiger:{main:'#E99A43',light:'#FFD18A',shade:'#9A5734',ear:'#9D553B',belly:'#FFF0D6'},
- frog:{main:'#75C78B',light:'#B1E8A6',shade:'#39885E',ear:'#4A9F65',belly:'#E5F6B9'},
- turtle:{main:'#69B99A',light:'#A8DCC0',shade:'#397B6B',ear:'#4C927A',belly:'#DCEBC2'}
+type V3=[number,number,number]
+const colors:Record<string,{body:string;light:string;dark:string;belly:string;ear:string}> = {
+ cat:{body:'#e9a7a0',light:'#ffd0b9',dark:'#9f586c',belly:'#fff0de',ear:'#f28e9a'},
+ panda:{body:'#f3eee5',light:'#fff',dark:'#303747',belly:'#fff',ear:'#303747'},
+ koala:{body:'#aebbc8',light:'#e2e9ef',dark:'#71869a',belly:'#f8f2ed',ear:'#d6a9b7'},
+ capybara:{body:'#b9855d',light:'#e2b58c',dark:'#81563f',belly:'#f5d9b5',ear:'#8e5a43'},
+ snow_leopard:{body:'#d9d7d2',light:'#fff',dark:'#858b9b',belly:'#f9f4e9',ear:'#777d8a'},
+ dog:{body:'#dca66c',light:'#f4d09c',dark:'#95633f',belly:'#fff0d8',ear:'#9b654b'},
+ fox:{body:'#e9854d',light:'#ffbd79',dark:'#a64e37',belly:'#fff1d9',ear:'#633d3c'},
+ rabbit:{body:'#e9c9d8',light:'#fff0f4',dark:'#b47c9d',belly:'#fff',ear:'#d88ead'},
+ red_panda:{body:'#d97848',light:'#f5b56e',dark:'#7e4a46',belly:'#fff0d6',ear:'#6d4141'},
+ penguin:{body:'#475a78',light:'#8199b9',dark:'#26364e',belly:'#f7f5ef',ear:'#26364e'},
+ otter:{body:'#a87959',light:'#d6ae8a',dark:'#684a42',belly:'#f6e6d0',ear:'#80533f'},
+ hamster:{body:'#e7b77e',light:'#ffe0a8',dark:'#ad7954',belly:'#fff4dc',ear:'#d78d91'},
+ hedgehog:{body:'#9b765c',light:'#d0a47b',dark:'#58483f',belly:'#f5dec0',ear:'#c88f82'},
+ deer:{body:'#c78d61',light:'#f2c89c',dark:'#8b5a45',belly:'#fff0d7',ear:'#a86e59'},
+ owl:{body:'#9877b6',light:'#c7a8dc',dark:'#604c7b',belly:'#f7e8d0',ear:'#75598e'},
+ dragon:{body:'#65bdaa',light:'#a4e4d1',dark:'#347d82',belly:'#d9f4d9',ear:'#398b84'},
+ unicorn:{body:'#b49ae8',light:'#e8d7ff',dark:'#7865ba',belly:'#fff1fa',ear:'#d98cbf'},
+ wolf:{body:'#8293b3',light:'#c5d0e2',dark:'#4e5d7c',belly:'#f2f3f7',ear:'#45536d'},
+ tiger:{body:'#e99a43',light:'#ffd18a',dark:'#9a5734',belly:'#fff0d6',ear:'#9d553b'},
+ frog:{body:'#75c78b',light:'#b1e8a6',dark:'#39885e',belly:'#e5f6b9',ear:'#4a9f65'},
+ turtle:{body:'#69b99a',light:'#a8dcc0',dark:'#397b6b',belly:'#dcebc2',ear:'#4c927a'}
 }
-const ears:Record<string,string>={rabbit:'M35 48 Q22 1 37 5 Q51 10 49 49 M65 48 Q60 7 76 7 Q89 9 77 51',cat:'M31 54 L34 17 Q36 8 43 20 L53 48 M59 48 L70 18 Q75 8 81 18 L77 55',fox:'M29 55 L32 9 Q35 2 44 19 L53 49 M59 49 L70 16 Q78 2 82 12 L78 56',deer:'M32 47 Q10 16 18 11 Q32 10 43 43 M68 43 Q83 10 96 13 Q99 25 75 49',owl:'M30 50 L32 18 L48 43 M70 43 L84 18 L80 51'}
+const hex=(h:string):V3=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255]
+const sphere=()=>{
+ const p:number[]=[],n:number[]=[],idx:number[]=[],lat=18,lon=24
+ for(let y=0;y<=lat;y++){const a=y*Math.PI/lat;for(let x=0;x<=lon;x++){const b=x*2*Math.PI/lon;const nx=-Math.cos(b)*Math.sin(a),ny=Math.cos(a),nz=Math.sin(b)*Math.sin(a);p.push(nx,ny,nz);n.push(nx,ny,nz)}}
+ for(let y=0;y<lat;y++)for(let x=0;x<lon;x++){const i=y*(lon+1)+x;idx.push(i,i+lon+1,i+1,i+1,i+lon+1,i+lon+2)}
+ return {p:new Float32Array(p),n:new Float32Array(n),i:new Uint16Array(idx)}
+}
+const vs=`attribute vec3 position;attribute vec3 normal;uniform mat4 mvp;uniform mat4 model;varying vec3 vNormal;varying vec3 vPos;void main(){vec4 w=model*vec4(position,1.0);vPos=w.xyz;vNormal=mat3(model)*normal;gl_Position=mvp*vec4(position,1.0);}`
+const fs=`precision mediump float;uniform vec3 tint;varying vec3 vNormal;varying vec3 vPos;void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-.5,.9,1.2));float diff=max(dot(n,l),0.0);float rim=pow(1.0-max(dot(n,normalize(vec3(0.0,0.0,1.0))),0.0),2.0);vec3 c=tint*(.48+diff*.68)+vec3(.48,.58,.85)*rim*.18;gl_FragColor=vec4(c,1.0);}`
+const mul=(a:number[],b:number[])=>{const o=new Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
+const ident=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
+const trans=(x:number,y:number,z:number)=>{const m=ident();m[12]=x;m[13]=y;m[14]=z;return m}
+const scale=(x:number,y:number,z:number)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]
+const rotY=(a:number)=>[Math.cos(a),0,-Math.sin(a),0,0,1,0,0,Math.sin(a),0,Math.cos(a),0,0,0,0,1]
+const rotX=(a:number)=>[1,0,0,0,0,Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1]
+const perspective=(f:number,aspect:number,n:number,far:number)=>{const t=1/Math.tan(f/2),o=new Array(16).fill(0);o[0]=t/aspect;o[5]=t;o[10]=(far+n)/(n-far);o[11]=-1;o[14]=2*far*n/(n-far);return o}
 export default function PetCharacter({speciesId,className=''}:Props){
- const p=palette[speciesId]||palette.cat
- const isRabbit=speciesId==='rabbit',isBird=speciesId==='owl'||speciesId==='penguin'
- const isPanda=speciesId==='panda'||speciesId==='snow_leopard'||speciesId==='koala'
- const isReptile=speciesId==='dragon'||speciesId==='frog'||speciesId==='turtle'
- return <svg className={'pet-character '+className} viewBox="0 0 120 128" role="img" aria-label={speciesId} xmlns="http://www.w3.org/2000/svg">
-  <defs>
-   <linearGradient id={'fur-'+speciesId} x1="0" y1="0" x2="1" y2="1"><stop stopColor={p.light}/><stop offset=".52" stopColor={p.main}/><stop offset="1" stopColor={p.shade}/></linearGradient>
-   <radialGradient id={'shine-'+speciesId} cx=".3" cy=".18" r=".8"><stop stopColor="#fff" stopOpacity=".7"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
-   <filter id={'shadow-'+speciesId} x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
-  </defs>
-  <ellipse cx="60" cy="119" rx="34" ry="5" fill="#050816" opacity=".28" filter={'url(#shadow-'+speciesId+')'}/>
-  <g className="pet-character-tail" fill="none" stroke={p.shade} strokeWidth="13" strokeLinecap="round">
-   <path d={speciesId==='fox'||speciesId==='red_panda'?'M88 91 Q112 91 106 69 Q104 60 96 64':speciesId==='cat'||speciesId==='tiger'?'M88 94 Q111 83 105 62':speciesId==='dragon'?'M88 96 Q112 106 109 82 L116 74':'M88 94 Q105 98 107 84'}/>
-  </g>
-  <g className="pet-character-legs"><ellipse cx="43" cy="108" rx="12" ry="10" fill={p.shade}/><ellipse cx="77" cy="108" rx="12" ry="10" fill={p.shade}/><ellipse cx="43" cy="105" rx="8" ry="5" fill={p.light}/><ellipse cx="77" cy="105" rx="8" ry="5" fill={p.light}/></g>
-  <path d="M23 82 Q19 56 35 48 Q60 36 85 49 Q102 61 96 87 Q91 111 60 113 Q28 111 23 82Z" fill={'url(#fur-'+speciesId+')'}/>
-  <path d="M35 86 Q60 67 85 86 Q84 107 60 108 Q37 107 35 86Z" fill={p.belly} opacity=".9"/>
-  <g className="pet-character-head">
-   {ears[speciesId]&&<path d={ears[speciesId]} fill={p.main} stroke={p.shade} strokeWidth="3" strokeLinejoin="round"/>}
-   {!ears[speciesId]&&<><ellipse cx="37" cy="42" rx="12" ry="13" fill={p.ear}/><ellipse cx="83" cy="42" rx="12" ry="13" fill={p.ear}/></>}
-   {isPanda&&<><ellipse cx="39" cy="61" rx="12" ry="15" fill={p.ear}/><ellipse cx="81" cy="61" rx="12" ry="15" fill={p.ear}/></>}
-   <path d="M22 61 Q22 26 60 25 Q98 26 98 62 Q97 91 60 94 Q23 91 22 61Z" fill={'url(#fur-'+speciesId+')'} stroke={p.shade} strokeOpacity=".45" strokeWidth="2"/>
-   <ellipse cx="39" cy="37" rx="20" ry="12" fill={'url(#shine-'+speciesId+')'}/>
-   {isBird?<><ellipse cx="43" cy="59" rx="12" ry="15" fill="#fff"/><ellipse cx="77" cy="59" rx="12" ry="15" fill="#fff"/></>:null}
-   {isPanda&&<><ellipse cx="40" cy="62" rx="10" ry="13" fill={p.ear}/><ellipse cx="80" cy="62" rx="10" ry="13" fill={p.ear}/></>}
-   <g className="pet-character-eyes"><ellipse cx="44" cy="62" rx="4.6" ry="6" fill="#20283C"/><ellipse cx="76" cy="62" rx="4.6" ry="6" fill="#20283C"/><circle cx="45.5" cy="60" r="1.6" fill="#fff"/><circle cx="77.5" cy="60" r="1.6" fill="#fff"/></g>
-   <ellipse cx="60" cy="76" rx="17" ry="12" fill={p.belly}/>
-   {isBird?<path d="M54 70 L66 70 L60 81Z" fill="#F3A94F"/>:<ellipse cx="60" cy="73" rx="4.2" ry="3.2" fill={speciesId==='fox'||speciesId==='dog'?'#543C42':'#5E4552'}/>}
-   <path d="M55 81 Q60 86 65 81" fill="none" stroke="#684A58" strokeWidth="2" strokeLinecap="round"/>
-   <ellipse cx="31" cy="76" rx="7" ry="4" fill="#F49AA7" opacity=".55"/><ellipse cx="89" cy="76" rx="7" ry="4" fill="#F49AA7" opacity=".55"/>
-   {speciesId==='tiger'&&<g stroke="#553D3B" strokeWidth="4" strokeLinecap="round"><path d="M29 50l8 5 M84 52l8-5 M31 83l8-3 M81 81l8 4"/></g>}
-   {speciesId==='dragon'&&<path d="M36 36 L27 20 L45 31 M84 36 L94 20 L76 31" fill={p.shade}/>}
-   {speciesId==='unicorn'&&<path d="M60 29 L67 3 L74 31Z" fill="#F8D27A" stroke="#D99AC8" strokeWidth="2"/>}
-   {speciesId==='hedgehog'&&<path d="M29 45 Q35 20 60 22 Q87 20 92 48 L82 45 L75 36 L67 44 L59 33 L51 44 L42 36Z" fill={p.shade}/>}
-   {speciesId==='turtle'&&<path d="M34 91 Q60 72 86 91 L80 106 Q60 116 40 106Z" fill="#A8A66C" stroke="#557D66" strokeWidth="3"/>}
-  </g>
-  <g className="pet-character-paws"><ellipse cx="27" cy="91" rx="9" ry="13" fill={p.main}/><ellipse cx="93" cy="91" rx="9" ry="13" fill={p.main}/></g>
-  <path d="M34 46 Q60 28 86 46" fill="none" stroke="#fff" strokeOpacity=".2" strokeWidth="3" strokeLinecap="round"/>
- </svg>
+ const canvas=useRef<HTMLCanvasElement>(null)
+ useEffect(()=>{
+  const c=canvas.current;if(!c)return
+  const gl=c.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});if(!gl)return
+  const compile=(type:number,src:string)=>{const s=gl.createShader(type)!;gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));return null}return s}
+  const prog=gl.createProgram()!,v=compile(gl.VERTEX_SHADER,vs),f=compile(gl.FRAGMENT_SHADER,fs);if(!v||!f)return
+  gl.attachShader(prog,v);gl.attachShader(prog,f);gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return
+  gl.useProgram(prog)
+  const geo=sphere(),pb=gl.createBuffer()!,nb=gl.createBuffer()!,ib=gl.createBuffer()!
+  gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,geo.p,gl.STATIC_DRAW)
+  const pa=gl.getAttribLocation(prog,'position');gl.enableVertexAttribArray(pa);gl.vertexAttribPointer(pa,3,gl.FLOAT,false,0,0)
+  gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,geo.n,gl.STATIC_DRAW)
+  const na=gl.getAttribLocation(prog,'normal');gl.enableVertexAttribArray(na);gl.vertexAttribPointer(na,3,gl.FLOAT,false,0,0)
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geo.i,gl.STATIC_DRAW)
+  const mvpLoc=gl.getUniformLocation(prog,'mvp'),modelLoc=gl.getUniformLocation(prog,'model'),tintLoc=gl.getUniformLocation(prog,'tint')
+  const p=colors[speciesId]||colors.cat
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let raf=0,start=performance.now()
+  const draw=(now:number)=>{
+   const w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight),dpr=Math.min(devicePixelRatio||1,2)
+   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+   gl.viewport(0,0,c.width,c.height);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+   const t=reduced?0:(now-start)/1000,proj=perspective(.72,w/h,.1,30),view=trans(0,0,-4.25),base=mul(proj,view)
+   const part=(x:number,y:number,z:number,sx:number,sy:number,sz:number,color:string,rot=0)=>{
+    const model=mul(trans(x,y,z),mul(rotY(rot),scale(sx,sy,sz)));gl.uniformMatrix4fv(modelLoc,false,new Float32Array(model));gl.uniformMatrix4fv(mvpLoc,false,new Float32Array(mul(base,model)));gl.uniform3fv(tintLoc,new Float32Array(hex(color)));gl.drawElements(gl.TRIANGLES,geo.i.length,gl.UNSIGNED_SHORT,0)
+   }
+   const bob=Math.sin(t*2.2)*.055,turn=Math.sin(t*.8)*.10,tail=Math.sin(t*4)*.35
+   // back tail and feet
+   part(.73,-.48,-.12,.15,.13,.16,p.dark,tail)
+   part(.77,-.38,-.12,.13,.13,.13,p.light)
+   part(-.34,-.67,.05,.23,.17,.27,p.dark);part(.34,-.67,.05,.23,.17,.27,p.dark)
+   // torso and belly
+   part(0,-.27,0,.68,.67,.53,p.body,turn*.35);part(0,-.39,.48,.43,.42,.13,p.belly)
+   // head, cheek and ears
+   const head=mul(trans(0,.48+bob,.05),rotY(turn))
+   const headPart=(x:number,y:number,z:number,sx:number,sy:number,sz:number,color:string,rx=0)=>{const model=mul(head,mul(trans(x,y,z),mul(rotX(rx),scale(sx,sy,sz))));gl.uniformMatrix4fv(modelLoc,false,new Float32Array(model));gl.uniformMatrix4fv(mvpLoc,false,new Float32Array(mul(base,model)));gl.uniform3fv(tintLoc,new Float32Array(hex(color)));gl.drawElements(gl.TRIANGLES,geo.i.length,gl.UNSIGNED_SHORT,0)}
+   const isRabbit=speciesId==='rabbit',isFox=speciesId==='fox'||speciesId==='red_panda',isBird=speciesId==='penguin'||speciesId==='owl'
+   headPart(0,0,0,.69,.65,.58,p.body)
+   headPart(-.49,.42,-.01,.19,isRabbit?.56:.27,.17,p.ear,isRabbit?-.18:-.35);headPart(.49,.42,-.01,.19,isRabbit?.56:.27,.17,p.ear,isRabbit?.18:.35)
+   if(isFox){headPart(0,-.22,.45,.37,.25,.2,p.light);headPart(0,-.31,.60,.10,.08,.08,p.dark)}
+   else if(isBird){headPart(0,-.22,.49,.17,.19,.18,'#F3A94F')}
+   else {headPart(0,-.2,.48,.33,.22,.17,p.belly);headPart(0,-.23,.63,.07,.055,.05,p.dark)}
+   // eyes and tiny highlights
+   headPart(-.23,.02,.51,.065,.09,.045,'#20283C');headPart(.23,.02,.51,.065,.09,.045,'#20283C')
+   headPart(-.25,.055,.55,.022,.027,.016,'#FFFFFF');headPart(.21,.055,.55,.022,.027,.016,'#FFFFFF')
+   // paws, horns and species details
+   part(-.63,-.39,.25,.18,.28,.19,p.body,Math.sin(t*2)*.08);part(.63,-.39,.25,.18,.28,.19,p.body,-Math.sin(t*2)*.08)
+   if(speciesId==='unicorn'){headPart(0,.68,.03,.09,.34,.09,'#F8D27A',-.12)}
+   if(speciesId==='dragon'){headPart(-.45,.65,-.03,.14,.29,.12,p.dark,-.7);headPart(.45,.65,-.03,.14,.29,.12,p.dark,.7)}
+   if(speciesId==='tiger'){headPart(-.49,-.04,.43,.07,.22,.045,p.dark,-.5);headPart(.49,-.04,.43,.07,.22,.045,p.dark,.5)}
+   if(speciesId==='turtle'){part(0,-.17,-.48,.59,.52,.16,'#A8A66C')}
+   if(speciesId==='hedgehog'){for(let k=0;k<7;k++){const a=(k-3)*.19;headPart(a,.45,-.27,.055,.28,.055,p.dark,a)}}
+   raf=requestAnimationFrame(draw)
+  }
+  raf=requestAnimationFrame(draw)
+  return ()=>{cancelAnimationFrame(raf);gl.deleteBuffer(pb);gl.deleteBuffer(nb);gl.deleteBuffer(ib);gl.deleteProgram(prog);gl.deleteShader(v);gl.deleteShader(f)}
+ },[speciesId])
+ return <canvas ref={canvas} className={'pet-character pet-character-3d '+className} aria-label={speciesId+' 3D питомец'}/>
 }
