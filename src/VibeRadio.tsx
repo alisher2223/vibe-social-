@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Radio, Headphones, Play, Pause, Heart, SkipBack, SkipForward, Volume2, ListMusic, Upload, Music2, Trash2 } from 'lucide-react'
 
 const stations = [
-  {id:'groovesalad',name:'Chill & Lo-fi',genre:'DOWNTEMPO · CHILL',desc:'Спокойный фон для общения, игр и ночных разговоров.',url:'https://ice.somafm.com/groovesalad',tone:'lilac',icon:'🌙'},
-  {id:'lush',name:'Dream Pop',genre:'DREAM · INDIE',desc:'Мягкие мелодии и атмосферное звучание.',url:'https://ice.somafm.com/lush',tone:'pink',icon:'🌸'},
-  {id:'beatblender',name:'VIBE Flow',genre:'DEEP · ELECTRONIC',desc:'Ритм для долгих игровых сессий.',url:'https://ice.somafm.com/beatblender',tone:'blue',icon:'💿'},
-  {id:'dronezone',name:'Space Ambient',genre:'AMBIENT · SPACE',desc:'Космическая атмосфера, чтобы перезагрузиться.',url:'https://ice.somafm.com/dronezone',tone:'cyan',icon:'🪐'},
-  {id:'secretagent',name:'Night Drive',genre:'CINEMATIC · JAZZ',desc:'Музыка для ночного города и дороги.',url:'https://ice.somafm.com/secretagent',tone:'amber',icon:'🌃'},
-  {id:'defcon',name:'Cyber Pulse',genre:'SYNTH · ELECTRO',desc:'Электронная энергия и цифровой вайб.',url:'https://ice.somafm.com/defcon',tone:'violet',icon:'⚡'}
+  {id:'groovesalad',name:'Chill & Lo-fi',genre:'DOWNTEMPO · CHILL',desc:'Спокойный фон для общения, игр и ночных разговоров.',url:'https://ice5.somafm.com/groovesalad-128-mp3',fallback:['https://ice6.somafm.com/groovesalad-128-mp3'],tone:'lilac',icon:'🌙'},
+  {id:'lush',name:'Dream Pop',genre:'DREAM · INDIE',desc:'Мягкие мелодии и атмосферное звучание.',url:'https://ice5.somafm.com/lush-128-mp3',fallback:['https://ice6.somafm.com/lush-128-mp3'],tone:'pink',icon:'🌸'},
+  {id:'beatblender',name:'VIBE Flow',genre:'DEEP · ELECTRONIC',desc:'Ритм для долгих игровых сессий.',url:'https://ice5.somafm.com/beatblender-128-mp3',fallback:['https://ice4.somafm.com/beatblender-128-mp3'],tone:'blue',icon:'💿'},
+  {id:'dronezone',name:'Space Ambient',genre:'AMBIENT · SPACE',desc:'Космическая атмосфера, чтобы перезагрузиться.',url:'https://ice5.somafm.com/dronezone-128-mp3',fallback:['https://ice6.somafm.com/dronezone-128-mp3'],tone:'cyan',icon:'🪐'},
+  {id:'secretagent',name:'Night Drive',genre:'CINEMATIC · JAZZ',desc:'Музыка для ночного города и дороги.',url:'https://ice5.somafm.com/secretagent-128-mp3',fallback:['https://ice6.somafm.com/secretagent-128-mp3'],tone:'amber',icon:'🌃'},
+  {id:'defcon',name:'Cyber Pulse',genre:'SYNTH · ELECTRO',desc:'Электронная энергия и цифровой вайб.',url:'https://ice5.somafm.com/defcon-128-mp3',fallback:['https://ice6.somafm.com/defcon-128-mp3'],tone:'violet',icon:'⚡'}
 ] as const
-
 type StationId = (typeof stations)[number]['id']
 type LocalTrack = {id:string;name:string;url:string;size:number}
 
@@ -17,6 +16,8 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
  const audioRef=useRef<HTMLAudioElement|null>(null)
  const fileInputRef=useRef<HTMLInputElement|null>(null)
  const objectUrls=useRef<string[]>([])
+ const streamSources=useRef<string[]>([])
+ const streamIndex=useRef(0)
  const [active,setActive]=useState<StationId>('groovesalad')
  const [mode,setMode]=useState<'radio'|'library'>('radio')
  const [playing,setPlaying]=useState(false)
@@ -39,6 +40,19 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
  useEffect(()=>{if(!favoritesLoaded)return;try{localStorage.setItem('vibe-radio-favorites',JSON.stringify(favorites))}catch{/* Storage may be unavailable. */}},[favorites,favoritesLoaded])
  useEffect(()=>{if(audioRef.current)audioRef.current.volume=volume/100},[volume])
  useEffect(()=>()=>{const audio=audioRef.current;if(audio){audio.pause();audio.removeAttribute('src');audio.load()}objectUrls.current.forEach(url=>URL.revokeObjectURL(url))},[])
+ const startSource=(source:string, fallback:string[] = [])=>{
+  const audio=audioRef.current
+  if(!audio)return
+  streamSources.current=[source,...fallback]
+  streamIndex.current=0
+  audio.pause();audio.src=source;audio.load()
+  void audio.play().then(()=>setPlaying(true)).catch(()=>{
+   if(mode==='radio'&&streamSources.current.length>1){
+    streamIndex.current=1;audio.src=streamSources.current[1];audio.load()
+    void audio.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);onNotice('Радиопоток не отвечает. Попробуй другую станцию или проверь интернет.')})
+   }else{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')}
+  })
+ }
  const play=async()=>{
   const audio=audioRef.current
   if(!audio)return
@@ -46,22 +60,15 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
   if(mode==='library'&&!currentTrack){onNotice('Сначала добавь аудиофайлы в свою библиотеку.');fileInputRef.current?.click();return}
   const source=mode==='radio'?station.url:currentTrack?.url
   if(!source){onNotice('Сначала выбери музыку для воспроизведения.');return}
-  try{
-   if(audio.src!==source){audio.src=source;audio.load()}
-   await audio.play();setPlaying(true)
-  }catch{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')}
- }
- const startSource=(source:string)=>{
-  const audio=audioRef.current
-  if(!audio)return
-  audio.pause();audio.src=source;audio.load()
-  void audio.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')})
+  if(audio.src!==source){startSource(source,mode==='radio'?[...station.fallback]:[]);return}
+  try{await audio.play();setPlaying(true)}
+  catch{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')}
  }
  const choose=(id:StationId)=>{
   const selected=stations.find(item=>item.id===id)||stations[0]
   setMode('radio');setActive(id)
   if(id===active&&mode==='radio'){if(!playing)void play();return}
-  setPlaying(true);startSource(selected.url)
+  setPlaying(true);startSource(selected.url,[...selected.fallback])
  }
  const chooseTrack=(track:LocalTrack)=>{
   if(mode==='library'&&currentTrackId===track.id){if(!playing)void play();return}
@@ -104,7 +111,7 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
 
  return <section className={'vibe-radio'+(compact?' is-compact':'')}>
   <div className="vibe-radio-mini"><div className="vibe-radio-mini-art">{mode==='radio'?station.icon:'🎧'}</div><div className="vibe-radio-mini-info"><strong>{displayTitle}</strong><small>{mode==='radio'?'VIBE RADIO':'МОЯ МУЗЫКА'} · {playing?'ИГРАЕТ':'ПАУЗА'}</small></div><button type="button" aria-label="Предыдущий трек" onClick={()=>step(-1)}><SkipBack size={17}/></button><button type="button" className="vibe-radio-mini-play" aria-label={playing?'Пауза':'Воспроизвести'} onClick={()=>void play()}>{playing?<Pause size={17}/>:<Play size={17}/>}</button><button type="button" aria-label="Следующий трек" onClick={()=>step(1)}><SkipForward size={17}/></button><button type="button" className="vibe-radio-mini-open" onClick={onOpen}>Открыть плеер</button></div>
-  <audio ref={audioRef} preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>step(1)} onError={()=>{setPlaying(false);onNotice(mode==='radio'?'Поток временно недоступен. Попробуй другую волну.':'Не удалось воспроизвести этот аудиофайл.')}}/>
+  <audio ref={audioRef} preload="none" playsInline onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>step(1)} onError={()=>{const audio=audioRef.current;if(mode==='radio'&&audio&&streamIndex.current+1<streamSources.current.length){streamIndex.current+=1;audio.src=streamSources.current[streamIndex.current];audio.load();void audio.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);onNotice('Оба сервера радиостанции недоступны. Попробуй другую волну.')})}else{setPlaying(false);onNotice(mode==='radio'?'Радиопоток временно недоступен. Проверь интернет или выбери другую волну.':'Не удалось воспроизвести этот аудиофайл.')}}}}/>
   <input ref={fileInputRef} className="vibe-radio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" multiple onChange={event=>addFiles(event.target.files)}/>
   <div className="vibe-radio-head"><div><span className="eyebrow">VIBE MUSIC · PLAYER</span><h3>Твоя музыка. Твой вайб.</h3><p>Слушай радио или включай собственные аудиофайлы прямо здесь.</p></div><div className="vibe-radio-mark"><Radio size={23}/><span>{playing?'PLAYING':'READY'}</span></div></div>
   <div className={'vibe-radio-now radio-'+(mode==='radio'?station.tone:'violet')}>
@@ -120,7 +127,7 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
     <span className="vibe-radio-credit">{mode==='radio'?'Интернет-радио SomaFM · внешние live-потоки':'Локальные файлы · доступны только на этом устройстве'}</span>
    </div>
   </div>
-  <div className="vibe-radio-tabs"><button type="button" className={mode==='radio'?'active':''} onClick={()=>{setMode('radio');setPlaying(false)}}><Radio size={15}/> Радио</button><button type="button" className={mode==='library'?'active':''} onClick={()=>{setMode('library');setPlaying(false)}}><ListMusic size={15}/> Моя музыка <span>{tracks.length}</span></button><button type="button" className="vibe-radio-upload" onClick={()=>fileInputRef.current?.click()}><Upload size={15}/> Добавить треки</button></div>
+  <div className="vibe-radio-tabs"><button type="button" className={mode==='radio'?'active':''} onClick={()=>{audioRef.current?.pause();setMode('radio');setPlaying(false)}}><Radio size={15}/> Радио</button><button type="button" className={mode==='library'?'active':''} onClick={()=>{audioRef.current?.pause();setMode('library');setPlaying(false)}}><ListMusic size={15}/> Моя музыка <span>{tracks.length}</span></button><button type="button" className="vibe-radio-upload" onClick={()=>fileInputRef.current?.click()}><Upload size={15}/> Добавить треки</button></div>
   {mode==='radio'?<>
    <div className="vibe-radio-list-head"><div><ListMusic size={16}/><strong>Станции</strong><span>{visibleStations.length}</span></div><button type="button" className={showFavorites?'active':''} onClick={()=>setShowFavorites(value=>!value)}><Heart size={14} fill={showFavorites?'currentColor':'none'}/> Избранное</button></div>
    <div className="vibe-radio-stations">{visibleStations.map(item=><div key={item.id} className={'vibe-radio-station radio-'+item.tone+(active===item.id?' active':'')}><button type="button" className="vibe-radio-station-main" onClick={()=>choose(item.id)}><span>{item.icon}</span><div><strong>{item.name}</strong><small>{item.genre}</small></div><b>{active===item.id&&mode==='radio'&&playing?'♫':'›'}</b></button><button type="button" className={'vibe-radio-station-fav'+(favorites.includes(item.id)?' is-favorite':'')} aria-label={favorites.includes(item.id)?'Убрать из избранного':'В избранное'} onClick={()=>toggleFavorite(item.id)}><Heart size={16} fill={favorites.includes(item.id)?'currentColor':'none'}/></button></div>)}{visibleStations.length===0&&<div className="vibe-radio-empty">В избранном пока пусто. Нажми на сердечко у любой станции, чтобы сохранить её здесь.</div>}</div>
