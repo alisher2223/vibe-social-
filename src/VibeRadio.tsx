@@ -39,28 +39,33 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
  useEffect(()=>{if(!favoritesLoaded)return;try{localStorage.setItem('vibe-radio-favorites',JSON.stringify(favorites))}catch{/* Storage may be unavailable. */}},[favorites,favoritesLoaded])
  useEffect(()=>{if(audioRef.current)audioRef.current.volume=volume/100},[volume])
  useEffect(()=>()=>{const audio=audioRef.current;if(audio){audio.pause();audio.removeAttribute('src');audio.load()}objectUrls.current.forEach(url=>URL.revokeObjectURL(url))},[])
- useEffect(()=>{
-  const audio=audioRef.current
-  if(!audio)return
-  const source=mode==='radio'?station.url:currentTrack?.url
-  if(!source){audio.pause();setPlaying(false);return}
-  audio.pause()
-  audio.src=source
-  audio.load()
-  if(playing)void audio.play().catch(()=>{setPlaying(false);onNotice(mode==='radio'?'Не удалось запустить поток. Попробуй другую станцию.':'Не удалось открыть этот аудиофайл.')})
- },[active,mode,currentTrackId])
-
  const play=async()=>{
   const audio=audioRef.current
   if(!audio)return
   if(playing){audio.pause();setPlaying(false);return}
   if(mode==='library'&&!currentTrack){onNotice('Сначала добавь аудиофайлы в свою библиотеку.');fileInputRef.current?.click();return}
-  try{await audio.play();setPlaying(true)}catch{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.') }
+  const source=mode==='radio'?station.url:currentTrack?.url
+  if(!source){onNotice('Сначала выбери музыку для воспроизведения.');return}
+  try{
+   if(audio.src!==source){audio.src=source;audio.load()}
+   await audio.play();setPlaying(true)
+  }catch{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')}
  }
- const choose=(id:StationId)=>{setMode('radio');setActive(id);setPlaying(true)}
+ const startSource=(source:string)=>{
+  const audio=audioRef.current
+  if(!audio)return
+  audio.pause();audio.src=source;audio.load()
+  void audio.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')})
+ }
+ const choose=(id:StationId)=>{
+  const selected=stations.find(item=>item.id===id)||stations[0]
+  setMode('radio');setActive(id)
+  if(id===active&&mode==='radio'){if(!playing)void play();return}
+  setPlaying(true);startSource(selected.url)
+ }
  const chooseTrack=(track:LocalTrack)=>{
   if(mode==='library'&&currentTrackId===track.id){if(!playing)void play();return}
-  setCurrentTrackId(track.id);setMode('library');setPlaying(true)
+  setCurrentTrackId(track.id);setMode('library');setPlaying(true);startSource(track.url)
  }
  const step=(direction:number)=>{
   if(mode==='library'&&tracks.length){
