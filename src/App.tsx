@@ -703,12 +703,16 @@ export default function App() {
       .eq('user_id', session.user.id)
       .maybeSingle()
     if (membershipError) { setNotice(membershipError.message); return }
+    let joinedNow = false
     if (!membership) {
       const role = group.owner_id === session.user.id ? 'owner' : 'member'
       const { error: joinError } = await supabase.from('group_members').insert({ group_id: group.id, user_id: session.user.id, role })
       if (joinError) { setNotice(joinError.message); return }
+      joinedNow = true
     }
-    setActiveGroup(group)
+    const openedGroup = joinedNow ? { ...group, member_count: (group.member_count || 0) + 1 } : group
+    if (joinedNow) setGroups(current => current.map(item => item.id === group.id ? openedGroup : item))
+    setActiveGroup(openedGroup)
     const { data, error } = await supabase.from('group_posts').select('id,group_id,user_id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').eq('group_id', group.id).order('created_at', { ascending: false }).limit(50)
     if (error) setNotice(error.message)
     else setGroupPosts((data || []) as unknown as GroupPostRow[])
