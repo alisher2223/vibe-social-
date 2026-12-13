@@ -2466,3 +2466,32 @@ button:active{transform:scale(.97)}
 @keyframes ticPop{from{transform:scale(.72) rotate(-8deg);opacity:.35}to{transform:scale(1);opacity:1}}
 @keyframes gameFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
 @media(max-width:420px){.vibe-room-social{padding:10px}.vibe-room-toolbar{align-items:flex-start;flex-direction:column}.vibe-room-moods button{flex:1}}
+
+/* Premium VIBE Pets: lively character motion and polished habitat */
+.pet-species-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:13px!important}
+.pet-species{position:relative;display:flex;align-items:center;gap:12px;min-height:100px;padding:13px!important;overflow:hidden;border:1px solid #a78bfa22!important;border-radius:18px!important;background:linear-gradient(145deg,#20253a,#171b2b)!important;text-align:left;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.pet-species:hover,.pet-species.selected{transform:translateY(-3px);border-color:#a78bfa99!important;box-shadow:0 12px 30px #8b72ff20,inset 0 1px #ffffff12}
+.pet-species-visual{position:relative;display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border-radius:20px;background:radial-gradient(circle at 35% 25%,#9b82ff44,#35c9d822 60%,#151b2b);box-shadow:inset 0 1px #ffffff20,0 8px 20px #0003}
+.pet-species-visual>span{font-size:37px;filter:drop-shadow(0 5px 5px #0005);animation:petIdle 3.2s ease-in-out infinite;transform-origin:50% 80%}
+.pet-species-visual i,.pet-species-visual b{position:absolute;color:#e7d9ff;font-style:normal;animation:petSparkle 2.8s ease-in-out infinite}
+.pet-species-visual i{right:6px;top:5px;font-size:13px}.pet-species-visual b{left:7px;bottom:5px;font-size:10px;animation-delay:1s}
+.pet-species-copy{display:grid;gap:5px;min-width:0}.pet-species-copy strong{color:#f3efff;font-size:13px}.pet-species-copy small{color:#a7a5bd;font-size:10px;line-height:1.4}
+.pet-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 45%,#8b72ff25,transparent 46%),linear-gradient(125deg,#20263b,#151b2a)!important;border:1px solid #a78bfa35!important}
+.pet-hero-avatar{position:relative;isolation:isolate;background:radial-gradient(circle,#b9a6ff38,#5a4a9b22 55%,transparent 72%)!important}
+.pet-hero-avatar>span{display:block;filter:drop-shadow(0 10px 10px #0006);animation:petHero 3.5s ease-in-out infinite;transform-origin:50% 90%}
+.pet-hero-avatar em{position:absolute;right:4px;bottom:8px;font-size:24px;font-style:normal;filter:drop-shadow(0 3px 5px #0008);animation:petSparkle 2.5s infinite}
+.pet-scene-friend{position:absolute;z-index:2;left:50%;bottom:20%;font-size:clamp(68px,12vw,112px);transform:translateX(-50%);filter:drop-shadow(0 14px 12px #0008);animation:petSceneBounce 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.pet-scene-friend span{display:block}.pet-scene-friend i{position:absolute;right:-10px;top:4px;font-size:27px;font-style:normal}
+.pet-home-scene{position:relative;min-height:260px;overflow:hidden;border:1px solid #a78bfa3d;border-radius:24px;background:radial-gradient(ellipse at 50% 85%,#8064d83b,transparent 50%),linear-gradient(180deg,#202d4a,#22213d 62%,#28213b)!important}
+.pet-home-sky span{position:absolute;color:#d8ccff;animation:petSparkle 3s ease-in-out infinite}.pet-home-sky span:nth-child(1){top:17%;left:16%}.pet-home-sky span:nth-child(2){top:28%;right:18%;animation-delay:1s}.pet-home-sky span:nth-child(3){top:12%;left:52%;animation-delay:1.8s}
+.pet-home-building{position:absolute;right:9%;bottom:17%;display:grid;justify-items:center;gap:2px;filter:drop-shadow(0 10px 12px #0005);animation:petHouseFloat 5s ease-in-out infinite}.pet-home-building span{font-size:clamp(48px,8vw,78px)}.pet-home-building small{color:#e6ddff;font-size:10px;font-weight:800;text-shadow:0 2px 6px #000}
+.pet-scene-ground{position:absolute;left:-5%;right:-5%;bottom:-35px;height:90px;border-radius:50%;background:linear-gradient(180deg,#6f5aa555,#201c39)}
+.pet-meter-track{overflow:hidden}.pet-meter-track i{display:block;transition:width .65s cubic-bezier(.2,.8,.2,1)}
+.pet-actions button{transition:transform .18s ease,filter .18s ease}.pet-actions button:hover{transform:translateY(-3px);filter:brightness(1.16)}
+.pet-skin,.pet-home-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.pet-skin:hover,.pet-home-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #0004}
+@keyframes petIdle{0%,100%{transform:translateY(1px) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes petHero{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}45%{transform:translateY(-9px) rotate(2deg) scale(1.035)}}
+@keyframes petSceneBounce{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg)}40%{transform:translateX(-50%) translateY(-13px) rotate(2deg)}70%{transform:translateX(-50%) translateY(-4px) rotate(0)}}
+@keyframes petSparkle{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+@keyframes petHouseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.pet-species-visual>span,.pet-hero-avatar>span,.pet-scene-friend,.pet-home-building,.pet-species-visual i,.pet-species-visual b{animation:none!important}}
