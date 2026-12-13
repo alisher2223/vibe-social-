@@ -398,3 +398,84 @@ body{background:radial-gradient(ellipse at 12% 0%,#51418b35,transparent 34%),rad
 .vibe-radio.is-compact .vibe-radio-mini>button:hover{background:#ffffff12!important;color:#fff!important}
 .vibe-radio-mini>button.vibe-radio-mini-play:hover{background:linear-gradient(135deg,#b29fff,#7567ed)!important}
 @media(max-width:760px){.vibe-radio.is-compact{right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:calc(100vw - 20px)!important}.vibe-radio.is-compact .vibe-radio-mini{gap:5px!important;padding:8px!important}.vibe-radio-mini-art{flex-basis:34px!important;width:34px!important;height:34px!important}.vibe-radio-mini-info strong{font-size:11px!important}.vibe-radio-mini>button{flex-basis:28px!important;width:28px!important}.vibe-radio-tabs button{padding:9px 10px!important;font-size:11px!important}.vibe-radio-tabs button.vibe-radio-upload{margin-left:0!important}.vibe-radio-list-head{gap:8px!important;flex-wrap:wrap!important}.vibe-radio-library-note{font-size:9px!important}}
+
+
+/* Final surface consistency pass for chat, communities, games, discovery and profile */
+.chat-page{display:flex!important;flex-direction:column!important;gap:16px!important}
+.chat-app-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:4px 2px!important}
+.chat-app-heading h2,.tg-groups-heading h2{margin:4px 0!important;font-size:clamp(23px,3vw,29px)!important;letter-spacing:-.9px!important}
+.chat-app-heading p,.tg-groups-heading p{margin:5px 0 0!important;color:#aab5d1!important;font-size:12px!important}
+.messenger-premium{grid-template-columns:270px minmax(0,1fr)!important;min-height:620px!important;border:1px solid #ffffff16!important;border-radius:20px!important;background:#151c31!important;box-shadow:0 18px 46px #03061166!important}
+.messenger-premium .conversation-list{background:linear-gradient(180deg,#171f37,#121a2d)!important;border-right:1px solid #ffffff13!important}
+.tg-conversation-heading{padding:8px 7px 14px!important}
+.tg-conversation-heading strong{font-size:17px!important;color:#f8f7ff!important}
+.tg-chat-folders{display:flex!important;gap:5px!important;padding:4px!important;border:1px solid #ffffff0e!important;border-radius:12px!important;background:#0e1527!important}
+.tg-chat-folders button{flex:1!important;padding:8px 5px!important;border-radius:9px!important;color:#aab5d1!important;font-size:10px!important}
+.tg-chat-folders button.active{background:#8b72ff2b!important;color:#e7e0ff!important}
+.conversation-search{display:flex!important;align-items:center!important;gap:8px!important;margin:10px 0!important;padding:0 11px!important;border:1px solid #ffffff12!important;background:#0e1527!important}
+.conversation-item{border:1px solid transparent!important;transition:background .16s,border-color .16s!important}
+.conversation-item:hover,.conversation-item.selected{border-color:#a58cff38!important;background:linear-gradient(100deg,#8b72ff24,#35c9d810)!important}
+.messenger-premium .chat-window{min-width:0!important;background:radial-gradient(ellipse at 50% 0,#3a326533,transparent 54%),#131b2e!important}
+.messenger-premium .chat-room-head{gap:10px!important}
+.messenger-premium .chat-room-head>div strong{color:#fff!important;font-size:13px!important}
+.messenger-premium .chat-messages{gap:12px!important;padding:18px!important}
+.messenger-premium .message-bubble{max-width:min(76%,520px)!important;padding:11px 13px!important;line-height:1.5!important;box-shadow:0 6px 18px #03061122!important}
+.messenger-premium .message-bubble.mine{background:linear-gradient(135deg,#6e5bd3,#8c69df)!important;border-color:#b7a6ff44!important}
+.messenger-premium .chat-compose{padding:6px!important;border-radius:15px!important;background:#202944!important;border:1px solid #ffffff16!important}
+.messenger-premium .chat-compose input{color:#fff!important}
+.tg-groups-page{display:flex!important;flex-direction:column!important;gap:17px!important;background:transparent!important;border:0!important;padding:0!important}
+.tg-groups-heading{padding:18px!important;background:radial-gradient(circle at 95% 0,#35c9d829,transparent 36%),linear-gradient(125deg,#25244a,#18233a 68%,#28213d)!important;border:1px solid #a58cff30!important;border-radius:19px!important}
+.community-hero-banner{overflow:hidden!important;border:1px solid #ffffff18!important;border-radius:22px!important;background:radial-gradient(circle at 80% 20%,#35c9d82b,transparent 32%),linear-gradient(125deg,#25244a,#171f37 65%,#30213d)!important;box-shadow:0 16px 40px #03061144!important}
+.community-world-grid{gap:12px!important}
+.community-world-card{overflow:hidden!important;border:1px solid #ffffff18!important;border-radius:18px!important;box-shadow:0 12px 28px #03061144!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.community-world-card:hover{transform:translateY(-3px)!important;border-color:#b49dff88!important;box-shadow:0 18px 38px #03061166!important}
+.group-card{border:1px solid #ffffff13!important;border-radius:17px!important;background:linear-gradient(145deg,#202944,#171f34)!important;transition:transform .18s ease,border-color .18s ease!important}
+.group-card:hover{transform:translateY(-2px)!important;border-color:#a58cff55!important}
+.group-detail.tg-group-header{padding:20px!important;background:radial-gradient(circle at 90% 0,#35c9d824,transparent 36%),linear-gradient(145deg,#202944,#171f34)!important}
+.games-panel{display:flex!important;flex-direction:column!important;gap:18px!important}
+.games-hero{border:1px solid #a58cff36!important;background:radial-gradient(circle at 90% 5%,#35c9d82c,transparent 34%),linear-gradient(125deg,#282454,#19243d 65%,#33213d)!important}
+.vibe-online-games{padding:17px!important;border:1px solid #ffffff14!important;border-radius:20px!important;background:linear-gradient(145deg,#1c2540,#131b30)!important}
+.vibe-online-heading h2{letter-spacing:-.7px!important}
+.vibe-online-grid{gap:12px!important}
+.vibe-online-game-art{overflow:hidden!important;border-radius:14px!important}
+.party-game-grid{gap:12px!important}
+.party-game-grid>button{overflow:hidden!important;border:1px solid #ffffff15!important;border-radius:17px!important;background:linear-gradient(145deg,#232b49,#171f35)!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+.party-game-grid>button:hover{transform:translateY(-3px)!important;border-color:#a58cff6b!important;box-shadow:0 14px 30px #03061155!important}
+.party-game-icon{filter:drop-shadow(0 8px 14px #8b72ff30)!important}
+.person-card:not(.dating-profile-card){display:flex!important;align-items:center!important;gap:13px!important;padding:15px!important;border:1px solid #ffffff14!important;border-radius:16px!important;background:linear-gradient(145deg,#202944,#171f34)!important;transition:transform .18s ease,border-color .18s ease!important}
+.person-card:not(.dating-profile-card):hover{transform:translateY(-2px)!important;border-color:#a58cff55!important}
+.dating-profile-builder,.dating-optin{border:1px solid #ffffff15!important;border-radius:17px!important;background:linear-gradient(145deg,#242746,#192238)!important}
+.dating-profile-builder{padding:17px!important}
+.dating-profile-builder>div{display:flex!important;flex-direction:column!important;gap:6px!important}
+.dating-profile-builder strong,.dating-optin strong{color:#fff!important}
+.dating-profile-builder small,.dating-optin span{color:#aeb9d4!important;line-height:1.5!important}
+.dating-profile-card{border-color:#ffffff1c!important;background:linear-gradient(145deg,#222a45,#171f34)!important}
+.dating-profile-card .person-info{gap:6px!important}
+.dating-profile-card .person-info strong{font-size:17px!important;letter-spacing:-.3px!important}
+.dating-profile-card .person-buttons{padding:0 17px 16px!important;gap:8px!important}
+.dating-profile-card .dating-like{border-color:#e98bc855!important;background:#e98bc81a!important;color:#ffd7ef!important}
+.profile-page{overflow:hidden!important;border:1px solid #ffffff16!important;border-radius:21px!important;background:#151d32!important;box-shadow:0 18px 45px #03061155!important}
+.profile-page-main{background:linear-gradient(180deg,#171f35,#141b2e)!important}
+.profile-page-main h2{font-size:clamp(24px,4vw,32px)!important;letter-spacing:-1px!important}
+.profile-highlight-friends,.profile-highlight-hobbies{border:1px solid #ffffff13!important;border-radius:14px!important;background:#ffffff07!important}
+@media(max-width:760px){
+ .chat-app-heading{align-items:flex-start!important}
+ .messenger-premium{grid-template-columns:minmax(0,1fr)!important;min-height:520px!important}
+ .messenger-premium.chat-open .conversation-list{display:none!important}
+ .messenger-premium.chat-list-open .chat-window{display:none!important}
+ .messenger-premium .chat-window{min-height:520px!important;padding:8px!important}
+ .messenger-premium .chat-messages{padding:12px 8px!important}
+ .messenger-premium .message-bubble{max-width:88%!important}
+ .community-hero-banner{min-height:250px!important}
+ .community-world-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .dating-card-gallery img,.dating-card-gallery video{height:clamp(145px,48vw,220px)!important}
+ .dating-profile-card .person-buttons{padding-inline:12px!important}
+ .profile-page-main{padding:13px!important}
+ .games-hero{padding:18px!important}
+}
+@media(max-width:420px){
+ .community-world-grid{grid-template-columns:1fr!important}
+ .chat-app-heading h2{font-size:23px!important}
+ .messenger-premium{border-radius:16px!important}
+ .dating-profile-builder{padding:13px!important}
+}
