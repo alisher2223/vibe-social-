@@ -30,11 +30,36 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
  const remoteAudioRef=useRef<HTMLAudioElement|null>(null)
  const audioContextRef=useRef<AudioContext|null>(null)
  const musicTimerRef=useRef<number|null>(null)
+ const voiceOnRef=useRef(false)
+ const remoteVoiceReadyRef=useRef(false)
+ const offerSentRef=useRef(false)
+ const offerInFlightRef=useRef(false)
+ const pendingIceRef=useRef<RTCIceCandidateInit[]>([])
+ const flushPendingIce=async(peer:RTCPeerConnection)=>{
+  const pending=pendingIceRef.current.splice(0)
+  for(const candidate of pending)await peer.addIceCandidate(candidate)
+ }
+ const sendVoiceOffer=async(channel:any)=>{
+  const peer=peerRef.current
+  if(!peer||offerSentRef.current||offerInFlightRef.current||peer.signalingState!=='stable')return
+  offerInFlightRef.current=true
+  try{
+   const offer=await peer.createOffer()
+   await peer.setLocalDescription(offer)
+   await channel.send({type:'broadcast',event:'signal',payload:{type:'offer',description:peer.localDescription}})
+   offerSentRef.current=true
+  }catch{onNotice('Не удалось начать голосовое соединение. Попробуй выключить и включить микрофон ещё раз.')}
+  finally{offerInFlightRef.current=false}
+ }
  const board=room?.state?.board||Array(9).fill('')
  const symbol=room?.host_id===userId?'X':'O'
  const myTurn=Boolean(room&&room.status==='playing'&&room.turn_user_id===userId)
  useEffect(()=>{
   if(!room||!supabase)return
+  remoteVoiceReadyRef.current=false
+  offerSentRef.current=false
+  offerInFlightRef.current=false
+  voiceOnRef.current=false
   const channel=supabase.channel('vibe-game-room-'+room.id,{config:{broadcast:{self:false},presence:{key:userId||'guest'}}})
    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+room.id},payload=>setRoom(payload.new as Room))
    .on('broadcast',{event:'chat'},({payload})=>setMessages(prev=>[...prev,{...payload,mine:false}].slice(-80)))
@@ -42,31 +67,49 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
    .on('broadcast',{event:'signal'},async({payload})=>{
      if(!peerRef.current)return
      try{
-       if(payload.type==='offer'){await peerRef.current.setRemoteDescription(payload.description);const answer=await peerRef.current.createAnswer();await peerRef.current.setLocalDescription(answer);await channel.send({type:'broadcast',event:'signal',payload:{type:'answer',description:peerRef.current.localDescription}})}
-       else if(payload.type==='answer')await peerRef.current.setRemoteDescription(payload.description)
-       else if(payload.type==='candidate'&&payload.candidate)await peerRef.current.addIceCandidate(payload.candidate)
+       if(payload.type==='offer'){await peerRef.current.setRemoteDescription(payload.description);await flushPendingIce(peerRef.current);const answer=await peerRef.current.createAnswer();await peerRef.current.setLocalDescription(answer);await channel.send({type:'broadcast',event:'signal',payload:{type:'answer',description:peerRef.current.localDescription}})}
+       else if(payload.type==='answer'){await peerRef.current.setRemoteDescription(payload.description);await flushPendingIce(peerRef.current)}
+       else if(payload.type==='candidate'&&payload.candidate){if(peerRef.current.remoteDescription)await peerRef.current.addIceCandidate(payload.candidate);else pendingIceRef.current.push(payload.candidate)}
      }catch{onNotice('Не удалось установить голосовое соединение. Попробуй подключиться ещё раз.')}
    })
-   .on('presence',{event:'sync'},()=>setRoomMembers(Object.keys(channel.presenceState()).length))
-   .subscribe(async status=>{if(status==='SUBSCRIBED')await channel.track({userId,joinedAt:Date.now()})})
+   .on('broadcast',{event:'voice-ready'},async()=>{
+     remoteVoiceReadyRef.current=true
+     if(room.host_id===userId&&voiceOnRef.current)await sendVoiceOffer(channel)
+   })
+   .on('presence',{event:'sync'},()=>{
+     const presence=channel.presenceState() as Record<string,Array<{userId?:string;voiceOn?:boolean}>>
+     const peers=Object.values(presence).flat().filter(member=>member.userId&&member.userId!==userId)
+     setRoomMembers(Object.keys(presence).length)
+     remoteVoiceReadyRef.current=peers.some(member=>member.voiceOn===true)
+     if(room.host_id===userId&&voiceOnRef.current&&remoteVoiceReadyRef.current)void sendVoiceOffer(channel)
+   })
+   .subscribe(async status=>{if(status==='SUBSCRIBED')await channel.track({userId,joinedAt:Date.now(),voiceOn:voiceOnRef.current})})
   channelRef.current=channel
   return ()=>{channelRef.current=null;if(supabase)void supabase.removeChannel(channel);stopVoice();stopRoomMusic()}
  },[room?.id])
  useEffect(()=>()=>{stopVoice();stopRoomMusic()},[])
  const sendChat=async()=>{const text=chatText.trim();if(!text||!channelRef.current)return;const msg={id:crypto.randomUUID(),name:'Игрок',text,mine:true};setMessages(v=>[...v,msg].slice(-80));setChatText('');await channelRef.current.send({type:'broadcast',event:'chat',payload:msg})}
- const stopVoice=()=>{streamRef.current?.getTracks().forEach(t=>t.stop());streamRef.current=null;peerRef.current?.close();peerRef.current=null;setVoiceOn(false)}
+ const stopVoice=()=>{streamRef.current?.getTracks().forEach(t=>t.stop());streamRef.current=null;peerRef.current?.close();peerRef.current=null;voiceOnRef.current=false;offerSentRef.current=false;offerInFlightRef.current=false;pendingIceRef.current=[];if(channelRef.current)void channelRef.current.track({userId,joinedAt:Date.now(),voiceOn:false});setVoiceOn(false)}
  const joinVoice=async()=>{
   if(!room||!channelRef.current)return
   try{
    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});streamRef.current=stream
    const peer=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});peerRef.current=peer
    stream.getTracks().forEach(track=>peer.addTrack(track,stream))
-   peer.ontrack=e=>{if(remoteAudioRef.current)remoteAudioRef.current.srcObject=e.streams[0]}
+   peer.ontrack=e=>{if(remoteAudioRef.current){remoteAudioRef.current.srcObject=e.streams[0];void remoteAudioRef.current.play().catch(()=>onNotice('Голос подключён. Нажми на воспроизведение звука, если браузер заблокировал автоматический запуск.'))}}
    peer.onicecandidate=e=>{if(e.candidate)void channelRef.current?.send({type:'broadcast',event:'signal',payload:{type:'candidate',candidate:e.candidate}})}
+   pendingIceRef.current=[]
+   voiceOnRef.current=true
    setVoiceOn(true)
-   if(room.host_id===userId){const offer=await peer.createOffer();await peer.setLocalDescription(offer);await channelRef.current.send({type:'broadcast',event:'signal',payload:{type:'offer',description:peer.localDescription}})}
-   else onNotice('Микрофон включён. Ожидаем соединение с ведущим.')
-  }catch{onNotice('Нет доступа к микрофону. Разреши доступ в настройках браузера.')}
+   await channelRef.current.track({userId,joinedAt:Date.now(),voiceOn:true})
+   if(room.host_id===userId){
+    if(remoteVoiceReadyRef.current)await sendVoiceOffer(channelRef.current)
+    else onNotice('Микрофон включён. Ожидаем подключения второго игрока к голосовому чату.')
+   }else{
+    await channelRef.current.send({type:'broadcast',event:'voice-ready',payload:{userId}})
+    onNotice('Микрофон включён. Подключаем голосовой чат…')
+   }
+  }catch{stopVoice();onNotice('Нет доступа к микрофону. Разреши доступ в настройках браузера.')}
  }
  const toggleVoice=()=>voiceOn?stopVoice():void joinVoice()
  const stopRoomMusic=()=>{if(musicTimerRef.current!==null)window.clearInterval(musicTimerRef.current);musicTimerRef.current=null;audioContextRef.current?.close();audioContextRef.current=null}
