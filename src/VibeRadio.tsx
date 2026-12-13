@@ -174,4 +174,5 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
     <p className="vibe-music-attribution">Музыкальный каталог Audius · доступность треков и права на воспроизведение определяются авторами.</p>
     
   </section>
+  </>
 }
