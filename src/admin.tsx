@@ -53,7 +53,7 @@ function AdminApp() {
       else if (next === 'settings') { setRows([]); setRole(role || 'Администратор') }
       else {
         const extra = next === 'users' ? { search: query } : {}
-        const action = next === 'pets' ? ({species:'list_pet_species',skins:'list_pet_skins',homes:'list_pet_homes'} as const)[petCatalog] : actions[next]
+        const action = next === 'pets' ? 'list_pet_species' : actions[next]
         const data = await request(action, extra)
         setRows(data.rows || [])
       }
