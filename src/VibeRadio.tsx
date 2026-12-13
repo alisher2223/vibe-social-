@@ -47,7 +47,7 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
   streamIndex.current=0
   audio.pause();audio.src=source;audio.load()
   void audio.play().then(()=>setPlaying(true)).catch(()=>{
-   if(mode==='radio'&&streamSources.current.length>1){
+   if(streamSources.current.length>1){
     streamIndex.current=1;audio.src=streamSources.current[1];audio.load()
     void audio.play().then(()=>setPlaying(true)).catch(()=>{setPlaying(false);onNotice('Радиопоток не отвечает. Попробуй другую станцию или проверь интернет.')})
    }else{setPlaying(false);onNotice('Не удалось начать воспроизведение. Проверь файл или интернет.')}
