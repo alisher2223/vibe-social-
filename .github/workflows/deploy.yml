@@ -35,7 +35,11 @@ jobs:
         run: npm install
 
       - name: Build
-        run: npm run build
+        run: |
+          npm run build
+          # Keep a Pages fallback document and disable Jekyll processing.
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
         env:
           VITE_SUPABASE_URL: https://cfrzfbefoaqynmmonrme.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_qzBfplNbN_VgWv3kPTm4vw_DopGFQSz
