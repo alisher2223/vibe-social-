@@ -6,7 +6,7 @@ import GamesSection from './Games'
 import VibeCallRoom from './VibeCallRoom'
 import PetSection from './Pet'
 
-type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null; dating_media?: { url: string; type: 'image' | 'video' }[]; dating_enabled?: boolean; interests?: string[]; birth_year?: number | null; school?: string | null; hobbies?: string[]; personality?: string | null; favorite_movies?: string[]; playlist?: { title: string; artist: string }[]; profile_theme?: string; profile_cover_url?: string | null; profile_accent?: string; profile_status?: string | null; style_tags?: string[]; profile_pet?: string | null; profile_music_now?: string | null; profile_layout?: string }
+type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null; dating_media?: { url: string; type: 'image' | 'video' }[]; dating_enabled?: boolean; interests?: string[]; birth_year?: number | null; school?: string | null; hobbies?: string[]; personality?: string | null; favorite_movies?: string[]; playlist?: { title: string; artist: string }[]; profile_theme?: string; profile_cover_url?: string | null; profile_accent?: string; profile_status?: string | null; style_tags?: string[]; profile_pet?: string | null; profile_music_now?: string | null; profile_music_url?: string | null; profile_layout?: string }
 type Post = { id: string; user_id?: string; content: string; image_url?: string | null; created_at: string; profiles?: Profile }
 type CommentRow = { id: string; content: string; created_at: string; profiles?: Profile }
 type GroupRow = { id: string; name: string; description: string | null; owner_id: string; created_at: string; game_id?: string | null; member_count?: number }
@@ -84,6 +84,7 @@ export default function App() {
   const [editPhone, setEditPhone] = useState('')
   const [avatarFile, setAvatarFile] = useState<File | null>(null)
   const [coverFile, setCoverFile] = useState<File | null>(null)
+  const [musicFile, setMusicFile] = useState<File | null>(null)
   const [activeTab, setActiveTab] = useState<'feed' | 'people' | 'groups' | 'messages' | 'profile' | 'store' | 'stories' | 'games' | 'pets' | 'settings' | 'friends' | 'saved'>('feed')
   const [profileContentView, setProfileContentView] = useState<'grid' | 'posts'>('grid')
   const [searchQuery, setSearchQuery] = useState('')
@@ -849,35 +850,62 @@ export default function App() {
     if (birthYear !== null && (!Number.isInteger(birthYear) || birthYear < 1900 || birthYear > currentYear)) { setNotice('Проверь год рождения.'); return }
     if (!/^[a-zA-Z0-9_]{3,24}$/.test(editUsername.trim())) { setNotice('Имя пользователя: 3–24 символа, только латинские буквы, цифры и _.'); return }
     if (coverFile && (!['image/jpeg','image/png','image/webp'].includes(coverFile.type) || coverFile.size > 10 * 1024 * 1024)) { setNotice('Обложка должна быть JPG, PNG или WEBP до 10 МБ.'); return }
-    if (avatarFile && (!['image/jpeg','image/png','image/webp'].includes(avatarFile.type) || avatarFile.size > 10 * 1024 * 1024)) {
-      setNotice('Для аватара выбери JPG, PNG или WEBP размером до 10 МБ.')
-      return
-    }
-    setBusy(true); setNotice('')
-    let avatarUrl = profile?.avatar_url || null
-    let coverUrl = profile?.profile_cover_url || null
-    if (coverFile) {
-      const extension = coverFile.name.split('.').pop()?.toLowerCase() || 'jpg'
-      const filePath = session.user.id + '/covers/' + crypto.randomUUID() + '.' + extension
-      const upload = await supabase.storage.from('vibe-media').upload(filePath, coverFile, { upsert: false, contentType: coverFile.type })
-      if (upload.error) { setNotice('Не удалось загрузить обложку: ' + upload.error.message); setBusy(false); return }
-      coverUrl = supabase.storage.from('vibe-media').getPublicUrl(filePath).data.publicUrl
-    }
-    if (avatarFile) {
-      const extension = avatarFile.name.split('.').pop()?.toLowerCase() || 'jpg'
-      const filePath = session.user.id + '/avatars/' + crypto.randomUUID() + '.' + extension
-      const upload = await supabase.storage.from('vibe-media').upload(filePath, avatarFile, { upsert: false, contentType: avatarFile.type })
-      if (upload.error) { setNotice(upload.error.message); setBusy(false); return }
-      avatarUrl = supabase.storage.from('vibe-media').getPublicUrl(filePath).data.publicUrl
-    }
-    const { data, error } = await supabase.from('profiles').update({ display_name: editName.trim(), username: editUsername.trim().toLowerCase(), city: editCity.trim() || null, bio: editBio.trim() || null, interests: editInterests.split(',').map(item => item.trim()).filter(Boolean).slice(0, 12), birth_year: birthYear, school: editSchool.trim() || null, hobbies: editHobbies.split(',').map(item => item.trim()).filter(Boolean).slice(0, 20), personality: editPersonality.trim().slice(0, 300) || null, favorite_movies: editMovies.split(',').map(item => item.trim()).filter(Boolean).slice(0, 20), playlist: editPlaylist.split('\n').map(line => line.trim()).filter(Boolean).slice(0, 30).map(line => { const parts = line.split('—'); return { title: parts[0].trim().slice(0,100), artist: (parts.slice(1).join('—').trim() || 'Исполнитель не указан').slice(0,100) } }), profile_theme: editProfileTheme, profile_cover_url: coverUrl, profile_accent: editProfileAccent, profile_status: editProfileStatus.trim().slice(0,80) || null, style_tags: editStyleTags.split(',').map(item => item.trim()).filter(Boolean).slice(0,10), profile_pet: editProfilePet.trim().slice(0,40) || null, profile_music_now: editProfileMusicNow.trim().slice(0,140) || null, profile_layout: editProfileLayout, avatar_url: avatarUrl, updated_at: new Date().toISOString() }).eq('id', session.user.id).select('*').single()
-    if (error) setNotice(error.message)
-    else {
+    if (avatarFile && (!['image/jpeg','image/png','image/webp'].includes(avatarFile.type) || avatarFile.size > 10 * 1024 * 1024)) { setNotice('Для аватара выбери JPG, PNG или WEBP до 10 МБ.'); return }
+    const audioTypes = ['audio/mpeg','audio/mp4','audio/aac','audio/wav','audio/ogg','audio/webm','audio/x-m4a']
+    if (musicFile && (!audioTypes.includes(musicFile.type) || musicFile.size > 20 * 1024 * 1024)) { setNotice('Музыка: MP3, M4A, AAC, WAV, OGG или WEBM до 20 МБ.'); return }
+    setBusy(true)
+    setNotice('')
+    try {
+      const uploadProfileMedia = async (file: File, folder: string) => {
+        const extension = file.name.split('.').pop()?.toLowerCase() || 'bin'
+        const path = session.user.id + '/' + folder + '/' + crypto.randomUUID() + '.' + extension
+        const upload = await supabase!.storage.from('vibe-media').upload(path, file, { upsert: false, contentType: file.type })
+        if (upload.error) throw new Error(upload.error.message)
+        return supabase!.storage.from('vibe-media').getPublicUrl(path).data.publicUrl
+      }
+      let avatarUrl = profile?.avatar_url || null
+      let coverUrl = profile?.profile_cover_url || null
+      let musicUrl = profile?.profile_music_url || null
+      if (coverFile) coverUrl = await uploadProfileMedia(coverFile, 'covers')
+      if (avatarFile) avatarUrl = await uploadProfileMedia(avatarFile, 'avatars')
+      if (musicFile) musicUrl = await uploadProfileMedia(musicFile, 'music')
+      const { data, error } = await supabase.from('profiles').update({
+        display_name: editName.trim(),
+        username: editUsername.trim().toLowerCase(),
+        city: editCity.trim() || null,
+        bio: editBio.trim() || null,
+        interests: editInterests.split(',').map(item => item.trim()).filter(Boolean).slice(0, 12),
+        birth_year: birthYear,
+        school: editSchool.trim() || null,
+        hobbies: editHobbies.split(',').map(item => item.trim()).filter(Boolean).slice(0, 20),
+        personality: editPersonality.trim().slice(0, 300) || null,
+        favorite_movies: editMovies.split(',').map(item => item.trim()).filter(Boolean).slice(0, 20),
+        playlist: editPlaylist.split('\n').map(line => line.trim()).filter(Boolean).slice(0, 30).map(line => { const parts = line.split('—'); return { title: parts[0].trim().slice(0,100), artist: (parts.slice(1).join('—').trim() || 'Исполнитель не указан').slice(0,100) } }),
+        profile_theme: editProfileTheme,
+        profile_cover_url: coverUrl,
+        profile_accent: editProfileAccent,
+        profile_status: editProfileStatus.trim().slice(0,80) || null,
+        style_tags: editStyleTags.split(',').map(item => item.trim()).filter(Boolean).slice(0,10),
+        profile_pet: editProfilePet.trim().slice(0,40) || null,
+        profile_music_now: editProfileMusicNow.trim().slice(0,140) || null,
+        profile_music_url: musicUrl,
+        profile_layout: editProfileLayout,
+        avatar_url: avatarUrl,
+        updated_at: new Date().toISOString()
+      }).eq('id', session.user.id).select('*').single()
+      if (error) throw error
+      setProfile(data as Profile)
+      setAvatarFile(null)
+      setCoverFile(null)
+      setMusicFile(null)
+      setProfileOpen(false)
       const { error: privateError } = await supabase.from('profile_private').upsert({ user_id: session.user.id, phone: editPhone.trim() || null, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
-      if (privateError) setNotice('Профиль сохранён, но номер не обновлён: ' + privateError.message)
-      else { setProfile(data as Profile); setAvatarFile(null); setCoverFile(null); setProfileOpen(false); setNotice('Профиль сохранён.') }
+      setNotice(privateError ? 'Профиль сохранён. Не удалось обновить приватный номер: ' + privateError.message : 'Профиль сохранён.')
+    } catch (error) {
+      setNotice('Не удалось сохранить профиль: ' + (error instanceof Error ? error.message : 'неизвестная ошибка'))
+    } finally {
+      setBusy(false)
     }
-    setBusy(false)
   }
 
   const openDatingProfile = () => {
