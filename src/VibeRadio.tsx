@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import { Download, Link2, Youtube, Music2, ExternalLink, AlertCircle } from 'lucide-react'
+import { Download, Link2, Youtube, ExternalLink, AlertCircle } from 'lucide-react'
 
 export default function VibeRadio({ onNotice, compact = false }: { onNotice: (message: string) => void; compact?: boolean; onOpen: () => void }) {
   const [url, setUrl] = useState('')
-  const [busy, setBusy] = useState(false)
   if (compact) return null
 
   const isYouTube = (value: string) => {
@@ -42,7 +41,7 @@ export default function VibeRadio({ onNotice, compact = false }: { onNotice: (me
       <label style={{display:'block',fontWeight:600,margin:'22px 0 8px'}}>Ссылка на аудиофайл</label>
       <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
         <input value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')download()}} placeholder="https://site.com/music/song.mp3" aria-label="Ссылка на аудиофайл" style={{flex:'1 1 260px',minWidth:0,padding:'14px 15px',borderRadius:14,border:'1px solid rgba(164,143,255,.25)',background:'rgba(8,10,25,.55)',color:'inherit'}}/>
-        <button type="button" className="publish-button" onClick={download} disabled={busy} style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:8}}><Download size={17}/> Скачать</button>
+        <button type="button" className="publish-button" onClick={download} style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:8}}><Download size={17}/> Скачать</button>
       </div>
       <div style={{display:'flex',alignItems:'flex-start',gap:10,marginTop:18,padding:13,borderRadius:14,background:'rgba(255,255,255,.045)',color:'var(--text-secondary,#a8a6bd)',fontSize:13,lineHeight:1.5}}><Link2 size={17} style={{flexShrink:0,marginTop:1}}/><span>Нужна именно прямая ссылка на файл, а не страница с плеером. Некоторые сайты блокируют скачивание из браузера.</span></div>
     </div>
