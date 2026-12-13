@@ -1044,3 +1044,44 @@ body{
 .store-departments>button.active{border-color:#a58cff88!important;background:linear-gradient(145deg,#44336d88,#1b293b)!important;box-shadow:0 0 0 1px #a58cff22,0 10px 26px #0003!important}
 .store-departments>button>span{font-size:23px!important}.store-departments>button>strong{font-size:12px!important}.store-departments>button>small{font-size:9px!important;color:#9da5b8!important}
 .pet-species-price{display:block;margin-top:7px;color:#d5c7ff;font-size:10px;font-weight:800}
+
+
+/* VIBE Pets — replace emoji placeholders with polished illustrated companions */
+.pet-character-vector{
+  display:grid!important;place-items:center!important;position:relative!important;
+  width:100%;height:100%;min-width:0;min-height:0;border-radius:inherit!important;
+  background:radial-gradient(circle at 50% 32%,#ffffff20,transparent 47%),linear-gradient(145deg,var(--pet-glow),#171b2b 88%)!important;
+  overflow:hidden!important;isolation:isolate;
+}
+.pet-character-vector:before{
+  content:"";position:absolute;inset:9% 12% auto;height:70%;border-radius:50%;
+  background:radial-gradient(ellipse,#ffffff19,transparent 68%);filter:blur(8px);z-index:-1;
+}
+.pet-character-vector svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;overflow:visible;filter:drop-shadow(0 10px 12px #080b1680)}
+.pet-character-vector svg ellipse,.pet-character-vector svg path,.pet-character-vector svg circle{vector-effect:non-scaling-stroke}
+.pet-species-visual .pet-character-vector{width:100%;height:100%;min-height:128px;border-radius:16px!important}
+.pet-hero-avatar .pet-character-vector{width:100%;height:100%;border-radius:50%!important;background:radial-gradient(circle at 50% 35%,#ffffff24,transparent 55%),linear-gradient(145deg,#3d3263,#17283b)!important}
+.pet-scene-friend .pet-character-vector{width:100%;height:100%;background:transparent!important}
+.store-product-card .store-item-art .pet-character-vector{position:absolute;inset:0;border-radius:18px!important}
+.store-product-card .store-item-art .pet-character-vector svg{width:88%;height:88%}
+.pet-species{overflow:hidden!important;border-radius:18px!important;background:linear-gradient(150deg,#22283a,#171d2a)!important;border:1px solid #ffffff14!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+.pet-species:hover{transform:translateY(-3px)!important;border-color:#a58aff88!important;box-shadow:0 12px 28px #0005!important}
+.pet-species.selected{border-color:#a58aff!important;box-shadow:0 0 0 2px #a58aff25,0 14px 28px #0005!important}
+.pet-species-visual{position:relative!important;display:block!important;overflow:hidden!important;background:linear-gradient(145deg,#292b48,#1c2d3e)!important}
+.pet-species-copy{padding:12px!important;display:flex!important;flex-direction:column!important;gap:5px!important;text-align:left!important}
+.pet-species-copy strong{font-size:14px!important;letter-spacing:-.2px!important}
+.pet-species-copy small{color:#aeb7c8!important;line-height:1.45!important;min-height:35px}
+.pet-species-price{color:#c8baff!important;font-size:11px!important}
+.pet-home-card-art{min-height:115px!important;border-radius:15px!important;display:grid!important;place-items:center!important;background:radial-gradient(circle at 50% 35%,#ffffff22,transparent 55%),linear-gradient(145deg,#313252,#1a2838)!important;overflow:hidden!important}
+.pet-home-card-art span{font-size:42px!important;filter:drop-shadow(0 9px 9px #0008)!important}
+.pet-home-card{border:1px solid #ffffff16!important;border-radius:17px!important;background:linear-gradient(155deg,#20273a,#151b28)!important;overflow:hidden!important}
+.pet-skin{border:1px solid #ffffff16!important;border-radius:16px!important;background:linear-gradient(150deg,#25263d,#171e2b)!important;padding:13px!important}
+.pet-skin>span{display:grid!important;place-items:center!important;width:52px!important;height:52px!important;border-radius:15px!important;background:linear-gradient(145deg,#8d77d833,#55d9df22)!important;font-size:27px!important;box-shadow:inset 0 0 0 1px #ffffff16!important}
+.store-product-card .store-item-art .pet-character-vector{inset:0!important}
+@media(max-width:640px){
+ .pet-species-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .pet-species-visual .pet-character-vector{min-height:112px}
+ .pet-species-copy{padding:10px!important}
+ .pet-species-copy strong{font-size:13px!important}
+ .pet-species-copy small{font-size:10px!important}
+}
