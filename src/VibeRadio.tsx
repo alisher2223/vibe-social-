@@ -95,7 +95,7 @@ export default function VibeRadio({onNotice,compact=false,onOpen}:{onNotice:(mes
   if(removed){URL.revokeObjectURL(removed.url);objectUrls.current=objectUrls.current.filter(url=>url!==removed.url)}
   const next=tracks.filter(track=>track.id!==id)
   setTracks(next)
-  if(currentTrackId===id){setPlaying(false);setCurrentTrackId(next[0]?.id||null);if(next[0])setMode('library')}
+  if(currentTrackId===id){audioRef.current?.pause();audioRef.current?.removeAttribute('src');audioRef.current?.load();setPlaying(false);setCurrentTrackId(next[0]?.id||null);if(next[0])setMode('library')}
  }
  const visibleStations=showFavorites?stations.filter(item=>favorites.includes(item.id)):stations
  const displayTitle=mode==='library'?(currentTrack?.name||'Моя музыка'):station.name
