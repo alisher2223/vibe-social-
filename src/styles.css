@@ -2965,3 +2965,13 @@ input:focus,textarea:focus,select:focus{border-color:rgba(154,155,250,.62)!impor
 .vibe-radio audio{display:block;width:100%;height:42px;margin:12px 0 4px;accent-color:#a48bff;opacity:.9}
 .vibe-radio.is-compact audio{display:none}
 @media(max-width:620px){.pet-hero-avatar svg.pet-character-3d{width:124px;height:132px}.pet-scene-friend svg.pet-character-3d{width:116px;height:126px}.cover-upload-control{min-height:52px}}
+
+/* Friendly native animal characters */
+.pet-character-emoji{display:grid!important;place-items:center;position:relative;overflow:visible!important;filter:drop-shadow(0 10px 10px #05081635);touch-action:pan-y}
+.pet-character-emoji::before{content:"";position:absolute;inset:12% 9%;border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 32% 25%,#fff 0, color-mix(in srgb,var(--pet-glow) 82%,white) 32%,var(--pet-glow) 76%,transparent 100%);box-shadow:inset 0 3px 12px #ffffffa8,0 8px 22px #080d1c25;z-index:0}
+.pet-character-emoji span{position:relative;z-index:1;display:block;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:clamp(54px,8vw,88px);line-height:1;filter:drop-shadow(0 5px 3px #10142630);transform:translateY(-2px);animation:petEmojiFloat 3.2s ease-in-out infinite}
+.pet-species-visual .pet-character-emoji span{font-size:54px}
+.pet-hero-avatar .pet-character-emoji span{font-size:clamp(92px,14vw,132px)}
+.pet-scene-friend .pet-character-emoji span{font-size:clamp(84px,12vw,116px)}
+@keyframes petEmojiFloat{0%,100%{transform:translateY(-2px) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media(max-width:620px){.pet-hero-avatar .pet-character-emoji span{font-size:94px}.pet-scene-friend .pet-character-emoji span{font-size:84px}.pet-species-visual .pet-character-emoji span{font-size:50px}}
