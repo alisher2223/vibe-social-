@@ -26,11 +26,11 @@ export default function PetCharacter({ speciesId, className = '' }: Props) {
       className={'pet-3d-sprite pet-3d-'+speciesId+' '+className}
       style={style}
       role="img"
-      aria-label={speciesId.replaceAll('_',' ')+' — 3D питомец'}
+      aria-label={speciesId.replace(/_/g,' ')+' — 3D питомец'}
     />
   }
   const fallback = { '--pet-shadow': palettes[speciesId] || '#8b82bd' } as CSSProperties
-  return <div className={'pet-character-fallback pet-3d-'+speciesId+' '+className} style={fallback} role="img" aria-label={speciesId.replaceAll('_',' ')+' — питомец'}>
+  return <div className={'pet-character-fallback pet-3d-'+speciesId+' '+className} style={fallback} role="img" aria-label={speciesId.replace(/_/g,' ')+' — питомец'}>
     <span>{({fox:'🦊',rabbit:'🐰',capybara:'🦫',otter:'🦦',corgi:'🐕',shiba_inu:'🐕'} as Record<string,string>)[speciesId] || '🐾'}</span>
   </div>
 }
