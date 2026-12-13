@@ -50,7 +50,7 @@ export default function OnlineMiniGames({userId,onNotice}:{userId?:string;onNoti
    .on('presence',{event:'sync'},()=>setRoomMembers(Object.keys(channel.presenceState()).length))
    .subscribe(async status=>{if(status==='SUBSCRIBED')await channel.track({userId,joinedAt:Date.now()})})
   channelRef.current=channel
-  return ()=>{channelRef.current=null;void supabase.removeChannel(channel);stopVoice();stopRoomMusic()}
+  return ()=>{channelRef.current=null;if(supabase)void supabase.removeChannel(channel);stopVoice();stopRoomMusic()}
  },[room?.id])
  useEffect(()=>()=>{stopVoice();stopRoomMusic()},[])
  const sendChat=async()=>{const text=chatText.trim();if(!text||!channelRef.current)return;const msg={id:crypto.randomUUID(),name:'Игрок',text,mine:true};setMessages(v=>[...v,msg].slice(-80));setChatText('');await channelRef.current.send({type:'broadcast',event:'chat',payload:msg})}
