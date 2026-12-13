@@ -124,18 +124,24 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
     return [...map.entries()]
   }, [allKnown])
   const currentArtwork = current ? artwork(current) : ''
+  const sharedAudio = <audio ref={audioRef} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => nextTrack(1)} onError={() => { setPlaying(false); onNotice('Поток этого трека недоступен. Попробуй другой трек.') }}/>
 
-  if (compact) return <section className="vibe-music-mini">
+  if (compact) return <>
+    {sharedAudio}
+    <section className="vibe-music-mini">
     <div className="vibe-music-mini-cover">{currentArtwork ? <img src={currentArtwork} alt=""/> : <Disc3 size={22}/>}</div>
     <div className="vibe-music-mini-meta"><strong>{current?.title || 'VIBE Music'}</strong><small>{current?.user?.name || (playing ? 'Сейчас играет' : 'Выбери музыку')}</small></div>
     <button type="button" aria-label="Предыдущий трек" onClick={() => nextTrack(-1)}><SkipBack size={17}/></button>
     <button type="button" className="vibe-music-mini-play" aria-label={playing ? 'Пауза' : 'Воспроизвести'} onClick={() => { if (current) void playTrack(current); else onOpen() }}>{playing ? <Pause size={17}/> : <Play size={17}/>}</button>
     <button type="button" aria-label="Следующий трек" onClick={() => nextTrack(1)}><SkipForward size={17}/></button>
     <button type="button" className="vibe-music-mini-open" onClick={onOpen}>Открыть</button>
-    <audio ref={audioRef} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => nextTrack(1)} onError={() => { setPlaying(false); onNotice('Поток этого трека недоступен. Попробуй другой трек.') }}/>
+    
   </section>
+  </>
 
-  return <section className="vibe-music-page">
+  return <>
+    {sharedAudio}
+    <section className="vibe-music-page">
     <div className="vibe-music-hero">
       <div><span className="vibe-music-kicker"><Headphones size={14}/> VIBE MUSIC</span><h1>Твоя музыка.<br/><em>Твой мир.</em></h1><p>Открывай новых артистов, находи любимые треки и собирай свои плейлисты.</p></div>
       <div className="vibe-music-hero-disc"><Disc3 size={118} strokeWidth={1}/><span>V</span></div>
@@ -166,6 +172,6 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
       <div className="vibe-music-player-volume"><Volume2 size={17}/><input aria-label="Громкость" type="range" min="0" max="100" value={volume} onChange={e => setVolume(Number(e.target.value))}/></div>
     </div>
     <p className="vibe-music-attribution">Музыкальный каталог Audius · доступность треков и права на воспроизведение определяются авторами.</p>
-    <audio ref={audioRef} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => nextTrack(1)} onError={() => { setPlaying(false); onNotice('Поток этого трека недоступен. Попробуй другой трек.') }}/>
+    
   </section>
 }
