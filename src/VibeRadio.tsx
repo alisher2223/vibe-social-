@@ -18,6 +18,7 @@ export default function VibeRadio({onNotice}:{onNotice:(message:string)=>void}) 
  const [playing,setPlaying]=useState(false)
  const [volume,setVolume]=useState(72)
  const [favorites,setFavorites]=useState<StationId[]>([])
+ const [favoritesLoaded,setFavoritesLoaded]=useState(false)
  const [showFavorites,setShowFavorites]=useState(false)
  const station=stations.find(item=>item.id===active) || stations[0]
 
@@ -26,9 +27,11 @@ export default function VibeRadio({onNotice}:{onNotice:(message:string)=>void}) 
    const saved=JSON.parse(localStorage.getItem('vibe-radio-favorites')||'[]')
    if(Array.isArray(saved))setFavorites(saved.filter((id):id is StationId=>stations.some(item=>item.id===id)))
   } catch { /* Ignore invalid local preference data. */ }
+  finally { setFavoritesLoaded(true) }
  },[])
- useEffect(()=>{try{localStorage.setItem('vibe-radio-favorites',JSON.stringify(favorites))}catch{/* Storage may be unavailable. */}},[favorites])
+ useEffect(()=>{if(!favoritesLoaded)return;try{localStorage.setItem('vibe-radio-favorites',JSON.stringify(favorites))}catch{/* Storage may be unavailable. */}},[favorites,favoritesLoaded])
  useEffect(()=>{if(audioRef.current)audioRef.current.volume=volume/100},[volume])
+ useEffect(()=>()=>{const audio=audioRef.current;if(audio){audio.pause();audio.removeAttribute('src');audio.load()}},[])
  useEffect(()=>{
   const audio=audioRef.current
   if(!audio)return
@@ -48,7 +51,8 @@ export default function VibeRadio({onNotice}:{onNotice:(message:string)=>void}) 
   const list=showFavorites?stations.filter(item=>favorites.includes(item.id)):stations
   if(!list.length){onNotice('Добавь станции в избранное, чтобы собрать свою подборку.');return}
   const index=list.findIndex(item=>item.id===active)
-  const next=list[(index+direction+list.length)%list.length]
+  const base=index<0?(direction>0?-1:0):index
+  const next=list[(base+direction+list.length)%list.length]
   choose(next.id)
  }
  const toggleFavorite=(id:StationId)=>{
@@ -73,7 +77,7 @@ export default function VibeRadio({onNotice}:{onNotice:(message:string)=>void}) 
    </div>
   </div>
   <div className="vibe-radio-list-head"><div><ListMusic size={16}/><strong>Станции</strong><span>{visibleStations.length}</span></div><button type="button" className={showFavorites?'active':''} onClick={()=>setShowFavorites(value=>!value)}><Heart size={14} fill={showFavorites?'currentColor':'none'}/> Избранное</button></div>
-  <div className="vibe-radio-stations">{visibleStations.map(item=><div key={item.id} className={'vibe-radio-station radio-'+item.tone+(active===item.id?' active':'')}><button type="button" className="vibe-radio-station-main" onClick={()=>choose(item.id)}><span>{item.icon}</span><div><strong>{item.name}</strong><small>{item.genre}</small></div><b>{active===item.id&&playing?'♫':'›'}</b></button><button type="button" className={'vibe-radio-station-fav'+(favorites.includes(item.id)?' is-favorite':'')} aria-label={favorites.includes(item.id)?'Убрать из избранного':'В избранное'} onClick={()=>toggleFavorite(item.id)}><Heart size={16} fill={favorites.includes(item.id)?'currentColor':'none'}/></button></div>)}</div>
+  <div className="vibe-radio-stations">{visibleStations.map(item=><div key={item.id} className={'vibe-radio-station radio-'+item.tone+(active===item.id?' active':'')}><button type="button" className="vibe-radio-station-main" onClick={()=>choose(item.id)}><span>{item.icon}</span><div><strong>{item.name}</strong><small>{item.genre}</small></div><b>{active===item.id&&playing?'♫':'›'}</b></button><button type="button" className={'vibe-radio-station-fav'+(favorites.includes(item.id)?' is-favorite':'')} aria-label={favorites.includes(item.id)?'Убрать из избранного':'В избранное'} onClick={()=>toggleFavorite(item.id)}><Heart size={16} fill={favorites.includes(item.id)?'currentColor':'none'}/></button></div>)}{visibleStations.length===0&&<div className="vibe-radio-empty">В избранном пока пусто. Нажми на сердечко у любой станции, чтобы сохранить её здесь.</div>}</div>
   <div className="vibe-radio-foot"><Headphones size={14}/> Выбирай волну, управляй громкостью и сохраняй любимые станции.</div>
  </section>
 }
