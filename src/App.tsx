@@ -1200,7 +1200,7 @@ export default function App() {
         </section>
       </> }
         <section className={activeTab === 'music' ? 'tab-panel music-page' : 'music-player-shell'}>
-          {activeTab === 'music' && <div className="music-page-heading"><span className="eyebrow">VIBE MUSIC</span><h1>Музыка для твоего настроения</h1><p>Включай интернет-радио или добавляй свои аудиофайлы. Плеер останется доступен в компактном режиме при переходе по VIBE.</p></div>}
+          {activeTab === 'music' && <div className="music-page-heading"><span className="eyebrow">VIBE MUSIC</span><h1>Скачать музыку</h1><p>Скачивай аудиофайлы по прямым ссылкам с разрешающих сайтов.</p></div>}
           <VibeRadio onNotice={setNotice} compact={activeTab !== 'music'} onOpen={() => setActiveTab('music')}/>
         </section>
       </section>
