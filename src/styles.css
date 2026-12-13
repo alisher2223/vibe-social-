@@ -2694,3 +2694,62 @@ canvas.pet-character-3d{display:block;width:100%;height:100%;min-width:1px;min-h
 .profile-control-center{margin:18px 0 22px;padding:22px;border:1px solid rgba(167,139,250,.2);border-radius:20px;background:radial-gradient(circle at 100% 0,rgba(139,114,246,.14),transparent 42%),linear-gradient(145deg,#1b1b29,#171923);box-shadow:inset 0 1px rgba(255,255,255,.035)}
 .profile-control-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.profile-control-heading>div{min-width:0}.profile-control-heading .eyebrow{font-size:9px;letter-spacing:.17em;color:#b7a2ff}.profile-control-heading h3{margin:6px 0 4px;color:#f4f0ff;font-size:20px}.profile-control-heading p{margin:0;color:#a6a2b8;font-size:12px;line-height:1.5}.profile-control-heading .publish-button{flex:none;min-height:40px}.profile-control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.profile-control-grid>button{display:flex;min-height:125px;flex-direction:column;align-items:flex-start;gap:7px;padding:15px;border:1px solid rgba(190,177,255,.11);border-radius:15px;background:rgba(255,255,255,.035);color:#e9e5f7;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}.profile-control-grid>button:hover{transform:translateY(-3px);border-color:rgba(176,151,255,.4);background:rgba(139,114,246,.1)}.profile-control-icon{display:grid;width:32px;height:32px;place-items:center;border-radius:10px;background:rgba(167,139,250,.15);color:#d8c9ff;font-size:17px}.profile-control-grid strong{font-size:12px}.profile-control-grid small{color:#a7a3b8;font-size:10px;line-height:1.45}
 @media(max-width:700px){.profile-control-center{padding:16px}.profile-control-heading{align-items:flex-start;flex-direction:column}.profile-control-heading .publish-button{width:100%;justify-content:center}.profile-control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.profile-control-grid>button{min-height:118px;padding:12px}}
+
+
+/* Minimal VIBE UI: remove duplicate navigation and replace dashboard tiles with native list rows */
+@media(min-width:681px){
+  .layout{width:min(980px,92vw);grid-template-columns:minmax(0,1fr);gap:0;margin:26px auto}
+  .left-sidebar{display:none}
+  .feed-column{width:100%;max-width:760px;margin:0 auto}
+}
+.top-section-nav{gap:4px}
+.top-section-nav button{padding:9px 11px;border-radius:9px;font-size:12px}
+.top-section-nav button.active{background:rgba(167,139,250,.12);color:#e7ddff}
+.topbar{padding-left:max(3vw,18px);padding-right:max(3vw,18px)}
+.tab-panel{margin-top:18px}
+.settings-page-heading{margin:0 0 18px}
+.settings-page-heading .eyebrow{display:none}
+.settings-page-heading h1{margin:0;font-size:27px;letter-spacing:-.7px}
+.settings-page-heading p{margin:5px 0 0;color:#9296a7;font-size:13px}
+.settings-account-card{display:flex;align-items:center;gap:12px;padding:14px 0;margin-bottom:18px;border:0;border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;background:transparent;box-shadow:none}
+.settings-account-card>div:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.settings-account-card strong{font-size:14px}
+.settings-account-card span{font-size:12px;color:#9296a7}
+.settings-account-edit{border:0;background:transparent;color:#b9a4ff;font-size:12px;font-weight:700;padding:8px}
+.settings-group{margin:0 0 18px}
+.settings-section-label{margin:0;padding:9px 0;color:#9992b5;font-size:10px;letter-spacing:.12em;font-weight:800}
+.settings-row{width:100%;display:flex;align-items:center;gap:12px;min-height:61px;padding:9px 2px;border:0;border-bottom:1px solid rgba(255,255,255,.065);border-radius:0;background:transparent;color:#eeeaf7;text-align:left}
+.settings-row:last-child{border-bottom:0}
+.settings-row-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:rgba(167,139,250,.09);color:#c6b6ff}
+.settings-row>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.settings-row strong{font-size:13px;font-weight:650}
+.settings-row small{font-size:11px;color:#85899b}
+.settings-row>b{font-size:22px;font-weight:400;color:#686b7b}
+.settings-row:active{background:rgba(255,255,255,.035)}
+.settings-signout{width:100%;margin:12px 0 24px;padding:13px;border:1px solid rgba(238,112,145,.18);border-radius:11px;background:rgba(238,112,145,.055);color:#ed9bad;font-size:13px;font-weight:650}
+.profile-control-center{padding:16px 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.profile-control-heading{margin-bottom:10px}
+.profile-control-heading .eyebrow{display:none}
+.profile-control-heading h3{font-size:17px;margin:0 0 4px}
+.profile-control-heading p{font-size:11px}
+.profile-control-heading .publish-button{min-height:36px;padding:8px 12px}
+.profile-control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.profile-control-grid>button{min-height:68px;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:10px 2px;border:0;border-bottom:1px solid rgba(255,255,255,.065);border-radius:0;background:transparent;box-shadow:none}
+.profile-control-grid>button:hover{transform:none;background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.08)}
+.profile-control-icon{grid-row:1 / span 2;width:28px;height:28px;border-radius:9px;font-size:14px}
+.profile-control-grid strong{font-size:11px}
+.profile-control-grid small{font-size:9px;line-height:1.35}
+.card{box-shadow:none}
+@media(max-width:680px){
+ .topbar{height:58px;padding:0 12px}
+ .top-section-nav{display:none}
+ .layout{width:calc(100% - 22px);margin:12px auto 82px}
+ .feed-column{width:100%}
+ .settings-page-heading h1{font-size:25px}
+ .settings-account-card{padding:12px 0}
+ .profile-control-grid{grid-template-columns:1fr}
+ .profile-control-grid>button{min-height:62px}
+ .profile-control-heading{gap:10px}
+ .profile-control-heading .publish-button{width:auto}
+ .mobile-nav{box-shadow:0 -8px 30px rgba(0,0,0,.18);backdrop-filter:blur(18px)}
+}
