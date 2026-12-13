@@ -1152,7 +1152,6 @@ export default function App() {
         </section>
       </> }
       </section>
-      </section>
 
     </main>
     <nav className="mobile-nav"><button aria-label="Главная" title="Главная" className={activeTab === 'feed' ? 'mobile-nav-active' : ''} onClick={() => setActiveTab('feed')}><Activity size={21}/><span>Главная</span></button><button aria-label="Сообщества" title="Сообщества" className={activeTab === 'groups' ? 'mobile-nav-active' : ''} onClick={() => {setActiveTab('groups');void loadGroups()}}><Users size={21}/><span>Сообщества</span></button><button aria-label="Игры" title="Игры" className={activeTab === 'games' ? 'mobile-nav-active' : ''} onClick={() => setActiveTab('games')}><Gamepad2 size={21}/><span>Игры</span></button><button aria-label="Знакомства" title="Знакомства" className={activeTab === 'people' ? 'mobile-nav-active' : ''} onClick={() => { setPeopleMode('dating'); setActiveTab('people'); void loadPeople() }}><Heart size={21}/><span>Знакомства</span></button><button aria-label="Чаты" title="Чаты" className={activeTab === 'messages' ? 'mobile-nav-active' : ''} onClick={() => { setActiveTab('messages'); void loadConversations() }}><MessageCircle size={21}/><span>Чаты</span></button><button aria-label="Профиль" title="Профиль" className={activeTab === 'profile' ? 'mobile-nav-active' : ''} onClick={() => session ? setActiveTab('profile') : openAuth('signup')}><UserRound size={21}/><span>Профиль</span></button></nav>
