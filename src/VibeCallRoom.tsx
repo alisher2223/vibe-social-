@@ -1,18 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
-import { Camera, CameraOff, Headphones, Mic, MicOff, Phone, PhoneOff, Send, Users, Video, Volume2, X } from 'lucide-react'
+import { Camera, CameraOff, Mic, MicOff, Phone, PhoneOff, Video, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
 type Props = { roomId: string; userId: string; displayName: string; title: string }
-type ChatLine = { id: string; userId: string; name: string; text: string; at: number }
 
 export default function VibeCallRoom({ roomId, userId, displayName, title }: Props) {
   const [joined, setJoined] = useState(false)
   const [videoOn, setVideoOn] = useState(false)
   const [muted, setMuted] = useState(false)
   const [participants, setParticipants] = useState<string[]>([])
-  const [chat, setChat] = useState<ChatLine[]>([])
-  const [draft, setDraft] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [incomingCall, setIncomingCall] = useState<{from:string;name:string;video:boolean}|null>(null)
@@ -164,16 +160,6 @@ export default function VibeCallRoom({ roomId, userId, displayName, title }: Pro
   useEffect(() => {
     if (localVideo.current && streamRef.current) localVideo.current.srcObject = streamRef.current
   }, [joined, videoOn])
-
-  const sendChat = (event: FormEvent) => {
-    event.preventDefault()
-    const text = draft.trim()
-    if (!text || !joined) return
-    const id = crypto.randomUUID()
-    setChat(current => [...current.slice(-79), { id, userId, name: displayName, text, at: Date.now() }])
-    sendSignal('chat', { id, name: displayName, text })
-    setDraft('')
-  }
 
   const toggleMic = () => {
     const next = !muted
