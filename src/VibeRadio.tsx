@@ -35,7 +35,7 @@ const readStored = <T,>(key: string, fallback: T): T => {
 
 export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNotice: (message: string) => void; compact?: boolean; onOpen: () => void }) {
   const [tab, setTab] = useState<Tab>('discover')
-  const [tracks, setTracks] = useState<AudiusTrack[]>([])
+  const [tracks, setTracks] = useState<AudiusTrack[]>([])\n  const [cachedTracks, setCachedTracks] = useState<AudiusTrack[]>(() => readStored('vibe-music-track-cache', []))
   const [searchResults, setSearchResults] = useState<AudiusTrack[]>([])
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(false)
@@ -57,13 +57,13 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
     let cancelled = false
     setLoading(true)
     audius(`/tracks/trending?limit=24&app_name=${APP_NAME}`)
-      .then((data: AudiusTrack[]) => { if (!cancelled) { setTracks(data || []); setCatalogError('') } })
+      .then((data: AudiusTrack[]) => { if (!cancelled) { setTracks(data || []); setCachedTracks(old => [...(data || []), ...old].filter((t, i, a) => a.findIndex(x => x.id === t.id) === i).slice(0, 250)); setCatalogError('') } })
       .catch(error => { if (!cancelled) setCatalogError(error instanceof Error ? error.message : 'Не удалось загрузить каталог.') })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
   }, [])
 
-  useEffect(() => { localStorage.setItem('vibe-music-favorites', JSON.stringify(favorites)) }, [favorites])
+  useEffect(() => { localStorage.setItem('vibe-music-favorites', JSON.stringify(favorites)) }, [favorites])\n  useEffect(() => { localStorage.setItem('vibe-music-track-cache', JSON.stringify(cachedTracks)) }, [cachedTracks])
   useEffect(() => { localStorage.setItem('vibe-music-playlists', JSON.stringify(playlists)) }, [playlists])
   useEffect(() => { if (audioRef.current) audioRef.current.volume = volume / 100 }, [volume])
   useEffect(() => () => { if (searchTimer.current) clearTimeout(searchTimer.current) }, [])
@@ -76,7 +76,7 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
       setLoading(true); setCatalogError('')
       try {
         const data = await audius(`/tracks/search?query=${encodeURIComponent(value.trim())}&limit=30&app_name=${APP_NAME}`)
-        setSearchResults(data || [])
+        setSearchResults(data || []); setCachedTracks(old => [...(data || []), ...old].filter((t, i, a) => a.findIndex(x => x.id === t.id) === i).slice(0, 250))
       } catch (error) { setCatalogError(error instanceof Error ? error.message : 'Поиск временно недоступен.') }
       finally { setLoading(false) }
     }, 350)
@@ -116,7 +116,7 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
     setPlaylists(items => items.map(p => p.id === playlistId ? { ...p, trackIds: p.trackIds.includes(trackId) ? p.trackIds : [...p.trackIds, trackId] } : p))
     onNotice('Трек добавлен в плейлист.')
   }
-  const allKnown = useMemo(() => [...tracks, ...searchResults].filter((t, i, arr) => arr.findIndex(x => x.id === t.id) === i), [tracks, searchResults])
+  const allKnown = useMemo(() => [...tracks, ...searchResults, ...cachedTracks].filter((t, i, arr) => arr.findIndex(x => x.id === t.id) === i), [tracks, searchResults, cachedTracks])
   const displayed = tab === 'search' ? searchResults : tab === 'favorites' ? allKnown.filter(t => favorites.includes(t.id)) : tab === 'playlists' && activePlaylist ? allKnown.filter(t => playlists.find(p => p.id === activePlaylist)?.trackIds.includes(t.id)) : tracks
   const albums = useMemo(() => {
     const map = new Map<string, AudiusTrack>()
@@ -124,7 +124,7 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
     return [...map.entries()]
   }, [allKnown])
   const currentArtwork = current ? artwork(current) : ''
-  const sharedAudio = <audio ref={audioRef} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => nextTrack(1)} onError={() => { setPlaying(false); onNotice('Поток этого трека недоступен. Попробуй другой трек.') }}/>
+  const sharedAudio = <audio className="vibe-music-audio" ref={audioRef} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => setProgress(e.currentTarget.currentTime)} onLoadedMetadata={e => setDuration(e.currentTarget.duration || 0)} onEnded={() => nextTrack(1)} onError={() => { setPlaying(false); onNotice('Поток этого трека недоступен. Попробуй другой трек.') }}/>
 
   if (compact) return <>
     {sharedAudio}
