@@ -960,3 +960,80 @@ body{
   .ig-post-media img{max-height: min(68vh,620px)!important;object-fit:cover!important}
   .mobile-nav{padding-bottom:env(safe-area-inset-bottom)!important}
 }
+
+
+/* VIBE PET MARKET — premium fantasy storefront */
+.store-panel{max-width:980px!important;margin:0 auto!important;padding-bottom:42px!important}
+.store-grand-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;padding:34px 34px 28px;border:1px solid #a78bfa35;border-radius:28px;background:radial-gradient(circle at 82% 38%,#b68cff38,transparent 27%),radial-gradient(circle at 72% 100%,#48d5d533,transparent 32%),linear-gradient(120deg,#17182b 0%,#282044 52%,#31264a 100%);box-shadow:0 24px 70px #0005;margin-bottom:28px}
+.store-grand-hero:before,.store-grand-hero:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;z-index:-1}
+.store-grand-hero:before{width:330px;height:330px;right:7%;top:-130px}
+.store-grand-hero:after{width:240px;height:240px;right:12%;top:-85px}
+.store-grand-copy{position:relative;z-index:2;max-width:440px}
+.store-grand-copy h2{font:800 clamp(30px,4vw,46px)/1.05 Manrope,sans-serif;letter-spacing:-2px;margin:15px 0 12px;color:#fff}
+.store-grand-copy h2 em{font-style:normal;background:linear-gradient(90deg,#c5b4ff,#79e5e5,#f0a9dc);background-clip:text;color:transparent}
+.store-grand-copy p{max-width:390px;color:#c2c0d7;line-height:1.65;font-size:13px}
+.store-grand-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:20px}
+.store-grand-count{font-size:11px;color:#b6b4ca}
+.store-grand-art{position:absolute;right:4%;top:8%;width:42%;height:84%;display:grid;place-items:center}
+.store-grand-art:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#c3a8ff35,transparent 68%);filter:blur(5px)}
+.store-hero-pet{position:absolute;z-index:1;font-size:clamp(76px,10vw,126px);filter:drop-shadow(0 16px 20px #0007);animation:store-float 4s ease-in-out infinite}
+.store-hero-pet.pet-float{font-size:74px;right:4%;top:8%;animation-delay:-1.3s}
+.store-hero-pet.pet-float-two{font-size:68px;left:2%;bottom:2%;animation-delay:-2.2s}
+.store-grand-art>i{position:absolute;color:#f3d9ff;font-size:32px;right:12%;bottom:10%}
+.store-orbit{position:absolute;color:#d9c9ff;font-size:24px}
+.orbit-a{top:5%;left:20%}.orbit-b{right:4%;bottom:38%}
+@keyframes store-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.store-wallet-pill{position:absolute;right:24px;bottom:22px;display:flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #ffffff22;border-radius:16px;background:#111323b8;backdrop-filter:blur(14px)}
+.store-wallet-pill>span{font-size:25px}.store-wallet-pill small,.store-wallet-pill strong{display:block}.store-wallet-pill small{font-size:8px;letter-spacing:1.2px;color:#a9a3c5}.store-wallet-pill strong{font-size:13px;color:#fff;margin-top:3px}
+.store-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 2px 16px}
+.store-section-heading h2{font:800 24px Manrope,sans-serif;letter-spacing:-.8px;margin:5px 0}
+.store-section-heading p{margin:0;color:var(--vp-muted);font-size:12px}
+.store-category-grid{gap:10px!important;margin:0 0 20px!important}
+.store-category-grid button{min-height:92px!important;border-radius:17px!important;border:1px solid #ffffff12!important;background:linear-gradient(145deg,#1a2031,#141824)!important;transition:.2s!important}
+.store-category-grid button.active{border-color:#a58cff88!important;background:linear-gradient(145deg,#44336d88,#1b293b)!important;box-shadow:0 0 0 1px #a58cff22,0 10px 26px #0003!important}
+.store-category-grid button>span{font-size:24px!important}
+.store-grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))!important;gap:16px!important}
+.store-product-card{overflow:hidden!important;background:linear-gradient(155deg,#1a2030,#121722)!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+.store-product-card:hover{transform:translateY(-4px)!important;border-color:#a58cff55!important;box-shadow:0 18px 40px #0005!important}
+.store-item-art{height:172px!important;position:relative!important;display:grid!important;place-items:center!important;overflow:hidden!important;background:radial-gradient(circle at 50% 55%,#a78bfa26,transparent 58%),linear-gradient(145deg,#27233e,#1a2435)!important}
+.store-item-art:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff12;border-radius:16px;pointer-events:none}
+.store-product-emoji{position:relative!important;z-index:1!important;font-size:76px!important;filter:drop-shadow(0 13px 14px #0008)!important;transition:transform .25s!important}
+.store-product-card:hover .store-product-emoji{transform:scale(1.12) translateY(-4px)!important}
+.store-item-art>small{position:absolute!important;left:14px!important;top:13px!important;z-index:2!important;border:1px solid #ffffff18!important;border-radius:999px!important;padding:5px 8px!important;background:#101321a8!important;font-size:8px!important;letter-spacing:.8px!important}
+.store-product-category{position:absolute!important;right:14px!important;bottom:12px!important;z-index:2!important;font-size:8px!important;letter-spacing:1px!important;color:#c8c2e4!important}
+.store-item-info{padding:15px!important}
+.store-item-info>strong{font-size:14px!important;color:#fff!important}
+.store-item-info>p{min-height:38px!important;color:#9da5b8!important;font-size:11px!important;line-height:1.5!important}
+.store-item-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.store-product-price{display:flex!important;align-items:center!important;gap:5px!important;color:#e0d4ff!important;font-weight:800!important}
+.store-product-price small{font-size:8px!important;color:#8f8ba7!important}
+.store-buy-button{background:linear-gradient(100deg,#9b82ff,#65d7db)!important;color:#111426!important;border:0!important;font-weight:800!important}
+.store-product-food .store-item-art{background:radial-gradient(circle at 50% 60%,#80d9c22c,transparent 55%),linear-gradient(145deg,#1b3440,#1a2435)!important}
+.store-product-gift .store-item-art{background:radial-gradient(circle at 50% 60%,#f08cc52b,transparent 55%),linear-gradient(145deg,#38243f,#1c2035)!important}
+.store-product-style .store-item-art{background:radial-gradient(circle at 50% 60%,#8b72ff35,transparent 55%),linear-gradient(145deg,#292044,#1b2036)!important}
+.store-rarity-legendary .store-item-art{background:radial-gradient(circle at 50% 50%,#f3cb6d35,transparent 60%),linear-gradient(145deg,#45331f,#211d2c)!important}
+.coin-topup-panel{border-radius:22px!important;padding:22px!important}
+.coin-package-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}
+.pet-panel{gap:18px!important}
+.pet-adopt,.pet-care,.pet-skins,.pet-homes,.pet-food-bag{border-radius:22px!important;padding:20px!important;background:linear-gradient(145deg,#171d2d,#121722)!important;border:1px solid #ffffff12!important}
+.pet-adopt-art-live{border-radius:24px!important;background:radial-gradient(circle at 50% 45%,#a58cff42,transparent 55%),linear-gradient(145deg,#292346,#192c3a)!important}
+.pet-species-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important}
+.pet-species{min-height:170px!important;border:1px solid #ffffff12!important;border-radius:19px!important;background:linear-gradient(145deg,#20263a,#151a28)!important;overflow:hidden!important;transition:.2s!important}
+.pet-species:hover,.pet-species.selected{transform:translateY(-3px)!important;border-color:#a58cff88!important;box-shadow:0 12px 30px #0004!important}
+.pet-species-visual{min-height:105px!important;background:radial-gradient(circle at 50% 60%,var(--pet-glow,#9b82ff)55,transparent 72%)!important}
+.pet-species-visual .pet-character-3d{font-size:76px!important;filter:drop-shadow(0 10px 10px #0005)!important}
+.pet-character-emoji{display:grid;place-items:center;min-height:90px}
+.pet-character-emoji>span{font-size:clamp(58px,8vw,100px);line-height:1;filter:drop-shadow(0 10px 12px #0005)}
+.pet-food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}
+.pet-food-card{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #ffffff12;border-radius:15px;background:#ffffff06}
+.pet-food-emoji{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:#55d9df15;font-size:25px}
+.pet-food-card>div{min-width:0;flex:1}
+.pet-food-card strong,.pet-food-card small{display:block}
+.pet-food-card strong{font-size:12px;color:#f6f4ff}
+.pet-food-card small{font-size:10px;color:#a1a9bc;margin-top:4px}
+.pet-food-card button{font-size:10px!important;padding:8px 10px!important}
+.pet-home-card,.pet-skin{border-radius:17px!important;background:linear-gradient(145deg,#20263a,#151a28)!important}
+.pet-home-card-art{background:radial-gradient(circle,#9b82ff25,transparent 70%)!important}
+.pet-hero{border-radius:24px!important;background:linear-gradient(120deg,#30254b,#192b3c)!important}
+.pet-home-scene{border-radius:24px!important;overflow:hidden!important;box-shadow:inset 0 0 60px #8b72ff18!important}
+@media(max-width:650px){.store-grand-hero{min-height:350px;padding:25px 22px 96px}.store-grand-copy{max-width:100%}.store-grand-copy h2{font-size:34px}.store-grand-art{width:45%;height:45%;right:0;top:48%}.store-hero-pet{font-size:76px}.store-hero-pet.pet-float{font-size:48px}.store-hero-pet.pet-float-two{font-size:44px}.store-wallet-pill{right:16px;bottom:14px}.store-section-heading{align-items:start}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.store-item-art{height:130px!important}.store-product-emoji{font-size:58px!important}.store-item-info{padding:11px!important}.store-item-info>p{font-size:10px!important;min-height:48px!important}.store-item-bottom{align-items:flex-start;flex-direction:column}.store-buy-button{width:100%!important}.pet-food-grid{grid-template-columns:1fr}.pet-food-card{flex-wrap:wrap}.pet-food-card button{margin-left:auto}}
