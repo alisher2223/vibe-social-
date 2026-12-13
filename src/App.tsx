@@ -7,6 +7,29 @@ import VibeRadio from './VibeRadio'
 import VibeCallRoom from './VibeCallRoom'
 import PetSection from './Pet'
 
+const MAX_IMAGE_UPLOAD_BYTES = 25 * 1024 * 1024
+async function prepareImageForUpload(file: File): Promise<File> {
+  if (!file.type.startsWith('image/')) throw new Error('Выбери файл изображения.')
+  if (file.size > MAX_IMAGE_UPLOAD_BYTES) throw new Error('Фото слишком большое. Максимальный исходный размер — 25 МБ.')
+  if (file.type === 'image/gif' && file.size <= 8 * 1024 * 1024) return file
+  if (file.size <= 8 * 1024 * 1024 && ['image/jpeg','image/png','image/webp'].includes(file.type)) return file
+  let bitmap: ImageBitmap
+  try { bitmap = await createImageBitmap(file) }
+  catch { throw new Error('Не удалось прочитать это фото. Сохрани его как JPG, PNG или WEBP и попробуй снова.') }
+  const scale = Math.min(1, 2048 / Math.max(bitmap.width, bitmap.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+  const context = canvas.getContext('2d')
+  if (!context) { bitmap.close(); throw new Error('Браузер не смог обработать изображение.') }
+  context.fillStyle = '#ffffff'
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  bitmap.close()
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Не удалось сжать фото.')), 'image/jpeg', 0.86))
+  return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() })
+}
+
 type Profile = { id: string; display_name: string; username: string; city: string | null; bio: string | null; avatar_url: string | null; dating_media?: { url: string; type: 'image' | 'video' }[]; dating_enabled?: boolean; interests?: string[]; birth_year?: number | null; school?: string | null; hobbies?: string[]; personality?: string | null; favorite_movies?: string[]; playlist?: { title: string; artist: string }[]; profile_theme?: string; profile_cover_url?: string | null; profile_accent?: string; profile_status?: string | null; style_tags?: string[]; profile_pet?: string | null; profile_music_now?: string | null; profile_music_url?: string | null; profile_layout?: string }
 type Post = { id: string; user_id?: string; content: string; image_url?: string | null; created_at: string; profiles?: Profile }
 type CommentRow = { id: string; content: string; created_at: string; profiles?: Profile }
@@ -221,11 +244,12 @@ export default function App() {
     event.preventDefault()
     if (!supabase || !session) { openAuth('login'); return }
     if (!storyFile) { setNotice('Выбери изображение для истории.'); return }
-    if (!['image/jpeg','image/png','image/webp','image/gif'].includes(storyFile.type) || storyFile.size > 10 * 1024 * 1024) { setNotice('Для истории выбери JPG, PNG, WEBP или GIF до 10 МБ.'); return }
+    if (!storyFile.type.startsWith('image/') || storyFile.size > MAX_IMAGE_UPLOAD_BYTES) { setNotice('Для истории выбери изображение до 25 МБ.'); return }
     setBusy(true)
-    const ext = storyFile.name.split('.').pop()?.toLowerCase() || 'jpg'
+    const preparedStory = await prepareImageForUpload(storyFile)
+    const ext = preparedStory.name.split('.').pop()?.toLowerCase() || 'jpg'
     const path = session.user.id + '/stories/' + crypto.randomUUID() + '.' + ext
-    const upload = await supabase.storage.from('vibe-media').upload(path, storyFile, { upsert:false, contentType:storyFile.type })
+    const upload = await supabase.storage.from('vibe-media').upload(path, preparedStory, { upsert:false, contentType:preparedStory.type })
     if (upload.error) { setNotice(upload.error.message); setBusy(false); return }
     const mediaUrl = supabase.storage.from('vibe-media').getPublicUrl(path).data.publicUrl
     const { error } = await supabase.from('stories').insert({ user_id:session.user.id, media_url:mediaUrl, media_type:'image', caption:storyCaption.trim().slice(0,300), expires_at:new Date(Date.now()+24*60*60*1000).toISOString() })
@@ -785,16 +809,17 @@ export default function App() {
     event.preventDefault()
     if ((!draft.trim() && !postImage) || busy) return
     if (!session || !supabase) { setNotice('Войдите, чтобы публиковать записи.'); setAuthOpen(true); return }
-    if (postImage && (!['image/jpeg','image/png','image/webp','image/gif'].includes(postImage.type) || postImage.size > 10 * 1024 * 1024)) {
-      setNotice('Выбери JPG, PNG, WEBP или GIF размером до 10 МБ.')
+    if (postImage && (!postImage.type.startsWith('image/') || postImage.size > MAX_IMAGE_UPLOAD_BYTES)) {
+      setNotice('Выбери изображение до 25 МБ.')
       return
     }
     setBusy(true)
     let imageUrl: string | null = null
     if (postImage) {
-      const safeName = postImage.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+      const preparedImage = await prepareImageForUpload(postImage)
+      const safeName = preparedImage.name.replace(/[^a-zA-Z0-9._-]/g, '_')
       const filePath = session.user.id + '/posts/' + crypto.randomUUID() + '-' + safeName
-      const upload = await supabase.storage.from('vibe-media').upload(filePath, postImage, { upsert: false, contentType: postImage.type })
+      const upload = await supabase.storage.from('vibe-media').upload(filePath, preparedImage, { upsert: false, contentType: preparedImage.type })
       if (upload.error) { setNotice(upload.error.message); setBusy(false); return }
       imageUrl = supabase.storage.from('vibe-media').getPublicUrl(filePath).data.publicUrl
     }
@@ -936,17 +961,18 @@ export default function App() {
     const currentYear = new Date().getFullYear()
     if (birthYear !== null && (!Number.isInteger(birthYear) || birthYear < 1900 || birthYear > currentYear)) { setNotice('Проверь год рождения.'); return }
     if (!/^[a-zA-Z0-9_]{3,24}$/.test(editUsername.trim())) { setNotice('Имя пользователя: 3–24 символа, только латинские буквы, цифры и _.'); return }
-    if (coverFile && (!['image/jpeg','image/png','image/webp'].includes(coverFile.type) || coverFile.size > 10 * 1024 * 1024)) { setNotice('Обложка должна быть JPG, PNG или WEBP до 10 МБ.'); return }
-    if (avatarFile && (!['image/jpeg','image/png','image/webp'].includes(avatarFile.type) || avatarFile.size > 10 * 1024 * 1024)) { setNotice('Для аватара выбери JPG, PNG или WEBP до 10 МБ.'); return }
+    if (coverFile && (!coverFile.type.startsWith('image/') || coverFile.size > MAX_IMAGE_UPLOAD_BYTES)) { setNotice('Обложка: выбери фото до 25 МБ.'); return }
+    if (avatarFile && (!avatarFile.type.startsWith('image/') || avatarFile.size > MAX_IMAGE_UPLOAD_BYTES)) { setNotice('Аватар: выбери фото до 25 МБ.'); return }
     const audioTypes = ['audio/mpeg','audio/mp4','audio/aac','audio/wav','audio/ogg','audio/webm','audio/x-m4a']
     if (musicFile && (!audioTypes.includes(musicFile.type) || musicFile.size > 20 * 1024 * 1024)) { setNotice('Музыка: MP3, M4A, AAC, WAV, OGG или WEBM до 20 МБ.'); return }
     setBusy(true)
     setNotice('')
     try {
       const uploadProfileMedia = async (file: File, folder: string) => {
-        const extension = file.name.split('.').pop()?.toLowerCase() || 'bin'
+        const prepared = await prepareImageForUpload(file)
+        const extension = prepared.name.split('.').pop()?.toLowerCase() || 'jpg'
         const path = session.user.id + '/' + folder + '/' + crypto.randomUUID() + '.' + extension
-        const upload = await supabase!.storage.from('vibe-media').upload(path, file, { upsert: false, contentType: file.type })
+        const upload = await supabase!.storage.from('vibe-media').upload(path, prepared, { upsert: false, contentType: prepared.type })
         if (upload.error) throw new Error(upload.error.message)
         return supabase!.storage.from('vibe-media').getPublicUrl(path).data.publicUrl
       }
