@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Search, Play, Pause, SkipBack, SkipForward, Heart, ListMusic, Disc3, Music2, Volume2, Plus, ChevronDown, LoaderCircle, Radio, Headphones, X } from 'lucide-react'
+import { Search, Play, Pause, SkipBack, SkipForward, Heart, ListMusic, Disc3, Volume2, Plus, ChevronDown, LoaderCircle, Headphones, X } from 'lucide-react'
 
 type AudiusTrack = {
   id: string
@@ -159,7 +159,7 @@ export default function VibeRadio({ onNotice, compact = false, onOpen }: { onNot
         {loading && <div className="vibe-music-loading"><LoaderCircle size={18}/> Загружаем музыку…</div>}
         {catalogError && <div className="vibe-music-error">{catalogError}<button type="button" onClick={() => { setCatalogError(''); if (tab==='search' && query) runSearch(query) }}>Повторить</button></div>}
         {!loading && !catalogError && displayed.length === 0 && <p className="vibe-music-empty">{tab==='search'?'Введи название песни или исполнителя в строке поиска.':tab==='favorites'?'Пока нет избранных треков. Нажми на сердечко у песни.':'Пока нет треков в этом разделе.'}</p>}
-        {displayed.map((track,index) => <div className={'vibe-music-track'+(current?.id===track.id?' is-current':'')} key={track.id}>
+        {displayed.map(track => <div className={'vibe-music-track'+(current?.id===track.id?' is-current':'')} key={track.id}>
           <button type="button" className="vibe-music-track-cover" onClick={() => void playTrack(track)}>{artwork(track) ? <img src={artwork(track)} alt="Обложка"/> : <Disc3/>}<span>{current?.id===track.id&&playing?<Pause size={18}/>:<Play size={18}/>}</span></button>
           <button type="button" className="vibe-music-track-info" onClick={() => void playTrack(track)}><strong>{track.title}</strong><small>{track.user?.name || 'Неизвестный исполнитель'}{track.album?.title ? ` · ${track.album.title}` : ''}</small></button>
           <span className="vibe-music-track-duration">{formatTime(track.duration)}</span>
