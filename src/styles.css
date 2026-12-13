@@ -2548,3 +2548,97 @@ canvas.pet-character-3d{display:block;width:100%;height:100%;min-width:1px;min-h
 
 .vibe-profile-education{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
 .vibe-profile-education span{display:inline-flex;align-items:center;max-width:100%;padding:7px 11px;border:1px solid rgba(167,139,250,.16);border-radius:999px;background:rgba(167,139,250,.075);color:#d8d1ef;font-size:11px;overflow-wrap:anywhere}
+
+
+/* Simple Telegram-like direct messenger */
+.chat-app-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 14px}
+.chat-app-heading h2{margin:3px 0;font-size:25px}
+.chat-app-heading p{margin:0;color:#91a0b8;font-size:12px}
+.messenger-premium{grid-template-columns:minmax(235px,290px) minmax(0,1fr);min-height:590px;border-radius:17px;background:#101a29;border:1px solid #26364e;box-shadow:none}
+.messenger-premium .conversation-list{min-width:0;padding:10px;background:#111d2d;border-right:1px solid #29384e}
+.tg-conversation-heading{padding:10px 9px 12px}
+.tg-conversation-heading strong{font-size:18px}
+.tg-chat-folders{display:none}
+.conversation-search{display:flex;align-items:center;gap:8px;padding:0 11px}
+.conversation-list-scroll{overflow:auto;max-height:510px}
+.conversation-item{min-height:66px;border-radius:12px}
+.conversation-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.conversation-copy strong,.conversation-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conversation-copy strong{font-size:12px;color:#e8eef9}
+.conversation-copy small{font-size:10px;color:#94a3b8}
+.conversation-item time{font-size:9px;color:#8291a8;white-space:nowrap}
+.chat-window{position:relative;min-height:590px;padding:0;background:#0e1827}
+.chat-room-head{display:flex;align-items:center;gap:11px;min-height:66px;padding:10px 15px;border-bottom:1px solid #26364b;background:#111d2c}
+.chat-room-head>div:not(.vibe-call-toolbar){flex:1;min-width:0}
+.chat-room-head>div strong,.chat-room-head>div small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-room-head>div strong{font-size:13px;color:#eef3fb}
+.chat-room-head>div small{font-size:10px;color:#91a0b8;margin-top:3px}
+.chat-back-button{display:none;border:0;background:transparent;color:#c5d0e2;font-size:25px}
+.chat-messages{display:flex;flex-direction:column;gap:9px;min-height:0;max-height:none;height:calc(590px - 130px);padding:18px;overflow-y:auto;background:radial-gradient(ellipse at 50% 100%,#18283a55,transparent 60%),#0e1827}
+.message-bubble{max-width:min(78%,480px);padding:9px 12px;border:1px solid #2b3b52;border-radius:14px 14px 14px 4px;background:#1b2a3d;color:#e8eef9;font-size:13px;white-space:pre-wrap}
+.message-bubble.mine{align-self:flex-end;border-color:#46517b;background:#303755;border-radius:14px 14px 4px 14px}
+.message-bubble time{font-size:9px;color:#9baac0}
+.chat-media-image,.chat-media-video{display:block;width:min(100%,360px);max-height:340px;object-fit:contain;border-radius:10px;background:#080e18}
+.message-bubble p{margin:8px 0 2px;white-space:pre-wrap}
+.chat-compose-wrap{position:sticky;bottom:0;padding:10px 13px 13px;border-top:1px solid #26364b;background:#111d2c}
+.chat-compose{display:flex;align-items:center;gap:9px;margin:0;padding:5px 6px;border:1px solid #31425a;border-radius:15px;background:#0c1624}
+.chat-compose>input{flex:1;min-width:0;height:39px;border:0!important;outline:0;background:transparent!important;color:#eef3fb;padding:0 5px;font-size:13px}
+.chat-compose>input::placeholder{color:#8292aa}
+.chat-compose .publish-button{width:39px;height:39px;flex:none;padding:0;border-radius:12px}
+.chat-attach-button{position:relative;display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:11px;color:#aebfe0;cursor:pointer}
+.chat-attach-button:hover{background:#25344b;color:#e5eaff}
+.chat-attach-button input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.chat-file-pending{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 8px;padding:8px 11px;border-radius:10px;background:#1b2a3d;color:#cbd7eb;font-size:11px}
+.chat-file-pending span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-file-pending button{border:0;background:none;color:#bba8f4;font-size:11px}
+.vibe-call-toolbar{display:flex;align-items:center;gap:5px;margin-left:auto}
+.vibe-call-toolbar button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:38px;height:38px;padding:0 10px;border:1px solid #344764;border-radius:11px;background:#1a2b43;color:#c6d5f3;font-size:11px}
+.vibe-call-toolbar button:hover{background:#293b58}
+.vibe-call-toolbar button:disabled{opacity:.45}
+.vibe-call-inline-error{position:absolute;z-index:5;top:70px;right:12px;max-width:260px;padding:9px 12px;border-radius:10px;background:#3b2431;color:#ffd4e2;font-size:11px}
+.vibe-call-overlay,.vibe-call-incoming-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#050a14d9;backdrop-filter:blur(9px)}
+.vibe-call-dialog{width:min(760px,100%);max-height:min(92vh,850px);overflow:auto;padding:16px;border:1px solid #3b4b68;border-radius:20px;background:#111d2d;box-shadow:0 25px 100px #000b}
+.vibe-call-dialog>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.vibe-call-dialog>header strong,.vibe-call-dialog>header small{display:block}
+.vibe-call-dialog>header strong{margin:4px 0;color:#f0f4fc;font-size:16px}
+.vibe-call-dialog>header small{color:#96a7bf;font-size:10px}
+.vibe-call-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid #3a4b67;border-radius:12px;background:#1b2a40;color:#dce6f7}
+.vibe-call-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;min-height:250px}
+.vibe-call-self{position:relative;min-height:220px;overflow:hidden;border-radius:15px;background:#080e18}
+.vibe-call-self video{width:100%;height:100%;min-height:220px;object-fit:cover}
+.vibe-call-self>span{position:absolute;left:10px;bottom:10px;padding:6px 9px;border-radius:8px;background:#050a14b8;color:#fff;font-size:10px}
+.vibe-call-wait{display:grid;place-items:center;min-height:160px;color:#9eacc3;font-size:12px}
+.vibe-call-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:15px 0}
+.vibe-call-controls button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:0 14px;border:1px solid #40516e;border-radius:13px;background:#1d2d44;color:#dce6f6;font-size:11px}
+.vibe-call-controls button svg{width:17px;height:17px}
+.vibe-call-controls .vibe-call-hangup{border-color:#9d4055;background:#9e334b;color:white}
+.vibe-call-controls .is-muted{background:#543044;border-color:#86506b}
+.vibe-call-note{display:block;color:#8292aa;font-size:10px;line-height:1.5;text-align:center}
+.vibe-call-error{color:#ffb8c6;font-size:11px}
+.vibe-call-incoming-card{display:grid;justify-items:center;gap:10px;width:min(340px,100%);padding:27px;border:1px solid #455778;border-radius:22px;background:#142238;color:#f1f5fc;text-align:center;box-shadow:0 20px 80px #000b}
+.vibe-call-incoming-avatar{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#809aff,#a78bfa);color:#111a2b;font-size:26px}
+.vibe-call-incoming-card strong{font-size:18px}
+.vibe-call-incoming-card>span{color:#9eacc3;font-size:12px}
+.vibe-call-incoming-card>div:last-child{display:flex;gap:9px;margin-top:8px}
+.vibe-call-incoming-card button{padding:11px 16px;border:0;border-radius:11px;background:#7194f5;color:#101a2b;font-size:12px;font-weight:800}
+.vibe-call-incoming-card button.decline{background:#3a2a3b;color:#f1bfd7}
+@media(max-width:680px){
+ .messenger-premium{display:block;min-height:calc(100dvh - 190px);border-radius:13px}
+ .messenger-premium .conversation-list{min-height:calc(100dvh - 190px);border-right:0}
+ .messenger-premium.chat-open .conversation-list{display:none}
+ .messenger-premium.chat-list-open .chat-window{display:none}
+ .chat-window{min-height:calc(100dvh - 190px)}
+ .chat-room-head{padding:8px 10px;gap:7px}
+ .chat-back-button{display:block;padding:0 4px}
+ .chat-room-head .avatar{width:37px;height:37px;border-radius:50%}
+ .chat-room-head>div strong{font-size:12px}
+ .vibe-call-toolbar{gap:3px}
+ .vibe-call-toolbar button{width:36px;min-width:36px;height:36px;padding:0}
+ .vibe-call-toolbar button span{display:none}
+ .chat-messages{height:calc(100dvh - 310px);min-height:260px;padding:12px}
+ .chat-compose-wrap{padding:8px}
+ .vibe-call-dialog{padding:11px}
+ .vibe-call-stage{grid-template-columns:1fr}
+ .vibe-call-self{min-height:190px}
+ .vibe-call-self video{min-height:190px}
+}
