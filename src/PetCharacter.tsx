@@ -72,26 +72,26 @@ export default function PetCharacter({speciesId,className=''}:Props){
    // back tail and feet
    part(.73,-.48,-.12,.15,.13,.16,p.dark,tail)
    part(.77,-.38,-.12,.13,.13,.13,p.light)
-   part(-.34,-.67,.05,.23,.17,.27,p.dark);part(.34,-.67,.05,.23,.17,.27,p.dark)
+   part(-.34,-.67,-.05,.23,.17,.27,p.dark);part(.34,-.67,-.05,.23,.17,.27,p.dark)
    // torso and belly
-   part(0,-.27,0,.68,.67,.53,p.body,turn*.35);part(0,-.39,.48,.43,.42,.13,p.belly)
+   part(0,-.27,0,.68,.67,.53,p.body,turn*.35);part(0,-.39,-.48,.43,.42,.13,p.belly)
    // head, cheek and ears
    const head=mul(trans(0,.48+bob,.05),rotY(turn))
    const headPart=(x:number,y:number,z:number,sx:number,sy:number,sz:number,color:string,rx=0)=>{const model=mul(head,mul(trans(x,y,z),mul(rotX(rx),scale(sx,sy,sz))));gl.uniformMatrix4fv(modelLoc,false,new Float32Array(model));gl.uniformMatrix4fv(mvpLoc,false,new Float32Array(mul(base,model)));gl.uniform3fv(tintLoc,new Float32Array(hex(color)));gl.drawElements(gl.TRIANGLES,geo.i.length,gl.UNSIGNED_SHORT,0)}
    const isRabbit=speciesId==='rabbit',isFox=speciesId==='fox'||speciesId==='red_panda',isBird=speciesId==='penguin'||speciesId==='owl'
    headPart(0,0,0,.69,.65,.58,p.body)
    headPart(-.49,.42,-.01,.19,isRabbit?.56:.27,.17,p.ear,isRabbit?-.18:-.35);headPart(.49,.42,-.01,.19,isRabbit?.56:.27,.17,p.ear,isRabbit?.18:.35)
-   if(isFox){headPart(0,-.22,.45,.37,.25,.2,p.light);headPart(0,-.31,.60,.10,.08,.08,p.dark)}
-   else if(isBird){headPart(0,-.22,.49,.17,.19,.18,'#F3A94F')}
-   else {headPart(0,-.2,.48,.33,.22,.17,p.belly);headPart(0,-.23,.63,.07,.055,.05,p.dark)}
+   if(isFox){headPart(0,-.22,-.45,.37,.25,.2,p.light);headPart(0,-.31,-.60,.10,.08,.08,p.dark)}
+   else if(isBird){headPart(0,-.22,-.49,.17,.19,.18,'#F3A94F')}
+   else {headPart(0,-.2,-.48,.33,.22,.17,p.belly);headPart(0,-.23,-.63,.07,.055,.05,p.dark)}
    // eyes and tiny highlights
-   headPart(-.23,.02,.51,.065,.09,.045,'#20283C');headPart(.23,.02,.51,.065,.09,.045,'#20283C')
-   headPart(-.25,.055,.55,.022,.027,.016,'#FFFFFF');headPart(.21,.055,.55,.022,.027,.016,'#FFFFFF')
+   headPart(-.23,.02,-.51,.065,.09,.045,'#20283C');headPart(.23,.02,-.51,.065,.09,.045,'#20283C')
+   headPart(-.25,.055,-.55,.022,.027,.016,'#FFFFFF');headPart(.21,.055,-.55,.022,.027,.016,'#FFFFFF')
    // paws, horns and species details
-   part(-.63,-.39,.25,.18,.28,.19,p.body,Math.sin(t*2)*.08);part(.63,-.39,.25,.18,.28,.19,p.body,-Math.sin(t*2)*.08)
-   if(speciesId==='unicorn'){headPart(0,.68,.03,.09,.34,.09,'#F8D27A',-.12)}
+   part(-.63,-.39,-.25,.18,.28,.19,p.body,Math.sin(t*2)*.08);part(.63,-.39,-.25,.18,.28,.19,p.body,-Math.sin(t*2)*.08)
+   if(speciesId==='unicorn'){headPart(0,.68,-.03,.09,.34,.09,'#F8D27A',-.12)}
    if(speciesId==='dragon'){headPart(-.45,.65,-.03,.14,.29,.12,p.dark,-.7);headPart(.45,.65,-.03,.14,.29,.12,p.dark,.7)}
-   if(speciesId==='tiger'){headPart(-.49,-.04,.43,.07,.22,.045,p.dark,-.5);headPart(.49,-.04,.43,.07,.22,.045,p.dark,.5)}
+   if(speciesId==='tiger'){headPart(-.49,-.04,-.43,.07,.22,.045,p.dark,-.5);headPart(.49,-.04,-.43,.07,.22,.045,p.dark,.5)}
    if(speciesId==='turtle'){part(0,-.17,-.48,.59,.52,.16,'#A8A66C')}
    if(speciesId==='hedgehog'){for(let k=0;k<7;k++){const a=(k-3)*.19;headPart(a,.45,-.27,.055,.28,.055,p.dark,a)}}
    raf=requestAnimationFrame(draw)
