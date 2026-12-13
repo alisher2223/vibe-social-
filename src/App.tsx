@@ -246,7 +246,8 @@ export default function App() {
     if (!storyFile) { setNotice('Выбери изображение для истории.'); return }
     if (!storyFile.type.startsWith('image/') || storyFile.size > MAX_IMAGE_UPLOAD_BYTES) { setNotice('Для истории выбери изображение до 25 МБ.'); return }
     setBusy(true)
-    const preparedStory = await prepareImageForUpload(storyFile)
+    let preparedStory: File
+    try { preparedStory = await prepareImageForUpload(storyFile) } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось подготовить фото.'); setBusy(false); return }
     const ext = preparedStory.name.split('.').pop()?.toLowerCase() || 'jpg'
     const path = session.user.id + '/stories/' + crypto.randomUUID() + '.' + ext
     const upload = await supabase.storage.from('vibe-media').upload(path, preparedStory, { upsert:false, contentType:preparedStory.type })
@@ -816,7 +817,8 @@ export default function App() {
     setBusy(true)
     let imageUrl: string | null = null
     if (postImage) {
-      const preparedImage = await prepareImageForUpload(postImage)
+      let preparedImage: File
+      try { preparedImage = await prepareImageForUpload(postImage) } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось подготовить фото.'); setBusy(false); return }
       const safeName = preparedImage.name.replace(/[^a-zA-Z0-9._-]/g, '_')
       const filePath = session.user.id + '/posts/' + crypto.randomUUID() + '-' + safeName
       const upload = await supabase.storage.from('vibe-media').upload(filePath, preparedImage, { upsert: false, contentType: preparedImage.type })
