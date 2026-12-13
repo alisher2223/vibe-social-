@@ -12,7 +12,6 @@ export default function VibeLounge({onNotice,onOpenMusic}:{onNotice:(message:str
  const [entry,setEntry]=useState('')
  const [reaction,setReaction]=useState<'ready'|'go'|'done'>('ready')
  const [reactionTime,setReactionTime]=useState<number|null>(null)
- const audioRef=useRef<HTMLAudioElement|null>(null)
  const startRef=useRef(0)
  const timeoutRef=useRef<number|null>(null)
 
