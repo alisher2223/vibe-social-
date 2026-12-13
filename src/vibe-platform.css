@@ -299,3 +299,65 @@ button,input,textarea,select{font-family:inherit}
 @keyframes vp-eq{from{transform:scaleY(.25);opacity:.55}to{transform:scaleY(1);opacity:1}}
 @media(max-width:620px){.vibe-radio-player-controls{gap:7px!important}.vibe-radio-player-controls>.vibe-radio-play{width:42px!important;height:42px!important;flex-basis:42px!important}.vibe-radio-volume{gap:5px!important}.vibe-radio-station-main{padding:9px 6px!important}}
 @media(prefers-reduced-motion:reduce){.vibe-radio-eq.is-playing i{animation:none!important}}
+
+
+/* VIBE visual refresh — unified social, play, chat, discovery and music surfaces */
+:root{
+ --vibe-bg:#0c1020;--vibe-panel:#171d34;--vibe-panel-raised:#202744;
+ --vibe-line:#ffffff16;--vibe-lavender:#a58cff;--vibe-aqua:#54d5dc;--vibe-rose:#e98bc8;
+}
+body{background:radial-gradient(ellipse at 12% 0%,#51418b35,transparent 34%),radial-gradient(ellipse at 92% 12%,#237b8b22,transparent 30%),linear-gradient(180deg,#0c1020,#11172a 56%,#0c1020)!important}
+.topbar{height:72px!important;padding-inline:clamp(16px,3vw,42px)!important;background:rgba(12,16,32,.88)!important;border-bottom:1px solid #ffffff12!important;box-shadow:0 10px 36px #05081544!important}
+.brand{font-size:25px!important;font-weight:900!important;letter-spacing:-1.4px!important}
+.brand-mark{box-shadow:0 0 25px #a58cff55!important}
+.top-section-nav{display:flex!important;align-items:center!important;gap:5px!important}
+.top-section-nav button{padding:10px 13px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#aeb7d0!important;font-size:12px!important;font-weight:750!important;transition:all .18s ease!important}
+.top-section-nav button.active{background:linear-gradient(120deg,#8b72ff30,#35c9d81a)!important;border-color:#a58cff35!important;color:#fff!important;box-shadow:inset 0 0 18px #8b72ff0c!important}
+.top-section-nav button:hover{color:#fff!important;background:#ffffff0a!important}
+.layout{width:min(1380px,96vw)!important;grid-template-columns:218px minmax(0,760px) 240px!important;gap:26px!important;margin:28px auto!important}
+.feed-column{min-width:0!important}
+.sidebar{top:94px!important}
+.side-profile{padding:15px!important;border:1px solid #ffffff12!important;border-radius:18px!important;background:linear-gradient(145deg,#202744,#171d34)!important;box-shadow:0 14px 35px #05081533!important}
+.nav-list{gap:6px!important;margin-top:18px!important}
+.nav-item{min-height:47px!important;padding:0 14px!important;border:1px solid transparent!important;border-radius:13px!important;color:#b9c1d8!important;font-size:13px!important;font-weight:650!important}
+.nav-item.active{border-color:#a58cff30!important;background:linear-gradient(105deg,#8b72ff2d,#35c9d815)!important;color:#fff!important;box-shadow:inset 3px 0 #a58cff,0 8px 22px #05081522!important}
+.card,.post,.composer,.group-card,.group-detail,.group-create,.game-card,.game-catalog-card,.right-card{border:1px solid #ffffff13!important;border-radius:18px!important;background:linear-gradient(145deg,#1d2540,#151c31)!important;box-shadow:0 12px 32px #0508152c!important}
+.tab-panel{animation:vp-enter .22s ease both!important}
+.ig-desktop-heading{align-items:end!important;margin:8px 0 20px!important}
+.ig-desktop-heading h1,.feed-heading h2,.settings-page-heading h1{letter-spacing:-.8px!important}
+.ig-stories{padding:17px!important;border:1px solid #ffffff12!important;border-radius:19px!important;background:linear-gradient(145deg,#1b2340,#141b30)!important;box-shadow:0 12px 28px #05081530!important}
+.ig-story-ring{filter:drop-shadow(0 4px 12px #8b72ff28)!important}
+.ig-post{overflow:hidden!important;border:1px solid #ffffff14!important;border-radius:18px!important;background:linear-gradient(145deg,#1c2440,#141b30)!important;box-shadow:0 12px 30px #05081533!important}
+.ig-post-header{padding:14px 16px!important}
+.ig-post-media img,.ig-post-media video{display:block!important}
+.ig-composer{border:1px solid #ffffff14!important;border-radius:18px!important;background:linear-gradient(145deg,#1d2540,#151c31)!important}
+.tg-groups-page,.profile-page,.vibe-settings-page{min-width:0!important}
+.tg-groups-page .group-card,.tg-groups-page .group-detail{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.tg-groups-page .group-card:hover{transform:translateY(-3px)!important;border-color:#a58cff65!important;box-shadow:0 18px 38px #05081555!important}
+.games-hero,.vibe-party-games .games-hero{overflow:hidden!important;border-radius:22px!important;box-shadow:0 18px 42px #05081555,0 0 32px #8b72ff14!important}
+.game-card,.game-catalog-card,.party-game-tile{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.game-card:hover,.game-catalog-card:hover,.party-game-tile:hover{transform:translateY(-3px)!important;border-color:#a58cff70!important;box-shadow:0 14px 32px #05081555!important}
+.dating-profile-card{border-radius:20px!important;box-shadow:0 16px 34px #0508154d!important}
+.dating-profile-card .dating-like{box-shadow:0 8px 22px #e477c733!important}
+.messenger{border-radius:20px!important;box-shadow:0 18px 46px #05081566!important}
+.music-page{display:grid!important;gap:18px!important}
+.music-page-heading{padding:22px 24px!important;border:1px solid #a58cff3b!important;border-radius:22px!important;background:radial-gradient(circle at 90% 10%,#35c9d82b,transparent 30%),radial-gradient(circle at 5% 100%,#e477c722,transparent 35%),linear-gradient(125deg,#30285b,#202944 60%,#342447)!important;box-shadow:0 18px 42px #05081555!important}
+.music-page-heading .eyebrow{color:#c7baff!important;font-size:10px!important;font-weight:850!important;letter-spacing:1.8px!important}
+.music-page-heading h1{margin:8px 0!important;color:#fff!important;font-size:clamp(24px,4vw,34px)!important;letter-spacing:-1.2px!important}
+.music-page-heading p{margin:0!important;color:#c1c8df!important;font-size:13px!important;line-height:1.6!important}
+.vibe-radio{padding:22px!important;border:1px solid #ffffff17!important;border-radius:22px!important;background:linear-gradient(145deg,#1b2340,#121a2e)!important;box-shadow:0 18px 42px #05081555!important}
+.vibe-radio-head h3{font-size:23px!important;letter-spacing:-.7px!important}
+.vibe-radio-now{overflow:hidden!important;border:1px solid #ffffff1c!important;border-radius:19px!important;background:radial-gradient(circle at 10% 10%,#a58cff2b,transparent 38%),linear-gradient(120deg,#29264f,#1c2944 58%,#302447)!important}
+.vibe-radio-art{border:1px solid #ffffff20!important;border-radius:18px!important;box-shadow:0 16px 35px #05081566!important}
+.vibe-radio-station{border:1px solid #ffffff12!important;border-radius:14px!important;background:#ffffff06!important;transition:all .18s ease!important}
+.vibe-radio-station.active{border-color:#a58cff77!important;background:linear-gradient(100deg,#8b72ff22,#35c9d812)!important}
+.vibe-radio-station:hover{border-color:#a58cff66!important;background:#ffffff0b!important}
+.mobile-nav{padding:7px 4px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(12,16,32,.94)!important;border-top:1px solid #ffffff16!important;backdrop-filter:blur(24px)!important;box-shadow:0 -12px 35px #05081555!important}
+.mobile-nav button{min-width:0!important;flex:1 1 0!important;gap:3px!important;color:#929db8!important;font-size:9px!important}
+.mobile-nav button svg{width:19px!important;height:19px!important}
+.mobile-nav button.mobile-nav-active{color:#c9baff!important}
+.mobile-nav button.mobile-nav-active svg{filter:drop-shadow(0 0 7px #a58cff88)!important}
+@media(max-width:1120px){.layout{grid-template-columns:190px minmax(0,1fr)!important;width:min(980px,96vw)!important}.right-sidebar{display:none!important}.top-section-nav{gap:1px!important}.top-section-nav button{padding:9px 8px!important}}
+@media(max-width:760px){.topbar{height:60px!important;padding-inline:13px!important}.top-section-nav{display:none!important}.layout{display:block!important;width:100%!important;margin:0 auto 82px!important;padding:0 12px!important}.sidebar{display:none!important}.feed-column{width:100%!important}.music-page-heading{padding:18px!important;border-radius:18px!important}.vibe-radio{padding:14px!important;border-radius:18px!important}.vibe-radio-head h3{font-size:20px!important}.mobile-nav{display:flex!important;justify-content:space-around!important;gap:1px!important}.mobile-nav button span{font-size:8px!important;white-space:nowrap!important}.mobile-nav button svg{width:18px!important;height:18px!important}}
+@media(max-width:390px){.mobile-nav button span{font-size:7px!important}.mobile-nav button svg{width:17px!important;height:17px!important}.mobile-nav{padding-inline:2px!important}.vibe-radio-player-controls{gap:5px!important}}
+@media(prefers-reduced-motion:reduce){.tab-panel,.game-card,.game-catalog-card,.party-game-tile{animation:none!important;transition:none!important}}
