@@ -29,7 +29,6 @@ function AdminApp() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [accessDenied, setAccessDenied] = useState(false)
-  const [petCatalog, setPetCatalog] = useState<'species'|'skins'|'homes'>('species')
 
   const request = useCallback(async (action: string, extra: Record<string, unknown> = {}) => {
     if (!supabase) throw new Error('Supabase не настроен.')
