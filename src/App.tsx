@@ -155,6 +155,7 @@ export default function App() {
 
   useEffect(() => {
     if (!session?.user || !supabase) { setProfile(null); return }
+    setPosts([])
     const load = async () => {
       const { data } = await supabase!.from('profiles').select('*').eq('id', session.user.id).maybeSingle()
       if (data) {
@@ -804,6 +805,7 @@ export default function App() {
   }
 
   const openComments = async (postId: string) => {
+    if (postId.startsWith('demo-')) { setNotice('Это пример публикации. Комментарии доступны для настоящих публикаций.'); return }
     if (!session || !supabase) { openAuth('login'); return }
     setCommentPost(postId)
     const { data, error } = await supabase.from('comments').select('id,content,created_at,profiles(id,display_name,username,city,bio,avatar_url)').eq('post_id', postId).order('created_at', { ascending: true }).limit(100)
@@ -813,6 +815,7 @@ export default function App() {
 
   const sendComment = async (event: FormEvent) => {
     event.preventDefault()
+    if (commentPost?.startsWith('demo-')) { setNotice('Нельзя комментировать демонстрационную публикацию.'); return }
     if (!session || !supabase || !commentPost || !commentDraft.trim()) return
     const cleanComment = commentDraft.trim()
     if (cleanComment.length > 2000) { setNotice('Комментарий слишком длинный. Максимум 2000 символов.'); return }
@@ -836,6 +839,7 @@ export default function App() {
   }
 
   const deletePost = async (postId: string) => {
+    if (postId.startsWith('demo-')) { setNotice('Демонстрационную публикацию нельзя удалить.'); return }
     if (!supabase || !session || !window.confirm('Удалить эту публикацию?')) return
     const { error } = await supabase.from('posts').delete().eq('id', postId).eq('user_id', session.user.id)
     if (error) setNotice(error.message)
@@ -846,6 +850,7 @@ export default function App() {
   }
 
   const toggleSavedPost = async (postId: string) => {
+    if (postId.startsWith('demo-')) { setNotice('Демонстрационную публикацию нельзя сохранить. Сохраняй публикации пользователей.'); return }
     if (!session || !supabase) { openAuth('login'); return }
     const alreadySaved = savedPostIds.includes(postId)
     setSavedPostIds(current => alreadySaved ? current.filter(id => id !== postId) : [...current, postId])
@@ -874,6 +879,7 @@ export default function App() {
   }
 
   const toggleLike = async (postId: string) => {
+    if (postId.startsWith('demo-')) { setNotice('Это пример публикации. Ставить лайки можно настоящим публикациям.'); return }
     if (!session || !supabase) { openAuth('login'); return }
     const liked = likedPostIds.includes(postId)
     setLikedPostIds(current => liked ? current.filter(id => id !== postId) : [...current, postId])
