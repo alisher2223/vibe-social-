@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Headphones, Music2, Sparkles, MessageCircle, AudioWaveform, Users } from 'lucide-react'
+import { Headphones, Music2, Radio, Sparkles, MessageCircle, AudioWaveform, Users } from 'lucide-react'
 
 const words=['Музыка','Космос','Лето','Дружба','Ночь','Мечта','Путешествие','Океан','Свобода','Улыбка','Город','Танец','Звезда','Секрет','Приключение']
 const pickWord=()=>words[Math.floor(Math.random()*words.length)]
