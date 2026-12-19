@@ -48,6 +48,13 @@ end;
 $$;
 revoke all on function public.vibe_join_lobby_by_code(text) from public,anon;
 grant execute on function public.vibe_join_lobby_by_code(text) to authenticated;
+drop policy if exists "VIBE public rooms and participants can read lobbies" on public.vibe_game_lobbies;
+drop policy if exists "VIBE users create own lobbies" on public.vibe_game_lobbies;
+drop policy if exists "VIBE hosts update own lobbies" on public.vibe_game_lobbies;
+drop policy if exists "VIBE hosts delete own lobbies" on public.vibe_game_lobbies;
+drop policy if exists "VIBE members read lobby roster" on public.vibe_game_lobby_members;
+drop policy if exists "VIBE host adds self to own lobby" on public.vibe_game_lobby_members;
+drop policy if exists "VIBE users leave lobby" on public.vibe_game_lobby_members;
 create policy "VIBE public rooms and participants can read lobbies" on public.vibe_game_lobbies for select to authenticated using(is_public or host_id=(select auth.uid()) or public.vibe_is_lobby_member(id));
 create policy "VIBE users create own lobbies" on public.vibe_game_lobbies for insert to authenticated with check(host_id=(select auth.uid()));
 create policy "VIBE hosts update own lobbies" on public.vibe_game_lobbies for update to authenticated using(host_id=(select auth.uid())) with check(host_id=(select auth.uid()));
@@ -58,4 +65,4 @@ create policy "VIBE users leave lobby" on public.vibe_game_lobby_members for del
 grant select,insert,update,delete on public.vibe_game_lobbies to authenticated;
 grant select,insert,delete on public.vibe_game_lobby_members to authenticated;
 
-alter publication supabase_realtime add table public.vibe_game_lobbies, public.vibe_game_lobby_members;
+do $ begin\n if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='vibe_game_lobbies') then alter publication supabase_realtime add table public.vibe_game_lobbies; end if;\n if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='vibe_game_lobby_members') then alter publication supabase_realtime add table public.vibe_game_lobby_members; end if;\nend $;
