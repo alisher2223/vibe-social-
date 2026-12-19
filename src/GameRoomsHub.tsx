@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Copy, Gamepad2, Plus, Users, Lock, Globe2, LogOut, X, RefreshCw, MessageCircle } from 'lucide-react'
+import { Copy, Gamepad2, Plus, Lock, Globe2, LogOut, X, RefreshCw, MessageCircle } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
 type Lobby = { id:string; host_id:string; game_id:string; title:string; description:string; platform:'pc'|'mobile'|'both'; region:'asia'|'europe'|'america'|'any'; skill_level:'beginner'|'casual'|'ranked'|'pro'|'any'; max_players:number; is_public:boolean; invite_code:string; status:'waiting'|'playing'|'closed'; voice_enabled:boolean; created_at:string }
@@ -9,7 +9,6 @@ const gameOptions = [
  ['cs2','Counter-Strike 2','🎯','PC'],['dota2','Dota 2','🛡️','PC'],['pubg','PUBG: Battlegrounds','🪖','PC'],['pubgm','PUBG Mobile','📱','Mobile'],['valorant','VALORANT','⚡','PC'],['minecraft','Minecraft','⛏️','PC / Mobile'],['fortnite','Fortnite','🌌','PC / Mobile'],['roblox','Roblox','🧱','PC / Mobile'],['gta5','GTA V / Online','🚘','PC'],['apex','Apex Legends','🚀','PC'],['lol','League of Legends','⚔️','PC'],['r6','Rainbow Six Siege','🕶️','PC'],['rust','Rust','🏕️','PC'],['mlbb','Mobile Legends','📲','Mobile'],['amongus','Among Us','🚀','Все'],['codm','Call of Duty Mobile','🎖️','Mobile'],['standoff2','Standoff 2','🎯','Mobile'],['fc26','EA SPORTS FC 26','⚽','Все'],['genshin','Genshin Impact','🌠','Все'],['brawl','Brawl Stars','⭐','Mobile'],['delta','Delta Force','🪖','Все'],['other','Другая игра','🎮','Все']
 ] as const
 const gameName = (id:string) => gameOptions.find(g=>g[0]===id)?.[1] || id
-const shortCode = () => Math.random().toString(36).slice(2,10).toUpperCase()
 
 export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:(message:string)=>void}) {
  const [rooms,setRooms]=useState<Lobby[]>([])
@@ -60,7 +59,7 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
  const joinRoom=async(room:Lobby)=>{
   if(!supabase||!userId){onNotice('Войди в аккаунт, чтобы присоединиться.');return}
   setBusy(true)
-  const {data,error}=await supabase.rpc('vibe_join_lobby_by_code',{p_code:room.invite_code})
+  const {error}=await supabase.rpc('vibe_join_lobby_by_code',{p_code:room.invite_code})
   if(error){onNotice(error.message);setBusy(false);return}
   setSelected(room);onNotice('Ты в комнате '+room.title);await loadRooms();setBusy(false)
  }
