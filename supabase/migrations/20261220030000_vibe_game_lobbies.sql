@@ -57,3 +57,5 @@ create policy "VIBE host adds self to own lobby" on public.vibe_game_lobby_membe
 create policy "VIBE users leave lobby" on public.vibe_game_lobby_members for delete to authenticated using(user_id=(select auth.uid()) or exists(select 1 from public.vibe_game_lobbies l where l.id=room_id and l.host_id=(select auth.uid())));
 grant select,insert,update,delete on public.vibe_game_lobbies to authenticated;
 grant select,insert,delete on public.vibe_game_lobby_members to authenticated;
+
+alter publication supabase_realtime add table public.vibe_game_lobbies, public.vibe_game_lobby_members;
