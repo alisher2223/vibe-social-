@@ -1457,3 +1457,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .media-card-title h3{font-size:12px!important}
 }
+
+.media-featured-pill{position:absolute!important;right:9px!important;bottom:9px!important;z-index:2!important;padding:5px 8px!important;border-radius:999px!important;background:#111a2be8!important;border:1px solid #62dce066!important;color:#9ce8e7!important;font-size:8px!important;font-weight:900!important;letter-spacing:1px!important;backdrop-filter:blur(10px)!important}
+.media-cover{position:relative!important}
