@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Copy, Gamepad2, Plus, Users, Lock, Globe2, LogOut, X, RefreshCw, MessageCircle } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
@@ -30,7 +30,7 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
  const [isPublic,setIsPublic]=useState(true)
  const [messages,setMessages]=useState<ChatMessage[]>([])
  const [chatText,setChatText]=useState('')
- const [copied,setCopied]=useState(false)
+ const [copied,setCopied]=useState(false)\n const chatChannelRef=useRef<any>(null)
 
  const loadRooms=useCallback(async()=>{
   if(!supabase||!userId)return
@@ -43,7 +43,7 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
 
  useEffect(()=>{void loadRooms();if(!supabase||!userId)return;const channel=supabase.channel('vibe-game-lobbies-live').on('postgres_changes',{event:'*',schema:'public',table:'vibe_game_lobbies'},()=>void loadRooms()).on('postgres_changes',{event:'*',schema:'public',table:'vibe_game_lobby_members'},()=>void loadRooms()).subscribe();return()=>{void supabase?.removeChannel(channel)}},[loadRooms,userId])
 
- useEffect(()=>{if(!selected||!supabase||!userId)return;const channel=supabase.channel('vibe-lobby-chat-'+selected.id).on('broadcast',{event:'message'},({payload})=>setMessages(prev=>[...prev,payload as ChatMessage].slice(-80))).subscribe();return()=>{void supabase?.removeChannel(channel)}},[selected?.id,userId])
+ useEffect(()=>{if(!selected||!supabase||!userId)return;const channel=supabase.channel('vibe-lobby-chat-'+selected.id).on('broadcast',{event:'message'},({payload})=>setMessages(prev=>[...prev,payload as ChatMessage].slice(-80)));chatChannelRef.current=channel;channel.subscribe();return()=>{chatChannelRef.current=null;void supabase?.removeChannel(channel)}},[selected?.id,userId])
  const visible=useMemo(()=>rooms.filter(r=>(r.is_public||r.host_id===userId||members[r.id]?.some(m=>m.user_id===userId))&&(filter==='all'||r.platform===filter||r.platform==='both')&&(!search.trim()||r.title.toLowerCase().includes(search.toLowerCase())||gameName(r.game_id).toLowerCase().includes(search.toLowerCase()))),[rooms,filter,search,userId,members])
 
  const createRoom=async()=>{
@@ -60,8 +60,8 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
  const joinRoom=async(room:Lobby)=>{
   if(!supabase||!userId){onNotice('Войди в аккаунт, чтобы присоединиться.');return}
   setBusy(true)
-  const {error}=await supabase.from('vibe_game_lobby_members').insert({room_id:room.id,user_id:userId,role:'player'})
-  if(error){onNotice(error.message.includes('duplicate')?'Ты уже в этой комнате.':'Не удалось войти: '+error.message);if(error.code==='23505')setSelected(room);setBusy(false);return}
+  const {data,error}=await supabase.rpc('vibe_join_lobby_by_code',{p_code:room.invite_code})
+  if(error){onNotice(error.message);setBusy(false);return}
   setSelected(room);onNotice('Ты в комнате '+room.title);await loadRooms();setBusy(false)
  }
  const joinByCode=async()=>{
@@ -84,7 +84,7 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
   const text=chatText.trim();if(!text||!selected||!userId||!supabase)return
   const message:ChatMessage={id:crypto.randomUUID(),user_id:userId,display_name:'Игрок',text,created_at:new Date().toISOString()}
   setMessages(prev=>[...prev,message].slice(-80));setChatText('')
-  await supabase.channel('vibe-lobby-chat-'+selected.id).send({type:'broadcast',event:'message',payload:message})
+  await chatChannelRef.current?.send({type:'broadcast',event:'message',payload:message})
  }
  const copyCode=async()=>{if(!selected)return;try{await navigator.clipboard.writeText(selected.invite_code);setCopied(true);window.setTimeout(()=>setCopied(false),1600)}catch{onNotice('Не удалось скопировать код.')}}
  if(!userId)return <section className="game-rooms-hub card"><div className="game-rooms-hero"><span>VIBE SQUAD</span><h3>Свои комнаты и команды</h3><p>Войди в аккаунт, чтобы создавать игровые комнаты и находить тиммейтов.</p></div></section>
