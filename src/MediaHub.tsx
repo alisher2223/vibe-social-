@@ -13,7 +13,7 @@ type MediaTitle = {
   cover_url: string | null
   genres: string[]
   release_year: number | null
-  created_by: string
+  created_by: string | null
 }
 type MediaProgress = { media_title_id: string; status: MediaStatus; rating: number | null }
 
@@ -195,7 +195,7 @@ export default function MediaHub({ userId, onLogin }: { userId: string | null; o
       visible.length ? <div className="media-grid">{visible.map(item => {
         const mine = progress[item.id]
         return <article className="media-card card" key={item.id}>
-          <div className="media-cover">{item.cover_url ? <img src={item.cover_url} alt={item.title} loading="lazy"/> : <div className={'media-cover-placeholder media-cover-' + item.media_type}><span>{item.media_type === 'manga' ? '漫' : item.media_type === 'anime' ? 'アニメ' : item.media_type === 'drama' ? 'ドラマ' : 'CINEMA'}</span></div>}<span className="media-type-pill">{typeLabels[item.media_type]}</span></div>
+          <div className="media-cover">{item.cover_url ? <img src={item.cover_url} alt={item.title} loading="lazy"/> : <div className={'media-cover-placeholder media-cover-' + item.media_type}><span>{item.media_type === 'manga' ? '漫' : item.media_type === 'anime' ? 'アニメ' : item.media_type === 'drama' ? 'ドラマ' : 'CINEMA'}</span></div>}<span className="media-type-pill">{typeLabels[item.media_type]}</span>{!item.created_by && <span className="media-featured-pill">VIBE PICK</span>}</div>
           <div className="media-card-body"><div className="media-card-title"><h3>{item.title}</h3>{item.release_year && <small>{item.release_year}</small>}</div>
             {item.synopsis && <p>{item.synopsis}</p>}
             <div className="media-genres">{item.genres.map(genre => <span key={genre}>{genre}</span>)}</div>
