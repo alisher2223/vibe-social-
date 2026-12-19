@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { Users, Gamepad2, UsersRound } from 'lucide-react'
 import MathArcade from './MathArcade'
 import VibeLounge from './VibeLounge'
-import OnlineMiniGames from './OnlineMiniGames'\nimport GameRoomsHub from './GameRoomsHub'
+import OnlineMiniGames from './OnlineMiniGames'
+import GameRoomsHub from './GameRoomsHub'
 
 type GameId = 'truth'|'imposter'|'borderland'|'alias'|'most'|'never'|'choice'|'spy'|'quiz'|'emoji'|'math'
 const games = [
