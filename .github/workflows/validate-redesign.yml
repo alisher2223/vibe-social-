@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'redesign/**'
+      - 'vibe-games-profile-upgrade'
   pull_request:
     branches: [main]
 
