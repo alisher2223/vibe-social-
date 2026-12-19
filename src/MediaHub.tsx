@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
 import { BookOpen, Clapperboard, Film, Library, LoaderCircle, Plus, Search, Star, Tv, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
@@ -74,7 +75,7 @@ export default function MediaHub({ userId, onLogin }: { userId: string | null; o
     (item.title + ' ' + item.synopsis + ' ' + item.genres.join(' ')).toLowerCase().includes(query.trim().toLowerCase())
   ), [items, category, query])
 
-  const addTitle = async (event: React.FormEvent<HTMLFormElement>) => {
+  const addTitle = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!userId || !supabase) { onLogin(); return }
     if (!title.trim()) return
