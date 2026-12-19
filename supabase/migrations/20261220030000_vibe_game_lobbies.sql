@@ -65,4 +65,23 @@ create policy "VIBE users leave lobby" on public.vibe_game_lobby_members for del
 grant select,insert,update,delete on public.vibe_game_lobbies to authenticated;
 grant select,insert,delete on public.vibe_game_lobby_members to authenticated;
 
-do $ begin\n if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='vibe_game_lobbies') then alter publication supabase_realtime add table public.vibe_game_lobbies; end if;\n if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='vibe_game_lobby_members') then alter publication supabase_realtime add table public.vibe_game_lobby_members; end if;\nend $;
+create table if not exists public.vibe_game_lobby_messages(
+ id uuid primary key default gen_random_uuid(),
+ room_id uuid not null references public.vibe_game_lobbies(id) on delete cascade,
+ user_id uuid not null references auth.users(id) on delete cascade,
+ content text not null check(char_length(trim(content)) between 1 and 1200),
+ created_at timestamptz not null default now()
+);
+create index if not exists vibe_game_lobby_messages_room_idx on public.vibe_game_lobby_messages(room_id,created_at);
+alter table public.vibe_game_lobby_messages enable row level security;
+drop policy if exists "VIBE room members read team chat" on public.vibe_game_lobby_messages;
+create policy "VIBE room members read team chat" on public.vibe_game_lobby_messages for select to authenticated using(public.vibe_is_lobby_member(room_id));
+drop policy if exists "VIBE room members send team chat" on public.vibe_game_lobby_messages;
+create policy "VIBE room members send team chat" on public.vibe_game_lobby_messages for insert to authenticated with check(user_id=(select auth.uid()) and public.vibe_is_lobby_member(room_id));
+grant select,insert on public.vibe_game_lobby_messages to authenticated;
+
+do $vibe$ begin
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='vibe_game_lobbies') then alter publication supabase_realtime add table public.vibe_game_lobbies; end if;
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='vibe_game_lobby_members') then alter publication supabase_realtime add table public.vibe_game_lobby_members; end if;
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='vibe_game_lobby_messages') then alter publication supabase_realtime add table public.vibe_game_lobby_messages; end if;
+end $vibe$;
