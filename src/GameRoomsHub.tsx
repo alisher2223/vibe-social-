@@ -30,8 +30,7 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
  const [isPublic,setIsPublic]=useState(true)
  const [messages,setMessages]=useState<ChatMessage[]>([])
  const [chatText,setChatText]=useState('')
- const [copied,setCopied]=useState(false)\n const chatChannelRef=useRef<any>(null)
-
+ const [copied,setCopied]=useState(false)\n
  const loadRooms=useCallback(async()=>{
   if(!supabase||!userId)return
   const {data,error}=await supabase.from('vibe_game_lobbies').select('*').eq('status','waiting').order('created_at',{ascending:false}).limit(60)
@@ -43,7 +42,7 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
 
  useEffect(()=>{void loadRooms();if(!supabase||!userId)return;const channel=supabase.channel('vibe-game-lobbies-live').on('postgres_changes',{event:'*',schema:'public',table:'vibe_game_lobbies'},()=>void loadRooms()).on('postgres_changes',{event:'*',schema:'public',table:'vibe_game_lobby_members'},()=>void loadRooms()).subscribe();return()=>{void supabase?.removeChannel(channel)}},[loadRooms,userId])
 
- useEffect(()=>{if(!selected||!supabase||!userId)return;const channel=supabase.channel('vibe-lobby-chat-'+selected.id).on('broadcast',{event:'message'},({payload})=>setMessages(prev=>[...prev,payload as ChatMessage].slice(-80)));chatChannelRef.current=channel;channel.subscribe();return()=>{chatChannelRef.current=null;void supabase?.removeChannel(channel)}},[selected?.id,userId])
+ useEffect(()=>{if(!selected||!supabase||!userId){setMessages([]);return}let active=true;const load=async()=>{const {data}=await supabase!.from('vibe_game_lobby_messages').select('id,user_id,content,created_at').eq('room_id',selected.id).order('created_at',{ascending:true}).limit(80);if(!active||!data)return;const ids=[...new Set(data.map(m=>m.user_id))];const {data:ps}=ids.length?await supabase!.from('profiles').select('id,display_name,username').in('id',ids):{data:[] as any[]};const lookup:Record<string,string>={};(ps||[]).forEach((p:any)=>lookup[p.id]=p.display_name||p.username||'Игрок');setMessages(data.map(m=>({id:m.id,user_id:m.user_id,display_name:lookup[m.user_id]||'Игрок',text:m.content,created_at:m.created_at}))) };void load();const channel=supabase.channel('vibe-lobby-chat-'+selected.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'vibe_game_lobby_messages',filter:'room_id=eq.'+selected.id},async({new:row})=>{const {data:person}=await supabase!.from('profiles').select('display_name,username').eq('id',row.user_id).maybeSingle();const message:ChatMessage={id:row.id,user_id:row.user_id,display_name:person?.display_name||person?.username||'Игрок',text:row.content,created_at:row.created_at};setMessages(prev=>prev.some(m=>m.id===message.id)?prev:[...prev,message].slice(-80))}).subscribe();return()=>{active=false;void supabase?.removeChannel(channel)}},[selected?.id,userId])
  const visible=useMemo(()=>rooms.filter(r=>(r.is_public||r.host_id===userId||members[r.id]?.some(m=>m.user_id===userId))&&(filter==='all'||r.platform===filter||r.platform==='both')&&(!search.trim()||r.title.toLowerCase().includes(search.toLowerCase())||gameName(r.game_id).toLowerCase().includes(search.toLowerCase()))),[rooms,filter,search,userId,members])
 
  const createRoom=async()=>{
@@ -82,9 +81,12 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
  }
  const sendMessage=async()=>{
   const text=chatText.trim();if(!text||!selected||!userId||!supabase)return
-  const message:ChatMessage={id:crypto.randomUUID(),user_id:userId,display_name:'Игрок',text,created_at:new Date().toISOString()}
-  setMessages(prev=>[...prev,message].slice(-80));setChatText('')
-  await chatChannelRef.current?.send({type:'broadcast',event:'message',payload:message})
+  const id=crypto.randomUUID()
+  const {data,error}=await supabase.from('vibe_game_lobby_messages').insert({id,room_id:selected.id,user_id:userId,content:text}).select('id,user_id,content,created_at').single()
+  if(error){onNotice('Не удалось отправить сообщение: '+error.message);return}
+  const {data:person}=await supabase.from('profiles').select('display_name,username').eq('id',userId).maybeSingle()
+  const message:ChatMessage={id:data.id,user_id:data.user_id,display_name:person?.display_name||person?.username||'Игрок',text:data.content,created_at:data.created_at}
+  setMessages(prev=>prev.some(m=>m.id===message.id)?prev:[...prev,message].slice(-80));setChatText('')
  }
  const copyCode=async()=>{if(!selected)return;try{await navigator.clipboard.writeText(selected.invite_code);setCopied(true);window.setTimeout(()=>setCopied(false),1600)}catch{onNotice('Не удалось скопировать код.')}}
  if(!userId)return <section className="game-rooms-hub card"><div className="game-rooms-hero"><span>VIBE SQUAD</span><h3>Свои комнаты и команды</h3><p>Войди в аккаунт, чтобы создавать игровые комнаты и находить тиммейтов.</p></div></section>
