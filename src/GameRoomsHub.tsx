@@ -30,7 +30,8 @@ export default function GameRoomsHub({userId,onNotice}:{userId?:string;onNotice:
  const [isPublic,setIsPublic]=useState(true)
  const [messages,setMessages]=useState<ChatMessage[]>([])
  const [chatText,setChatText]=useState('')
- const [copied,setCopied]=useState(false)\n
+ const [copied,setCopied]=useState(false)
+
  const loadRooms=useCallback(async()=>{
   if(!supabase||!userId)return
   const {data,error}=await supabase.from('vibe_game_lobbies').select('*').eq('status','waiting').order('created_at',{ascending:false}).limit(60)
