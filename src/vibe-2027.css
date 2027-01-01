@@ -1563,3 +1563,42 @@ button,input,textarea,select { font-size:14px; }
   .mobile-nav button { gap:5px !important; }
   .media-grid { gap:9px !important; }
 }
+
+
+/* Stage 12 — remove duplicate navigation and secondary feed noise. */
+@media (min-width:761px) {
+  .left-sidebar,.right-sidebar { display:none !important; }
+  .layout {
+    width:min(760px,calc(100% - 48px)) !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:0 !important;
+    margin:22px auto !important;
+  }
+  .feed-column { width:100% !important; max-width:760px !important; margin:0 auto !important; }
+}
+.side-profile,.nav-list { display:none !important; }
+.ig-caption-preview { display:none !important; }
+.ig-post-user small { display:none !important; }
+.ig-post-user time { font-size:11px !important; color:#aaa5c1 !important; }
+.ig-post-more { opacity:.75 !important; }
+.ig-stories-head button { font-size:12px !important; }
+.ig-story-item small { font-size:11px !important; }
+.ig-feed-toolbar { margin-top:18px !important; }
+.ig-post-list { gap:14px !important; }
+.ig-post { overflow:hidden !important; }
+.ig-quick-comment { display:flex !important; }
+.ig-quick-comment button { min-width:66px !important; }
+.profile-control-center { display:none !important; }
+.settings-section-label,.settings-row small { display:none !important; }
+.settings-row { min-height:54px !important; }
+.chat-app-heading p,.chat-app-heading .eyebrow,.tg-conversation-heading .eyebrow { display:none !important; }
+.conversation-total { display:none !important; }
+.tg-chat-folders { margin:8px 0 !important; }
+@media (max-width:760px) {
+  .layout { width:100% !important; margin:0 !important; }
+  .ig-home { padding-bottom:18px !important; }
+  .ig-post-list { gap:12px !important; }
+  .ig-post-user small { display:none !important; }
+  .ig-quick-comment button { min-width:58px !important; }
+  .chat-app-heading { margin-bottom:12px !important; }
+}
