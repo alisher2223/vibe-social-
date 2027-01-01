@@ -1066,3 +1066,68 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .group-card { padding:12px !important; }
   .group-detail { padding:13px !important; }
 }
+
+
+/* Stage 6 — people discovery and age-gated dating */
+.people-mode-switch {
+  display:flex !important; gap:4px !important; padding:4px !important;
+  margin:0 0 12px !important; border:1px solid #ffffff12 !important;
+  border-radius:9px !important; background:#191c22 !important;
+}
+.people-mode-switch button {
+  min-height:35px !important; border-radius:7px !important;
+  background:transparent !important; color:#9297a2 !important;
+  font-size:11px !important; font-weight:600 !important;
+}
+.people-mode-switch button.active { background:#302d3e !important; color:#e9e2ff !important; }
+.dating-profile-builder,.dating-optin {
+  padding:14px !important; margin:0 0 10px !important;
+  border:1px solid #ffffff12 !important; border-radius:11px !important;
+  background:#191c22 !important; box-shadow:none !important;
+}
+.dating-profile-builder { display:flex !important; align-items:center !important; gap:10px !important; }
+.dating-profile-builder>div { min-width:0 !important; flex:1; }
+.dating-profile-builder strong { display:block; margin:4px 0 !important; color:#f0f1f4 !important; font-size:13px !important; font-weight:650 !important; }
+.dating-profile-builder small { display:block; color:#9297a2 !important; font-size:11px !important; line-height:1.5 !important; }
+.dating-profile-builder button,.dating-optin button {
+  min-height:35px !important; padding:0 10px !important; border-radius:8px !important;
+  background:#20242c !important; border:1px solid #ffffff16 !important;
+  color:#ded5ff !important; font-size:11px !important; white-space:nowrap;
+}
+.dating-optin { align-items:center !important; }
+.dating-optin strong { color:#e9eaf0 !important; font-size:12px !important; }
+.dating-optin span { color:#9297a2 !important; font-size:10px !important; line-height:1.45 !important; }
+.people-list { display:grid !important; gap:10px !important; }
+.person-card {
+  display:grid !important; grid-template-columns:52px minmax(0,1fr) auto !important;
+  align-items:start !important; gap:12px !important; padding:13px !important;
+  border:1px solid #ffffff12 !important; border-radius:11px !important;
+  background:#191c22 !important; box-shadow:none !important;
+}
+.person-card:hover { transform:none !important; border-color:#ffffff22 !important; }
+.person-card>.avatar { width:48px !important; height:48px !important; border:0 !important; border-radius:50% !important; background:#302d3e !important; color:#d8ceff !important; }
+.person-info { min-width:0 !important; }
+.person-info strong { color:#f0f1f4 !important; font-size:13px !important; font-weight:650 !important; }
+.person-info>span { display:block; color:#9297a2 !important; font-size:10px !important; }
+.person-info p { color:#c5c8d0 !important; font-size:12px !important; line-height:1.5 !important; }
+.person-buttons { display:flex !important; flex-wrap:wrap !important; justify-content:flex-end !important; gap:6px !important; min-width:0 !important; }
+.person-buttons button { min-height:32px !important; padding:0 9px !important; border-radius:8px !important; font-size:10px !important; }
+.person-buttons .dating-like { background:#aa9af0 !important; color:#17151e !important; border:1px solid #aa9af0 !important; }
+.person-buttons .message-user-button { background:#252a33 !important; border:1px solid #ffffff16 !important; color:#e1e3e8 !important; }
+.person-buttons .safety-action { color:#9297a2 !important; }
+.dating-card-gallery { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:4px !important; grid-column:1/-1 !important; margin:-13px -13px 4px !important; overflow:hidden !important; }
+.dating-card-gallery img,.dating-card-gallery video {
+  width:100% !important; height:190px !important; object-fit:cover !important;
+  border-radius:0 !important; background:#111318 !important;
+}
+.dating-interest-tags { display:flex !important; flex-wrap:wrap !important; gap:5px !important; margin-top:8px !important; }
+.dating-interest-tags span { padding:4px 7px !important; border-radius:6px !important; background:#252a33 !important; color:#c9bcff !important; font-size:9px !important; }
+@media (max-width:760px) {
+  .dating-profile-builder { align-items:stretch !important; flex-wrap:wrap !important; }
+  .dating-profile-builder>div { flex:0 0 100% !important; }
+  .dating-profile-builder button { flex:1; }
+  .person-card { grid-template-columns:42px minmax(0,1fr) !important; gap:9px !important; }
+  .person-card>.avatar { width:40px !important; height:40px !important; }
+  .person-buttons { grid-column:1/-1 !important; justify-content:flex-start !important; }
+  .dating-card-gallery img,.dating-card-gallery video { height:140px !important; }
+}
