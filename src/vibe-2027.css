@@ -1221,3 +1221,55 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .store-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   .store-product-card .store-item-art { min-height:120px !important; }
 }
+
+
+/* Stage 8 — games hub */
+.games-panel { min-width:0 !important; }
+.games-hero,.vibe-online-games {
+  padding:16px !important; margin:0 0 12px !important;
+  border:1px solid #ffffff12 !important; border-radius:12px !important;
+  background:#191c22 !important; box-shadow:none !important;
+}
+.games-hero h2 { margin:5px 0 !important; color:#f0f1f4 !important; font-size:24px !important; font-weight:680 !important; }
+.games-hero p,.vibe-online-heading p { color:#9297a2 !important; font-size:12px !important; line-height:1.55 !important; }
+.vibe-online-heading h3 { color:#f0f1f4 !important; font-size:17px !important; font-weight:650 !important; }
+.party-player-setup { padding:12px !important; border:1px solid #ffffff12 !important; border-radius:9px !important; background:#20242c !important; }
+.party-player-setup label { color:#dfe1e7 !important; font-size:12px !important; }
+.party-player-setup textarea { min-height:60px !important; border-radius:8px !important; background:#171a20 !important; }
+.party-game-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:8px !important; margin:12px 0 !important; }
+.party-game-tile {
+  min-height:72px !important; padding:10px !important;
+  border:1px solid #ffffff12 !important; border-radius:9px !important;
+  background:#191c22 !important; color:#e9eaf0 !important;
+  box-shadow:none !important; text-align:left !important;
+}
+.party-game-tile.active { border-color:#aa9af066 !important; background:#292634 !important; }
+.party-game-icon { font-size:22px !important; }
+.party-game-tile strong,.party-game-tile span:last-child { color:#e9eaf0 !important; font-size:11px !important; }
+.party-play-area {
+  padding:16px !important; border:1px solid #ffffff12 !important;
+  border-radius:11px !important; background:#191c22 !important;
+  box-shadow:none !important;
+}
+.game-scene,.game-scene-orbit { display:none !important; }
+.party-title { display:flex !important; align-items:center !important; gap:11px !important; }
+.party-title>span { width:38px !important; height:38px !important; display:grid; place-items:center; border-radius:9px !important; background:#302d3e !important; }
+.party-title h3 { margin:0 0 3px !important; color:#f0f1f4 !important; font-size:16px !important; }
+.party-title p { margin:0 !important; color:#9297a2 !important; font-size:11px !important; line-height:1.5 !important; }
+.party-prompt,.alias-word {
+  margin:14px 0 !important; padding:18px !important;
+  border:1px solid #ffffff12 !important; border-radius:9px !important;
+  background:#20242c !important; color:#f0f1f4 !important;
+  box-shadow:none !important; font-size:16px !important;
+}
+.party-choice-row,.party-play-area>div:has(>button) { gap:8px !important; }
+.party-play-area button {
+  min-height:36px !important; border-radius:8px !important;
+  box-shadow:none !important;
+}
+.party-play-area .publish-button { background:#aa9af0 !important; color:#17151e !important; }
+.store-footnote { margin:12px 0 0 !important; color:#858b97 !important; font-size:10px !important; line-height:1.5 !important; }
+@media (max-width:760px) {
+  .party-game-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .games-hero,.vibe-online-games,.party-play-area { padding:13px !important; }
+}
