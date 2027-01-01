@@ -2238,3 +2238,123 @@ html[data-vibe-theme="mint-dream"] button svg {stroke-linecap:round;stroke-linej
  html[data-vibe-theme="mint-dream"] .ig-stories,html[data-vibe-theme="mint-dream"] .ig-composer {padding:16px!important}
  html[data-vibe-theme="mint-dream"] .ig-post {padding:14px!important}
 }
+
+
+/* Mint Dream — reference-led minimal mobile interface */
+html[data-vibe-theme="mint-dream"] {
+  color-scheme: light;
+  --v27-bg:#edf8f8; --v27-panel:#fbffff; --v27-panel-raised:#f3fbfa;
+  --v27-panel-soft:#e8f5f4; --v27-line:#d8e9e8; --v27-text:#17383e;
+  --v27-muted:#718b90; --v27-purple:#35cbb4; --v27-purple-strong:#159b8b;
+}
+html[data-vibe-theme="mint-dream"], html[data-vibe-theme="mint-dream"] body,
+html[data-vibe-theme="mint-dream"] #root {
+  background:#edf8f8!important; color:#17383e!important;
+}
+html[data-vibe-theme="mint-dream"] body {
+  background:linear-gradient(180deg,#e7f6f7 0%,#f7fcfc 36%,#edf8f7 100%)!important;
+}
+html[data-vibe-theme="mint-dream"] .topbar {
+  background:rgba(248,253,253,.96)!important; border-bottom:1px solid #d8e9e8!important;
+  box-shadow:none!important; backdrop-filter:blur(16px)!important;
+}
+html[data-vibe-theme="mint-dream"] .layout {
+  width:min(100%,1180px)!important; grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important; margin:0 auto 90px!important; padding:0 14px!important;
+}
+html[data-vibe-theme="mint-dream"] .sidebar,
+html[data-vibe-theme="mint-dream"] .right-sidebar,
+html[data-vibe-theme="mint-dream"] .vibe-home-hub,
+html[data-vibe-theme="mint-dream"] .ig-desktop-heading {display:none!important}
+html[data-vibe-theme="mint-dream"] .ig-home {
+  width:min(100%,680px)!important; max-width:680px!important; margin:0 auto!important;
+  padding:8px 0 100px!important;
+}
+html[data-vibe-theme="mint-dream"] .ig-mobile-top {
+  display:flex!important; align-items:center!important; min-height:52px!important;
+  padding:0 4px 8px!important; margin:0!important;
+}
+html[data-vibe-theme="mint-dream"] .ig-wordmark {font-size:27px!important;font-weight:850!important;letter-spacing:-1.2px!important;color:#147e75!important}
+html[data-vibe-theme="mint-dream"] .ig-wordmark span {color:#42cdb8!important}
+html[data-vibe-theme="mint-dream"] .ig-top-actions button {
+  width:38px!important;height:38px!important;border-radius:50%!important;
+  background:transparent!important;color:#214e53!important;box-shadow:none!important;
+}
+html[data-vibe-theme="mint-dream"] .ig-stories {
+  padding:13px 12px!important; margin:4px 0 12px!important;
+  border-radius:18px!important;background:rgba(251,255,255,.9)!important;
+  border:1px solid #d8e9e8!important;box-shadow:0 4px 14px rgba(35,105,105,.045)!important;
+}
+html[data-vibe-theme="mint-dream"] .ig-stories-head {margin:0 0 10px!important}
+html[data-vibe-theme="mint-dream"] .ig-stories-head strong {font-size:16px!important}
+html[data-vibe-theme="mint-dream"] .ig-story-ring {padding:2px!important;background:linear-gradient(135deg,#29bca9,#9be7df)!important}
+html[data-vibe-theme="mint-dream"] .ig-story-avatar {border:2px solid #fff!important}
+html[data-vibe-theme="mint-dream"] .ig-composer,
+html[data-vibe-theme="mint-dream"] .ig-post {
+  margin:0 0 12px!important;padding:13px!important;border-radius:18px!important;
+  background:#fbffff!important;border:1px solid #dcebea!important;
+  box-shadow:0 4px 14px rgba(35,105,105,.045)!important;
+}
+html[data-vibe-theme="mint-dream"] .ig-post-image {border-radius:12px!important}
+html[data-vibe-theme="mint-dream"] .ig-post-actions {border-top:1px solid #edf3f2!important}
+html[data-vibe-theme="mint-dream"] .ig-post-actions button {background:transparent!important;box-shadow:none!important}
+html[data-vibe-theme="mint-dream"] .mobile-nav {
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:100!important;display:flex!important;justify-content:space-around!important;
+  padding:7px 7px max(7px,env(safe-area-inset-bottom))!important;
+  background:rgba(250,255,255,.97)!important;border-top:1px solid #d8e9e8!important;
+  border-radius:0!important;box-shadow:0 -4px 18px rgba(35,105,105,.06)!important;
+  backdrop-filter:blur(18px)!important;
+}
+html[data-vibe-theme="mint-dream"] .mobile-nav button {
+  min-width:48px!important;gap:3px!important;background:transparent!important;
+  color:#789095!important;border-radius:12px!important;box-shadow:none!important;
+}
+html[data-vibe-theme="mint-dream"] .mobile-nav button.mobile-nav-active {
+  background:#e2f7f2!important;color:#118f81!important;
+}
+html[data-vibe-theme="mint-dream"] .chat-app-heading p {display:none!important}
+html[data-vibe-theme="mint-dream"] .chat-app-heading {margin:8px 2px 12px!important}
+html[data-vibe-theme="mint-dream"] .chat-app-heading h2 {font-size:25px!important;color:#17383e!important}
+html[data-vibe-theme="mint-dream"] .messenger-premium {
+  min-height:calc(100dvh - 190px)!important; border-radius:18px!important;
+  background:#fbffff!important;border:1px solid #d8e9e8!important;box-shadow:none!important;
+}
+html[data-vibe-theme="mint-dream"] .conversation-list {
+  background:#fbffff!important;border-right:1px solid #e4eeee!important;
+}
+html[data-vibe-theme="mint-dream"] .tg-chat-folders {display:none!important}
+html[data-vibe-theme="mint-dream"] .conversation-search {
+  background:#f0f7f7!important;border:0!important;border-radius:12px!important;
+}
+html[data-vibe-theme="mint-dream"] .conversation-item {border-bottom:1px solid #edf3f2!important}
+html[data-vibe-theme="mint-dream"] .conversation-item.selected {background:#e9f7f4!important}
+html[data-vibe-theme="mint-dream"] .conversation-copy strong,
+html[data-vibe-theme="mint-dream"] .conversation-title-row strong {color:#17383e!important}
+html[data-vibe-theme="mint-dream"] .profile-page,
+html[data-vibe-theme="mint-dream"] .profile-card,
+html[data-vibe-theme="mint-dream"] .profile-header {
+  background:#fbffff!important;border:1px solid #d8e9e8!important;
+  border-radius:18px!important;box-shadow:none!important;
+}
+html[data-vibe-theme="mint-dream"] .tab-panel {color:#17383e!important}
+html[data-vibe-theme="mint-dream"] .tab-panel h1,
+html[data-vibe-theme="mint-dream"] .tab-panel h2,
+html[data-vibe-theme="mint-dream"] .tab-panel h3 {color:#17383e!important}
+html[data-vibe-theme="mint-dream"] .card,
+html[data-vibe-theme="mint-dream"] .group-card,
+html[data-vibe-theme="mint-dream"] .settings-group,
+html[data-vibe-theme="mint-dream"] .settings-account-card {
+  background:#fbffff!important;border:1px solid #d8e9e8!important;
+  border-radius:16px!important;box-shadow:none!important;
+}
+html[data-vibe-theme="mint-dream"] button {box-shadow:none}
+@media(max-width:700px) {
+ html[data-vibe-theme="mint-dream"] .layout {padding:0 10px!important;margin-top:0!important}
+ html[data-vibe-theme="mint-dream"] .ig-home {padding:4px 0 94px!important}
+ html[data-vibe-theme="mint-dream"] .ig-stories {padding:11px!important}
+ html[data-vibe-theme="mint-dream"] .ig-composer,
+ html[data-vibe-theme="mint-dream"] .ig-post {padding:11px!important}
+ html[data-vibe-theme="mint-dream"] .chat-app-heading {padding:0 3px!important}
+ html[data-vibe-theme="mint-dream"] .messenger-premium {min-height:calc(100dvh - 170px)!important}
+}
