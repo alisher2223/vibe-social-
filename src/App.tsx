@@ -66,8 +66,24 @@ const chatMedia = (content: string) => { const match = content.match(/^vibe-medi
 const chatPreview = (content?: string) => { if (!content) return 'Начни общение'; const media = chatMedia(content); return media ? (media.type === 'image' ? '📷 Фото' : media.type === 'video' ? '🎬 Видео' : '🎤 Голосовое сообщение') : content }
 const timeAgo = (date: string) => { const timestamp = new Date(date).getTime(); if (!Number.isFinite(timestamp)) return 'недавно'; const mins = Math.max(0, Math.floor((Date.now() - timestamp) / 60000)); return mins < 1 ? 'только что' : mins < 60 ? `${mins} мин. назад` : mins < 1440 ? `${Math.floor(mins / 60)} ч. назад` : `${Math.floor(mins / 1440)} дн. назад` }
 
+const VIBE_THEMES = [
+  { id: 'mint-dream', name: 'Mint Dream', note: 'Молочно-белая · мятные акценты', swatches: ['#f5fbfa','#dff5ef','#4bcbb2'] },
+  { id: 'sakura', name: 'Sakura', note: 'Нежно-розовая · сливовая', swatches: ['#fff7fb','#f7d9e8','#c879a7'] },
+  { id: 'dark-forest', name: 'Dark Forest', note: 'Глубокий лесной · изумрудный', swatches: ['#101b18','#1b3029','#4cc99a'] },
+  { id: 'cyber-nature', name: 'Cyber Nature', note: 'Ночной сине-зелёный · техно', swatches: ['#071b25','#123b49','#42d9d0'] },
+  { id: 'aurora', name: 'Aurora', note: 'Полярная ночь · сияние', swatches: ['#10152c','#253c70','#68d8d1'] },
+  { id: 'dark-premium-space', name: 'Dark Premium Space', note: 'Космический тёмный · индиго', swatches: ['#090b18','#211b3d','#a58bff'] },
+] as const
+
 export default function App() {
-  useEffect(() => { document.documentElement.dataset.theme = 'night' }, [])
+  const [selectedAppTheme, setSelectedAppTheme] = useState(() => {
+    try { return localStorage.getItem('vibe-app-theme') || 'dark-premium-space' } catch { return 'dark-premium-space' }
+  })
+  useEffect(() => {
+    document.documentElement.dataset.theme = selectedAppTheme
+    document.documentElement.dataset.vibeTheme = selectedAppTheme
+    try { localStorage.setItem('vibe-app-theme', selectedAppTheme) } catch {}
+  }, [selectedAppTheme])
   const [session, setSession] = useState<any>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [posts, setPosts] = useState<Post[]>(demoPosts)
@@ -1096,6 +1112,17 @@ export default function App() {
             <div><strong>{profile?.display_name || 'Гость'}</strong><span>@{profile?.username || 'не авторизован'}</span></div>
             <button className="settings-account-edit" onClick={() => {if(session)setProfileOpen(true);else openAuth('login')}}>Изменить</button>
           </div>
+          <section className="vibe-theme-settings">
+            <div className="vibe-theme-settings-heading"><div><span>ВНЕШНИЙ ВИД</span><h2>Тема приложения</h2><p>Выбери оформление всего VIBE. Изменения применяются сразу.</p></div><span className="vibe-theme-current">Выбрана: {VIBE_THEMES.find(theme => theme.id === selectedAppTheme)?.name || 'Dark Premium Space'}</span></div>
+            <div className="vibe-theme-grid">
+              {VIBE_THEMES.map(theme => <button type="button" key={theme.id} className={'vibe-theme-option' + (selectedAppTheme === theme.id ? ' selected' : '')} aria-pressed={selectedAppTheme === theme.id} onClick={() => setSelectedAppTheme(theme.id)}>
+                <span className={'vibe-theme-preview vibe-preview-' + theme.id}><i/><i/><i/></span>
+                <span className="vibe-theme-option-copy"><strong>{theme.name}</strong><small>{theme.note}</small></span>
+                <span className="vibe-theme-swatches">{theme.swatches.map(color => <i key={color} style={{backgroundColor:color}}/>)}</span>
+                <span className="vibe-theme-check">{selectedAppTheme === theme.id ? '✓' : ''}</span>
+              </button>)}
+            </div>
+          </section>
           <div className="settings-group">
             <div className="settings-section-label">АККАУНТ</div>
             <button className="settings-row" onClick={() => {if(session)setProfileOpen(true);else openAuth('login')}}><span className="settings-row-icon"><UserRound size={18}/></span><span><strong>Личные данные</strong><small>Имя, фото, описание и интересы</small></span><b>›</b></button>
