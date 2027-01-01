@@ -9,6 +9,8 @@ create table if not exists public.group_messages (
 
 create index if not exists group_messages_group_created_idx
   on public.group_messages (group_id, created_at desc);
+create index if not exists group_messages_sender_id_idx
+  on public.group_messages (sender_id);
 
 alter table public.group_messages enable row level security;
 grant select, insert, delete on public.group_messages to authenticated;
