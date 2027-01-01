@@ -1131,3 +1131,93 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .person-buttons { grid-column:1/-1 !important; justify-content:flex-start !important; }
   .dating-card-gallery img,.dating-card-gallery video { height:140px !important; }
 }
+
+
+/* Stage 7 — VIBE store and pet care */
+.store-panel { padding:0 !important; border:0 !important; background:transparent !important; }
+.store-grand-hero {
+  position:relative !important; display:flex !important; align-items:center !important;
+  min-height:210px !important; padding:22px !important; overflow:hidden !important;
+  border:1px solid #ffffff14 !important; border-radius:13px !important;
+  background:#20242c !important; box-shadow:none !important;
+}
+.store-grand-copy { position:relative !important; z-index:1; max-width:62%; }
+.store-grand-copy h2 { margin:8px 0 !important; color:#f0f1f4 !important; font-size:27px !important; line-height:1.12 !important; font-weight:680 !important; }
+.store-grand-copy h2 em { color:#c9bcff !important; font-style:normal !important; }
+.store-grand-copy p { max-width:360px; color:#a0a4ae !important; font-size:12px !important; line-height:1.55 !important; }
+.store-grand-actions { display:flex !important; align-items:center !important; gap:12px !important; margin-top:14px !important; }
+.store-grand-actions .publish-button { min-height:37px !important; padding:0 12px !important; border-radius:8px !important; }
+.store-grand-count { color:#9297a2 !important; font-size:10px !important; }
+.store-grand-art { opacity:.55 !important; filter:grayscale(.2) !important; }
+.store-orbit { display:none !important; }
+.store-wallet-pill {
+  position:absolute !important; right:14px !important; bottom:14px !important;
+  display:flex !important; align-items:center !important; gap:8px !important;
+  padding:9px 11px !important; border:1px solid #ffffff18 !important;
+  border-radius:9px !important; background:#191c22 !important;
+}
+.store-wallet-pill small { color:#9297a2 !important; font-size:9px !important; }
+.store-wallet-pill strong { color:#e9e2ff !important; font-size:11px !important; }
+.store-section-heading { align-items:end !important; margin:18px 0 12px !important; }
+.store-section-heading h2 { color:#f0f1f4 !important; font-size:20px !important; font-weight:680 !important; }
+.store-section-heading p { color:#9297a2 !important; }
+.store-catalog-count { border-radius:7px !important; background:#20242c !important; color:#aeb2bd !important; }
+.store-departments { grid-template-columns:repeat(5,minmax(0,1fr)) !important; gap:8px !important; margin:0 0 14px !important; }
+.store-departments button {
+  min-height:88px !important; padding:10px !important;
+  border:1px solid #ffffff12 !important; border-radius:9px !important;
+  background:#191c22 !important; box-shadow:none !important;
+}
+.store-departments button.active { border-color:#aa9af055 !important; background:#292634 !important; }
+.store-departments button>span { width:28px !important; height:28px !important; border-radius:7px !important; background:#302d3e !important; }
+.store-departments button strong { color:#e9eaf0 !important; font-size:11px !important; }
+.store-departments button small { color:#9297a2 !important; font-size:9px !important; }
+.store-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:10px !important; }
+.store-product-card {
+  overflow:hidden !important; border:1px solid #ffffff12 !important;
+  border-radius:11px !important; background:#191c22 !important;
+  box-shadow:none !important; transform:none !important;
+}
+.store-product-card:hover { border-color:#ffffff24 !important; box-shadow:none !important; transform:none !important; }
+.store-product-card .store-item-art {
+  min-height:145px !important; padding:14px !important;
+  background:#20242c !important; border:0 !important;
+}
+.store-product-card .store-item-art:before,.store-product-card .store-item-art:after { display:none !important; }
+.store-product-card .store-item-art>span { filter:none !important; }
+.store-product-card .store-item-art img { max-width:100%; max-height:140px; object-fit:contain; }
+.store-product-card h3,.store-product-card strong { color:#f0f1f4 !important; font-size:13px !important; font-weight:650 !important; }
+.store-product-card p,.store-product-card small { color:#9297a2 !important; font-size:10px !important; line-height:1.45 !important; }
+.store-product-card button { min-height:34px !important; border-radius:8px !important; box-shadow:none !important; }
+.pet-care,.pet-skins {
+  padding:15px !important; margin-top:10px !important;
+  border:1px solid #ffffff12 !important; border-radius:11px !important;
+  background:#191c22 !important; box-shadow:none !important;
+}
+.pet-meter-track { height:7px !important; background:#2b3039 !important; }
+.pet-meter-track i { background:#aa9af0 !important; }
+.pet-actions { gap:7px !important; margin-top:14px !important; }
+.pet-actions button {
+  min-height:68px !important; border:1px solid #ffffff12 !important;
+  border-radius:9px !important; background:#20242c !important;
+  color:#e2e4e9 !important; box-shadow:none !important;
+}
+.pet-actions button svg { color:#c9bcff !important; }
+.pet-skin-grid { gap:8px !important; }
+.pet-skin {
+  padding:10px !important; border:1px solid #ffffff12 !important;
+  border-radius:9px !important; background:#20242c !important;
+}
+.pet-skin strong { color:#e9eaf0 !important; }
+.pet-skin small { color:#9297a2 !important; }
+@media (max-width:760px) {
+  .store-grand-hero { min-height:180px !important; padding:15px !important; }
+  .store-grand-copy { max-width:100% !important; }
+  .store-grand-copy h2 { font-size:23px !important; }
+  .store-grand-art { display:none !important; }
+  .store-wallet-pill { position:static !important; align-self:flex-end; margin:10px 0 0 auto; }
+  .store-grand-hero { flex-wrap:wrap !important; }
+  .store-departments { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .store-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .store-product-card .store-item-art { min-height:120px !important; }
+}
