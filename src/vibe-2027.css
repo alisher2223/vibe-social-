@@ -1990,3 +1990,84 @@ html[data-vibe-theme="mint-dream"] .vibe-theme-settings, html[data-vibe-theme="s
  .vibe-theme-grid { grid-template-columns:1fr; }
  .vibe-theme-option { grid-template-columns:62px minmax(0,1fr) 18px; }
 }
+
+
+/* Stage 16 — Mint Dream visual system, matching the supplied VIBE reference. */
+html[data-vibe-theme="mint-dream"] {
+  color-scheme:light;
+  --vibe-bg:#edf8f8; --vibe-panel:#faffff; --vibe-raised:#e8f6f5; --vibe-text:#102b35;
+  --vibe-muted:#5d7880; --vibe-accent:#20bda8; --vibe-accent-soft:#d9f5f1; --vibe-border:#cce8e7;
+  --vibe-shadow:0 10px 30px rgba(30,111,119,.10);
+}
+html[data-vibe-theme="mint-dream"] body {
+  background-color:#edf8f8 !important;
+  background-image:radial-gradient(ellipse at 12% 0%,rgba(116,222,216,.25),transparent 38%),radial-gradient(ellipse at 90% 12%,rgba(174,224,244,.34),transparent 34%),linear-gradient(180deg,#f7ffff 0%,#eaf7f8 100%) !important;
+}
+html[data-vibe-theme="mint-dream"] #root { background:transparent !important; }
+html[data-vibe-theme="mint-dream"] .app-shell, html[data-vibe-theme="mint-dream"] main,
+html[data-vibe-theme="mint-dream"] .tab-panel { color:var(--vibe-text) !important; }
+html[data-vibe-theme="mint-dream"] .topbar, html[data-vibe-theme="mint-dream"] .mobile-nav,
+html[data-vibe-theme="mint-dream"] .ig-header {
+  background:rgba(250,255,255,.88) !important; border:1px solid rgba(183,225,225,.72) !important;
+  box-shadow:0 8px 26px rgba(40,111,119,.08) !important; backdrop-filter:blur(18px);
+}
+html[data-vibe-theme="mint-dream"] .ig-stories, html[data-vibe-theme="mint-dream"] .ig-composer,
+html[data-vibe-theme="mint-dream"] .ig-post, html[data-vibe-theme="mint-dream"] .settings-account-card,
+html[data-vibe-theme="mint-dream"] .vibe-theme-settings, html[data-vibe-theme="mint-dream"] .settings-group,
+html[data-vibe-theme="mint-dream"] .messenger-premium, html[data-vibe-theme="mint-dream"] .profile-control-center,
+html[data-vibe-theme="mint-dream"] .group-card, html[data-vibe-theme="mint-dream"] .card {
+  background:rgba(252,255,255,.88) !important; border:1px solid rgba(192,226,226,.86) !important;
+  border-radius:22px !important; box-shadow:0 9px 28px rgba(39,111,117,.085) !important;
+}
+html[data-vibe-theme="mint-dream"] .ig-post-media img { border-radius:16px !important; }
+html[data-vibe-theme="mint-dream"] .ig-story-ring { background:linear-gradient(135deg,#20c6ae,#8edbdc,#a6dff2) !important; padding:3px !important; }
+html[data-vibe-theme="mint-dream"] .ig-story-avatar { border:3px solid #faffff !important; }
+html[data-vibe-theme="mint-dream"] .ig-create-top, html[data-vibe-theme="mint-dream"] .publish-button,
+html[data-vibe-theme="mint-dream"] .register-button, html[data-vibe-theme="mint-dream"] .ig-composer-footer button,
+html[data-vibe-theme="mint-dream"] .ig-empty button {
+  background:linear-gradient(135deg,#39d0b8,#20ad9d) !important; color:#fff !important;
+  border:0 !important; border-radius:14px !important; box-shadow:0 6px 16px rgba(32,173,157,.2) !important;
+}
+html[data-vibe-theme="mint-dream"] button:not(.publish-button):not(.ig-create-top):not(.register-button):not(.mobile-nav button):not(.ig-story-item) {
+  accent-color:#20bda8;
+}
+html[data-vibe-theme="mint-dream"] .mobile-nav button { color:#648087 !important; }
+html[data-vibe-theme="mint-dream"] .mobile-nav button.mobile-nav-active { color:#138f83 !important; }
+html[data-vibe-theme="mint-dream"] .mobile-nav button.mobile-nav-active svg { stroke-width:2.5; }
+html[data-vibe-theme="mint-dream"] .ig-wordmark, html[data-vibe-theme="mint-dream"] .brand-mark,
+html[data-vibe-theme="mint-dream"] .eyebrow { color:#138f83 !important; }
+html[data-vibe-theme="mint-dream"] .ig-feed-filters button.active,
+html[data-vibe-theme="mint-dream"] .tg-chat-folders button.active,
+html[data-vibe-theme="mint-dream"] .conversation-item.selected {
+  background:#ddf5f1 !important; color:#087d75 !important; border-color:#b7e8df !important;
+}
+html[data-vibe-theme="mint-dream"] input, html[data-vibe-theme="mint-dream"] textarea,
+html[data-vibe-theme="mint-dream"] select, html[data-vibe-theme="mint-dream"] .conversation-search {
+  color:#173b43 !important; background:#f0f8f8 !important; border:1px solid #d4e9e8 !important;
+  border-radius:13px !important;
+}
+html[data-vibe-theme="mint-dream"] input::placeholder, html[data-vibe-theme="mint-dream"] textarea::placeholder { color:#829da1 !important; }
+html[data-vibe-theme="mint-dream"] .settings-row, html[data-vibe-theme="mint-dream"] .settings-row-icon {
+  border-color:#e0eeee !important; color:#173b43 !important;
+}
+html[data-vibe-theme="mint-dream"] .settings-row-icon { background:#e3f6f2 !important; color:#159b8b !important; }
+html[data-vibe-theme="mint-dream"] .vibe-theme-option { background:#f1f9f8 !important; border-color:#d6eae8 !important; }
+html[data-vibe-theme="mint-dream"] .vibe-theme-option.selected { border-color:#20bda8 !important; background:#e7f8f4 !important; }
+html[data-vibe-theme="mint-dream"] .vibe-theme-current { background:#dcf5f0 !important; color:#138f83 !important; }
+html[data-vibe-theme="mint-dream"] .message-bubble { background:#e8f5f3 !important; color:#173b43 !important; border:1px solid #d5eae7 !important; }
+html[data-vibe-theme="mint-dream"] .message-bubble.mine { background:#c9f0e7 !important; color:#123b38 !important; }
+html[data-vibe-theme="mint-dream"] .chat-room-head, html[data-vibe-theme="mint-dream"] .conversation-list,
+html[data-vibe-theme="mint-dream"] .chat-window { background:rgba(250,255,255,.78) !important; color:#173b43 !important; }
+html[data-vibe-theme="mint-dream"] .chat-room-head, html[data-vibe-theme="mint-dream"] .conversation-item { border-color:#dceceb !important; }
+html[data-vibe-theme="mint-dream"] .ig-post-user strong, html[data-vibe-theme="mint-dream"] .settings-account-card strong,
+html[data-vibe-theme="mint-dream"] .conversation-copy strong { color:#102f39 !important; }
+html[data-vibe-theme="mint-dream"] .ig-post-user small, html[data-vibe-theme="mint-dream"] .ig-post-user time,
+html[data-vibe-theme="mint-dream"] .settings-account-card span, html[data-vibe-theme="mint-dream"] .conversation-copy small { color:#718b91 !important; }
+
+/* Shared icon language: consistent stroke weight and rounded controls across themes. */
+html[data-vibe-theme] button svg { stroke-linecap:round; stroke-linejoin:round; }
+html[data-vibe-theme] .mobile-nav button, html[data-vibe-theme] .ig-post-actions button,
+html[data-vibe-theme] .ig-header-actions button, html[data-vibe-theme] .chat-compose button {
+  transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease;
+}
+html[data-vibe-theme] .mobile-nav button:active, html[data-vibe-theme] .ig-post-actions button:active { transform:scale(.94); }
