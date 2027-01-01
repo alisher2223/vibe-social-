@@ -349,3 +349,28 @@ input:focus, textarea:focus, select:focus {
   .v27-group-message { max-width: 90%; }
   .v27-group-chat-compose { padding: 9px; }
 }
+
+.v27-group-file-input { display: none; }
+.v27-group-chat-compose .v27-group-attach {
+  flex: 0 0 43px; background: #292637; color: #c8b7ff;
+  border: 1px solid var(--v27-line);
+}
+.v27-group-media {
+  display: block; width: min(100%, 340px); max-height: 300px;
+  margin-top: 9px; border-radius: 12px; object-fit: contain;
+  background: #11121a;
+}
+.v27-group-media-link { display: block; width: fit-content; max-width: 100%; }
+.v27-group-media-pending {
+  display: flex; align-items: center; gap: 10px; padding: 8px 13px;
+  border-top: 1px solid var(--v27-line); color: var(--v27-muted); font-size: 11px;
+}
+.v27-group-media-pending img, .v27-group-media-pending video {
+  width: 58px; height: 48px; border-radius: 8px; object-fit: cover;
+}
+.v27-group-media-pending span { flex: 1; }
+.v27-group-media-pending button {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1px solid var(--v27-line); border-radius: 9px;
+  background: #242331; color: var(--v27-text);
+}
