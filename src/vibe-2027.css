@@ -1588,7 +1588,11 @@ button,input,textarea,select { font-size:14px; }
 .ig-post { overflow:hidden !important; }
 .ig-quick-comment { display:flex !important; }
 .ig-quick-comment button { min-width:66px !important; }
-.profile-control-center { display:none !important; }
+.profile-control-center { padding:14px !important; }
+.profile-control-heading p,.profile-control-grid button small { display:none !important; }
+.profile-control-grid { gap:8px !important; }
+.profile-control-grid button { min-height:58px !important; padding:10px !important; }
+@media(max-width:760px) { .profile-control-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
 .settings-section-label,.settings-row small { display:none !important; }
 .settings-row { min-height:54px !important; }
 .chat-app-heading p,.chat-app-heading .eyebrow,.tg-conversation-heading .eyebrow { display:none !important; }
