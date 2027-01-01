@@ -1167,7 +1167,7 @@ export default function App() {
               <button onClick={()=>{setActiveTab('groups');void loadGroups()}}><span className="vibe-hub-icon"><Users size={22}/></span><span><b>Сообщества</b><small>Игры, аниме, интересы</small></span><i>↗</i></button>
               <button onClick={()=>setActiveTab('media')}><span className="vibe-hub-icon"><BookOpen size={22}/></span><span><b>Медиа</b><small>Фильмы, аниме, манга</small></span><i>↗</i></button>
               <button onClick={()=>setActiveTab('games')}><span className="vibe-hub-icon"><Gamepad2 size={22}/></span><span><b>Игры</b><small>Играй и ищи команду</small></span><i>↗</i></button>
-              <button onClick={()=>setActiveTab('shop')}><span className="vibe-hub-icon"><ShoppingBag size={22}/></span><span><b>Магазин</b><small>Питомцы и подарки</small></span><i>↗</i></button>
+              <button onClick={()=>setActiveTab('store')}><span className="vibe-hub-icon"><ShoppingBag size={22}/></span><span><b>Магазин</b><small>Питомцы и подарки</small></span><i>↗</i></button>
             </div>
           </section>
           <div className="ig-desktop-heading"><div><span className="eyebrow">ТВОЯ ЛЕНТА</span><h1>Главная</h1><p>Моменты друзей и людей на твоей волне.</p></div><button className="ig-create-top" onClick={()=>session?document.querySelector<HTMLTextAreaElement>('.ig-composer textarea')?.focus():openAuth('signup')}><Plus size={17}/> Создать</button></div><section className="ig-stories" aria-label="Истории">
