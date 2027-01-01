@@ -26,9 +26,10 @@ export default function GroupChat({ groupId, userId }: Props) {
       setMessages([])
       return
     }
+    const client = supabase
     let active = true
     const load = async () => {
-      const { data, error: loadError } = await supabase
+      const { data, error: loadError } = await client
         .from('group_messages')
         .select('id,group_id,sender_id,content,created_at,profiles(display_name,username,avatar_url)')
         .eq('group_id', groupId)
@@ -39,13 +40,13 @@ export default function GroupChat({ groupId, userId }: Props) {
       else setMessages((data || []) as unknown as GroupMessage[])
     }
     void load()
-    const channel = supabase.channel('vibe-group-chat-' + groupId)
+    const channel = client.channel('vibe-group-chat-' + groupId)
       .on('postgres_changes', {
         event: 'INSERT', schema: 'public', table: 'group_messages',
         filter: 'group_id=eq.' + groupId,
       }, async payload => {
         const incoming = payload.new as GroupMessage
-        const { data } = await supabase
+        const { data } = await client
           .from('group_messages')
           .select('id,group_id,sender_id,content,created_at,profiles(display_name,username,avatar_url)')
           .eq('id', incoming.id)
@@ -58,7 +59,7 @@ export default function GroupChat({ groupId, userId }: Props) {
       .subscribe()
     return () => {
       active = false
-      void supabase.removeChannel(channel)
+      void client.removeChannel(channel)
     }
   }, [groupId, userId])
 
@@ -70,9 +71,10 @@ export default function GroupChat({ groupId, userId }: Props) {
     event.preventDefault()
     const content = draft.trim()
     if (!content || !supabase || !userId || busy) return
+    const client = supabase
     setBusy(true)
     setError('')
-    const { data, error: sendError } = await supabase
+    const { data, error: sendError } = await client
       .from('group_messages')
       .insert({ group_id: groupId, sender_id: userId, content })
       .select('id,group_id,sender_id,content,created_at,profiles(display_name,username,avatar_url)')
