@@ -374,3 +374,233 @@ input:focus, textarea:focus, select:focus {
   border: 1px solid var(--v27-line); border-radius: 9px;
   background: #242331; color: var(--v27-text);
 }
+
+/* VIBE — product design refinement: quieter, clearer, more intentional. */
+:root {
+  --v27-bg: #111318;
+  --v27-panel: #191c22;
+  --v27-panel-raised: #20242c;
+  --v27-panel-soft: #252a33;
+  --v27-line: rgba(226,230,240,.085);
+  --v27-text: #f0f1f4;
+  --v27-muted: #9a9eaa;
+  --v27-purple: #aa9af0;
+  --v27-purple-strong: #9282df;
+  --v27-cyan: #83c7c2;
+  --v27-pink: #d5a2bd;
+  --v27-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+html, body, #root { background: #111318 !important; }
+body {
+  color: var(--v27-text) !important;
+  background: #111318 !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+button, input, textarea, select { font-family: inherit !important; }
+button { letter-spacing: 0 !important; }
+::selection { background: rgba(170,154,240,.28); color: #fff; }
+
+/* Remove synthetic glow and glass treatments in favour of solid surfaces. */
+.topbar {
+  min-height: 64px !important;
+  background: rgba(17,19,24,.97) !important;
+  border-bottom: 1px solid #ffffff12 !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px) !important;
+}
+.brand { font-size: 23px !important; font-weight: 750 !important; letter-spacing: -1px !important; }
+.brand-mark, .auth-logo {
+  background: #b2a2ed !important;
+  color: #17151e !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.brand-dot { color: #b2a2ed !important; }
+.top-section-nav { gap: 3px !important; }
+.top-section-nav button {
+  border-radius: 9px !important;
+  padding: 9px 12px !important;
+  font-size: 13px !important;
+}
+.top-section-nav button:hover { background: #ffffff0b !important; }
+.top-section-nav button.active {
+  background: #292634 !important;
+  color: #e8e0ff !important;
+  box-shadow: inset 0 -2px #aa9af0 !important;
+}
+.search-box {
+  background: #1a1d24 !important;
+  border: 1px solid #ffffff14 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.search-box:focus-within { border-color: #7769b0 !important; box-shadow: 0 0 0 2px #aa9af01a !important; }
+.profile-chip, .login-button, .register-button {
+  border-radius: 10px !important;
+  background: #1c2027 !important;
+  border: 1px solid #ffffff16 !important;
+  color: #eceef3 !important;
+  box-shadow: none !important;
+}
+.register-button, .publish-button {
+  background: #aa9af0 !important;
+  color: #17151e !important;
+  border: 1px solid #aa9af0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 650 !important;
+}
+.register-button:hover, .publish-button:hover { background: #b8aaf4 !important; filter: none !important; transform: none !important; }
+.layout {
+  width: min(1320px, calc(100% - 48px)) !important;
+  grid-template-columns: 210px minmax(0, 700px) 240px !important;
+  gap: 26px !important;
+  margin: 24px auto 48px !important;
+}
+.sidebar { top: 84px !important; }
+.nav-list { gap: 3px !important; }
+.nav-item {
+  min-height: 42px !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+}
+.nav-item:hover { transform: none !important; background: #ffffff09 !important; }
+.nav-item.active {
+  color: #e9e2ff !important;
+  background: #292634 !important;
+  box-shadow: inset 2px 0 #aa9af0 !important;
+}
+.card, .post, .composer, .sidebar-note, .group-card, .group-detail, .group-create,
+.store-panel, .pet-care, .pet-skins, .messenger-premium {
+  background: #191c22 !important;
+  border: 1px solid #ffffff12 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.13) !important;
+}
+.post, .ig-post { border-radius: 13px !important; }
+.tab-panel { animation: none !important; }
+.feed-heading h2, .chat-app-heading h2, .tg-groups-heading h2 {
+  color: #f0f1f4 !important;
+  letter-spacing: -.45px !important;
+  font-weight: 700 !important;
+}
+.eyebrow {
+  color: #b8a9ed !important;
+  letter-spacing: .7px !important;
+  font-weight: 650 !important;
+  font-size: 10px !important;
+}
+h1, h2, h3, h4 { letter-spacing: -.45px !important; }
+input, textarea, select {
+  background-color: #171a20;
+  color: #f0f1f4;
+  border-color: #ffffff18 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #8979c7 !important;
+  box-shadow: 0 0 0 2px #aa9af01c !important;
+}
+input::placeholder, textarea::placeholder { color: #777d89 !important; }
+.outline-button, .subtle-action, .safety-action, .back-link {
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+.outline-button:hover, .subtle-action:hover { transform: none !important; background: #292634 !important; }
+.avatar:not(:has(img)) {
+  background: #343044 !important;
+  color: #d6caff !important;
+  box-shadow: none !important;
+}
+.notification-count { background: #aa9af0 !important; color: #17151e !important; }
+
+/* Feed: clear content column and natural media proportions. */
+.ig-home { max-width: 680px !important; }
+.ig-stories { border-bottom: 1px solid #ffffff12 !important; }
+.ig-stories-track { gap: 14px !important; }
+.ig-post, .post { background: #191c22 !important; }
+.post:hover, .ig-post:hover { transform: none !important; border-color: #ffffff20 !important; }
+.post-content, .ig-post-caption { line-height: 1.65 !important; }
+.welcome-banner {
+  border-radius: 14px !important;
+  background: #20212a !important;
+  border: 1px solid #ffffff14 !important;
+  box-shadow: none !important;
+}
+.welcome-copy h1 em {
+  color: #c4b6fa !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.orb-one, .orb-two { display: none !important; }
+
+/* Messenger should feel like a practical communication tool, not a showcase mockup. */
+.messenger-premium {
+  min-height: min(690px, calc(100vh - 170px)) !important;
+  border-radius: 14px !important;
+  background: #191c22 !important;
+  box-shadow: none !important;
+}
+.conversation-list { background: #171a20 !important; border-right: 1px solid #ffffff12 !important; }
+.conversation-item { border-radius: 9px !important; }
+.conversation-item.selected { background: #292634 !important; box-shadow: inset 2px 0 #aa9af0 !important; }
+.chat-window { background: #14171d !important; }
+.chat-room-head { background: #191c22 !important; border-bottom: 1px solid #ffffff12 !important; }
+.message-bubble {
+  border-radius: 14px 14px 14px 4px !important;
+  background: #252a32 !important;
+  border: 1px solid #ffffff0c !important;
+  box-shadow: none !important;
+}
+.message-bubble.mine {
+  background: #38334b !important;
+  border-color: #aa9af033 !important;
+  border-radius: 14px 14px 4px 14px !important;
+}
+.chat-compose-wrap { background: #171a20 !important; border-top: 1px solid #ffffff12 !important; }
+.chat-compose { border-radius: 11px !important; background: #20242b !important; }
+.chat-empty-illustration { background: #252333 !important; box-shadow: none !important; }
+
+/* Community and profile: restrained imagery, readable hierarchy. */
+.profile-cover, .profile-banner, .community-hero-banner, .welcome-banner {
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.community-hero-banner { background: #20212a !important; }
+.community-hero-copy h2 { letter-spacing: -1px !important; }
+.community-world-card { border-radius: 12px !important; }
+.group-card:hover, .community-world-card:hover { transform: translateY(-1px) !important; }
+.v27-group-chat { background: #191c22 !important; border-radius: 13px !important; }
+.v27-group-chat-head { padding: 14px 16px !important; }
+.v27-group-chat-icon { border-radius: 10px !important; background: #2a2738 !important; color: #c6b8f3 !important; }
+.v27-live-dot { background: #202b29 !important; color: #8bc7ba !important; }
+.v27-group-message { background: #252a32 !important; border-radius: 12px 12px 12px 4px !important; }
+.v27-group-message.mine { background: #38334b !important; border-radius: 12px 12px 4px 12px !important; }
+.v27-group-chat-compose { background: #171a20 !important; }
+.v27-group-chat-compose input { background: #20242b !important; border-radius: 9px !important; }
+.v27-group-chat-compose button { background: #aa9af0 !important; border-radius: 9px !important; }
+
+/* Reduce ornamental uppercase copy and keep controls consistent. */
+.store-item, .coin-package, .wallet-history, .pet-card, .game-card { border-radius: 13px !important; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #b8aaf4 !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 190px minmax(0, 1fr) !important; width: calc(100% - 32px) !important; gap: 18px !important; }
+}
+@media (max-width: 760px) {
+  .topbar { background: #111318 !important; box-shadow: none !important; }
+  .top-section-nav button { border-radius: 8px !important; }
+  .layout { width: calc(100% - 20px) !important; margin: 10px auto 24px !important; }
+  .card, .post, .composer { border-radius: 12px !important; }
+  .messenger-premium { border-radius: 12px !important; }
+  .welcome-banner { padding: 18px !important; }
+  .v27-group-chat-messages { max-height: 310px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
