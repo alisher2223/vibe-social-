@@ -4,6 +4,7 @@ import App from './App'
 import './styles.css'
 import './vibe-theme.css'
 import './vibe-platform.css'
+import './vibe-2027.css'
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
